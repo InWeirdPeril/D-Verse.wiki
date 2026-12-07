@@ -8,7 +8,7 @@ In short:
 - Use it for free, at home or at work.
 - Share it, as long as you don't change it or sell it on its own.
 - Don't modify or reverse engineer it.
-- Plugins, profiles and layouts you make yourself are yours.
+- Plugins, profiles and layouts you make yourself are yours, and so are the files the Layout Designer exports for you.
 - Software by others that is included keeps its own licence (see the "Third-party licenses" tab).
 
 This summary is for convenience only. The licence text is what counts.

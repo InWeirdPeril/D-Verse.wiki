@@ -1,0 +1,91 @@
+# Layout Designer
+
+**For device plugin authors** · Project MCDU 360° 0.1.0 and later
+
+The Layout Designer draws the layout of a device: where its screen, keys, lamps and dials are and what they are called. It exports that layout as a C header, a Pascal include file or JSON, ready for a device plugin (see [Device API](Device-API)). Users of the app don't need it.
+
+## Download
+
+The Layout Designer is a separate download, not part of the setup: `MCDU360-LayoutDesigner-<version>.zip` on the [releases page](https://github.com/InWeirdPeril/D-Verse/releases/latest). Unpack it anywhere and run `LayoutDesigner.exe`; it installs nothing. Windows 10 (1803) or 11.
+
+## Workflow
+
+1. **Start** with an empty layout (a screen and no keys), or open a saved `.mcdulayout` file (File > Open, or start the program with the file).
+2. **Set the coordinate system.** Picture width and height are the `PreviewWidth` × `PreviewHeight` of your device plugin, for example 1000 × 1600. Everything is placed in these units. Set the screen's rows and columns (0 rows = no screen).
+3. **Trace your device.** View > Background Picture shows a photo or drawing of your device behind the outlines.
+4. **Add items.** Add Key, Add Lamp, Add Dial, Duplicate and Delete change the item list. Drag an item to move it, drag the small square at its lower right corner to resize it. Arrow keys move the selected item by one grid step, Shift+arrow keys resize it.
+5. **Name them.** On the right: name, caption, side and line (for line select keys next to the screen), role (brightness keys), and for dials the kind, push and steps. Names are what profiles store, so keep them stable.
+6. **Save** your work as a `.mcdulayout` file (File > Save, Save As).
+7. **Export** with File > Export Code (Ctrl+E) and pick the format by file type.
+
+Before exporting, the designer warns about problems a device plugin would trip over: names used twice, side keys that share a line, and keys whose names clash with a dial's parts (a key named `HDG LEFT` next to a dial named `HDG`).
+
+## Export formats
+
+All three use only the public Device API: no other files, units or libraries are needed. Every exported file starts with a note that you may use, change and distribute it freely; it belongs to you (see [Legal](Legal)).
+
+| | C header (`.h`) | Pascal include (`.inc`) | JSON (`.json`) |
+|---|---|---|---|
+| For | C and C++ plugins | Free Pascal and Delphi plugins | Any language; plugins that read their layout at run time |
+| Contains | `LAYOUT_*` constants, `static const` `McduScreenInfo`, `McduKeyInfo[]`, `McduLampInfo[]`, `McduDialInfo[]` and ready functions | The same with `TMcduScreenInfo`, `TMcduKeyInfo` and so on | The same data, documented in [Layout JSON](Layout-JSON) |
+| Needs | The Device API declarations included first | The Device API declarations (Pascal) first, in the implementation section | A JSON parser |
+| Change the layout | Export again and rebuild | Export again and rebuild | Replace the file next to the DLL |
+
+### C header
+
+```c
+#include "mcdu360_device.h"   /* your copy of the Device API declarations */
+#include "DeviceLayout.h"
+
+/* in Mcdu360DeviceInit, when you fill your McduDeviceApi: */
+api.PreviewWidth  = LAYOUT_PREVIEW_WIDTH;
+api.PreviewHeight = LAYOUT_PREVIEW_HEIGHT;
+api.GetScreen     = LayoutGetScreen;
+api.GetKeyCount   = LayoutGetKeyCount;
+api.GetKey        = LayoutGetKey;
+api.GetLampCount  = LayoutGetLampCount;
+api.GetLamp       = LayoutGetLamp;
+api.GetDialCount  = LayoutGetDialCount;   /* optional: leave out without dials */
+api.GetDial       = LayoutGetDial;
+```
+
+The header defines:
+
+| Name | What it is |
+|---|---|
+| `LAYOUT_PREVIEW_WIDTH`, `LAYOUT_PREVIEW_HEIGHT` | The coordinate system. |
+| `LAYOUT_KEY_COUNT`, `LAYOUT_LAMP_COUNT`, `LAYOUT_DIAL_COUNT` | How many there are. |
+| `LAYOUT_SCREEN` | `McduScreenInfo` of the screen. |
+| `LAYOUT_KEYS`, `LAYOUT_LAMPS`, `LAYOUT_DIALS` | Arrays in the order of the designer's list; only present when the count is above 0. The array index is the index for `KeyEvent`, `SetLamp` and `DialEvent`. |
+| `LayoutGetScreen`, `LayoutGet…Count`, `LayoutGet…` | `static __stdcall` functions with the signatures of the `McduDeviceApi` fields. `LayoutGetKey` and the others return `MCDU_ERROR` for an index out of range. |
+
+Empty captions are `NULL`. The functions and arrays are `static`, so include the header in one source file only.
+
+### Pascal include
+
+```pascal
+implementation
+
+{$I DeviceLayout.inc}   // after the Device API declarations
+
+// when you fill your TMcduDeviceApi:
+FApi.PreviewWidth := LAYOUT_PREVIEW_WIDTH;
+FApi.PreviewHeight := LAYOUT_PREVIEW_HEIGHT;
+FApi.GetScreen := @LayoutGetScreen;
+FApi.GetKeyCount := @LayoutGetKeyCount;
+FApi.GetKey := @LayoutGetKey;
+FApi.GetLampCount := @LayoutGetLampCount;
+FApi.GetLamp := @LayoutGetLamp;
+FApi.GetDialCount := @LayoutGetDialCount;
+FApi.GetDial := @LayoutGetDial;
+```
+
+The same names as in C, as typed constants and `stdcall` functions. Empty captions are `nil`. Works in `{$mode objfpc}` and `{$mode delphi}`.
+
+### JSON
+
+See [Layout JSON](Layout-JSON) for the format and how a device plugin answers `GetKey` and the others from it.
+
+## The .mcdulayout file
+
+`.mcdulayout` is the designer's own working file (JSON, `"format": "mcdu360.layout"`). It may change between versions of the designer, so don't read it from a device plugin: use an export. Older `.mcdupanel` files open too. The app uses the same format for a profile's own layout (see [Profile Format](Profile-Format)).

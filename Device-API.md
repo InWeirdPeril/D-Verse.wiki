@@ -240,6 +240,8 @@ The app zeroes every info record before it calls `GetKey`, `GetLamp`, `GetDial` 
 - **Backlights:** a name, the brightness slider that sets it (`Kind`) and a default percentage.
 - **Dials:** see below.
 
+You don't have to write this by hand: the [Layout Designer](Layout-Designer) draws the screen, keys, lamps and dials over a picture of your device and exports them as C, Pascal or [JSON](Layout-JSON), with ready `GetScreen`, `GetKey`, `GetLamp` and `GetDial` functions.
+
 The indexes in these lists are what `KeyEvent`, `DialEvent`, `SetLamp` and `SetBacklight` use. Profiles store key and lamp **names**, so keep names stable between versions of your device plugin.
 
 ## Dials

@@ -14,6 +14,8 @@
 - [For Developers](For-Developers)
 - [Plugin API](Plugin-API)
 - [Device API](Device-API)
+- [Layout Designer](Layout-Designer)
+- [Layout JSON](Layout-JSON)
 - [Profile Format](Profile-Format)
 
 **[Legal](Legal)**
