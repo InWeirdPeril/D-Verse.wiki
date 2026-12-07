@@ -1,0 +1,35 @@
+# Project MCDU 360°
+
+Project MCDU 360° turns a cockpit control unit into a programmable key panel for your games. The keys next to the screen get labels and actions, sorted into pages, and you switch between ready-made profiles, for example one per ship or aircraft.
+
+It works with any game that can be controlled by the keyboard, and with games that a plugin supports directly.
+
+## What it can do
+
+- **Pages of actions:** every page shows labels next to the keys on the side of the screen. A key can press a key or key combination in your game, switch to another page, or go back.
+- **Profiles:** a profile holds all pages of one setup. Plugins bring their own profiles; you can change them or build your own from scratch.
+- **Live values:** a plugin can show values from the game on the screen, for example a status that changes while you play.
+- **Several devices at once:** use two units side by side, for example a captain and a first officer unit, each with its own profile.
+- **Try without hardware:** *Simulate Device* shows the device on screen, so you can click its keys and try a profile without owning the device.
+- **Your own look:** move keys around, change their captions and use a photo of your own device as the picture.
+- **Safe plugins:** every plugin runs on its own with limited rights. The app asks you before a new plugin is used, and again whenever its file changes.
+- **Updates:** the app looks for a new version once a day and asks before it installs anything. You can turn this off in Settings > General.
+
+## Supported devices
+
+| Device | Status |
+|---|---|
+| WINCTRL MCDU-32 | Supported (tested with the captain unit) |
+
+More devices can be added through device plugins.
+
+## System requirements
+
+- Windows 10 (version 1803 or newer) or Windows 11
+- A supported device, or none at all to try things out with *Simulate Device*
+
+Close the maker's own software for the device (for example WinWing SimAppPro) while Project MCDU 360° runs. Two programs on one device get in each other's way.
+
+## Next steps
+
+[Installation](Installation) · [Getting Started](Getting-Started) · [Profiles](Profiles)
