@@ -14,7 +14,7 @@ Select a profile and choose **Edit**. Click a key on the device picture and choo
 
 | Mode | What the key does |
 |---|---|
-| Normal | Hands the key to the plugin, which decides what happens. |
+| Normal | The app does nothing; the game sees the key as a plain button of the device. The plugin still hears about it. |
 | Keyboard | Presses a key or key combination. Record it by simply pressing it. |
 | Go to page | Switches to another page of the profile. |
 | Back | Returns to the page you came from. |

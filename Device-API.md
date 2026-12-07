@@ -1,0 +1,420 @@
+# Device API
+
+**Interface version 1** · Project MCDU 360° 0.1.0 and later
+
+A device plugin is a Windows DLL that drives one kind of hardware: a panel with keys, and optionally a character screen, lamps, backlights and dials (rotary knobs, double knobs, potentiometers). It **describes** the hardware, so the app can draw it, let profiles use its keys and lamps and show its screen, and it **talks** to the hardware.
+
+Game logic belongs in a plugin: see [Plugin API](Plugin-API). The two kinds are separate DLLs.
+
+## Contents
+
+1. [Binary interface](#binary-interface)
+2. [Runtime environment](#runtime-environment)
+3. [Lifecycle](#lifecycle)
+4. [Constants](#constants)
+5. [Records](#records)
+6. [Host functions](#host-functions)
+7. [Describing the hardware](#describing-the-hardware)
+8. [Dials](#dials)
+9. [Units](#units)
+10. [Output](#output)
+11. [Settings](#settings)
+12. [Preview picture](#preview-picture)
+13. [About window and licence](#about-window-and-licence)
+14. [Other programs on the hardware](#other-programs-on-the-hardware)
+15. [Versioning](#versioning)
+16. [Pascal declarations](#pascal-declarations)
+
+## Binary interface
+
+The same rules as for plugins apply (see [Plugin API: Binary interface](Plugin-API#binary-interface)): a **32-bit** Windows DLL, `stdcall` everywhere, C record layout, `int32_t` integers, zero-terminated **UTF-8** strings that stay owned by whoever made them, no exceptions across the boundary.
+
+```c
+typedef McduDeviceApi *(__stdcall *McduDeviceInitFunc)(McduDeviceHostApi *host);
+/* exported as: Mcdu360DeviceInit */
+```
+
+Put your DLL in a folder of its own inside the app's device folder, for example `devices\MyPanel\MyPanel.dll`. The app looks at the device folder and one level of subfolders for DLLs that export `Mcdu360DeviceInit`.
+
+The device API uses these definitions of the plugin API: `MCDU_OK`, `MCDU_ERROR`, `MCDU_LOG_*`, `MCDU_SETTING_*`, `MCDU_LICENSE_*` and `McduSettingDef`.
+
+## Runtime environment
+
+A device plugin runs in a helper process of its own, like a plugin.
+
+- **Rights:** restricted normal rights (no administrator rights, no privileges, cannot start programs). Low rights would block USB writes.
+- **Threads:** you may call `KeyEvent`, `DialEvent` and `UnitLost` from **any thread**, for example your reader thread. Every call into your DLL comes from the helper's main thread, and `Log` and `WriteSetting` must be called from it too.
+- **Output does not wait:** `WriteScreen`, `SetLamp` and `SetBacklight` are sent without waiting for your answer, so the app never stalls on the hardware. Their results are not read.
+- **Colours are asked once:** `GetColour` is called for all colours after loading, after `SelectPanel` and after your settings window closes, not per cell.
+- **While your settings window is open**, screen output is held back. The app draws every panel again when the window closes.
+- **Crashes and hangs:** the app treats your panels as unplugged and keeps running. A call that does not return within 10 seconds counts as a hang (your own windows are exempt).
+- **The user allows it first**, by name, version, maker and SHA-256, as for plugins.
+
+## Lifecycle
+
+1. The app calls `Mcdu360DeviceInit(host)`. It refuses the DLL if the result is `NULL`, `Id` is `NULL` or `ApiVersion` is outside the range it supports.
+2. It asks `GetBlocker` (if set). A message there ends the app.
+3. It reads the description: preview size, screen, keys, lamps, backlights, dials, settings.
+4. It hands over the stored settings (`SelectPanel` and `SetSettingValue` per panel), then asks for `GetPreviewImage` and `GetColour`.
+5. To connect: `FindUnits`, `OpenUnit`, `BindUnit`, then the screen, lamps and backlights.
+6. While connected you report keys and dials; the app sends output.
+7. On disconnect, exit or a change of device: `CloseUnit`.
+8. `Shutdown` once before the DLL is unloaded.
+
+## Constants
+
+```c
+#define MCDU_DEVICE_API_VERSION     1
+#define MCDU_DEVICE_API_MIN_VERSION 1
+
+/* Screen colours (McduScreenCell.Colour). Map them to what your hardware shows. */
+#define MCDU_COLOUR_BLACK    0
+#define MCDU_COLOUR_AMBER    1
+#define MCDU_COLOUR_WHITE    2
+#define MCDU_COLOUR_CYAN     3
+#define MCDU_COLOUR_GREEN    4
+#define MCDU_COLOUR_MAGENTA  5
+#define MCDU_COLOUR_RED      6
+#define MCDU_COLOUR_YELLOW   7
+#define MCDU_COLOUR_BROWN    8
+#define MCDU_COLOUR_GREY     9
+#define MCDU_COLOUR_KHAKI   10
+
+#define MCDU_CELL_SMALL 1          /* McduScreenCell.Flags: small font */
+
+/* McduKeyInfo.Side: line select keys next to the screen */
+#define MCDU_SIDE_NONE  0
+#define MCDU_SIDE_LEFT  1
+#define MCDU_SIDE_RIGHT 2
+
+/* McduKeyInfo.Role: what the key does besides its profile action */
+#define MCDU_KEY_ROLE_NONE     0
+#define MCDU_KEY_ROLE_BRIGHTER 1   /* every backlight 10 % brighter */
+#define MCDU_KEY_ROLE_DIMMER   2   /* every backlight 10 % darker */
+
+/* McduBacklightInfo.Kind: which brightness slider in the app sets it */
+#define MCDU_BACKLIGHT_KEYS    0
+#define MCDU_BACKLIGHT_DISPLAY 1
+#define MCDU_BACKLIGHT_LAMPS   2
+#define MCDU_BACKLIGHT_OTHER   3
+
+/* McduDialInfo.Kind */
+#define MCDU_DIAL_ENCODER 0        /* endless, reports steps */
+#define MCDU_DIAL_DOUBLE  1        /* outer and inner ring on one axis */
+#define MCDU_DIAL_POT     2        /* potentiometer: fixed range, reports its position */
+
+/* DialEvent part */
+#define MCDU_DIAL_OUTER 0          /* the ring of an encoder or potentiometer; outer ring of a double knob */
+#define MCDU_DIAL_INNER 1          /* inner ring of a double knob */
+#define MCDU_DIAL_PUSH  2          /* value 1 = pressed, 0 = released */
+
+#define MCDU_DIAL_MAX           1000  /* potentiometer positions 0..MCDU_DIAL_MAX */
+#define MCDU_DIAL_DEFAULT_STEPS 20    /* used when McduDialInfo.Steps is 0 */
+```
+
+## Records
+
+```c
+typedef struct McduDeviceHostApi {
+    int32_t ApiVersion;    /* the app's MCDU_DEVICE_API_VERSION */
+    void *Context;         /* pass back unchanged */
+    void (__stdcall *Log)(void *context, int32_t level, const char *msg);
+    void (__stdcall *KeyEvent)(void *context, void *handle, int32_t keyIndex, int32_t pressed);
+    void (__stdcall *UnitLost)(void *context, void *handle);
+    void (__stdcall *WriteSetting)(void *context, const char *key, const char *value);
+    void (__stdcall *DialEvent)(void *context, void *handle, int32_t dialIndex,
+                                int32_t part, int32_t value);
+} McduDeviceHostApi;
+
+typedef struct McduScreenInfo {
+    int32_t Rows, Cols;    /* characters; Rows = 0: no screen */
+    int32_t X, Y, W, H;    /* place in the preview */
+} McduScreenInfo;
+
+typedef struct McduKeyInfo {
+    const char *Name;      /* unique, used in profiles, e.g. "F-PLN" */
+    const char *Caption;   /* drawn on the key; may be NULL */
+    int32_t Side;          /* MCDU_SIDE_* */
+    int32_t Line;          /* 1..6 for line select keys, top to bottom */
+    int32_t X, Y, W, H;    /* W = 0: not drawn */
+    int32_t Role;          /* MCDU_KEY_ROLE_* */
+} McduKeyInfo;
+
+typedef struct McduLampInfo {
+    const char *Name;      /* unique, used in profiles, e.g. "FAIL" */
+    int32_t X, Y, W, H;
+} McduLampInfo;
+
+typedef struct McduDialInfo {
+    const char *Name;      /* unique among the dials, e.g. "HDG" */
+    const char *Caption;   /* drawn next to the dial; may be NULL */
+    int32_t Kind;          /* MCDU_DIAL_ENCODER, _DOUBLE or _POT */
+    int32_t HasPush;       /* 1 = can be pressed */
+    int32_t Steps;         /* potentiometers: steps over the range (0 = 20); encoders: 0 */
+    int32_t X, Y, W, H;    /* drawn round: make it square */
+} McduDialInfo;
+
+typedef struct McduBacklightInfo {
+    const char *Name;
+    int32_t Kind;          /* MCDU_BACKLIGHT_* */
+    int32_t DefaultPercent;/* 0..100 */
+} McduBacklightInfo;
+
+typedef struct McduScreenCell {
+    uint32_t Ch;           /* Unicode code point; 0 or 32 = blank */
+    int32_t Colour;        /* MCDU_COLOUR_* */
+    int32_t Flags;         /* MCDU_CELL_* */
+} McduScreenCell;
+
+typedef struct McduDeviceApi {
+    int32_t ApiVersion;          /* set to MCDU_DEVICE_API_VERSION */
+    const char *Id;              /* unique, e.g. "maker.model" */
+    const char *Name;
+    const char *Version;
+    const char *Maker;
+    const char *Description;
+    int32_t PreviewWidth;        /* your coordinate system for the preview */
+    int32_t PreviewHeight;
+    const char *PreviewImage;    /* picture file next to the DLL; may be NULL */
+
+    int32_t (__stdcall *GetScreen)(McduScreenInfo *info);
+    int32_t (__stdcall *GetKeyCount)(void);
+    int32_t (__stdcall *GetKey)(int32_t index, McduKeyInfo *info);
+    int32_t (__stdcall *GetLampCount)(void);
+    int32_t (__stdcall *GetLamp)(int32_t index, McduLampInfo *info);
+    int32_t (__stdcall *GetBacklightCount)(void);
+    int32_t (__stdcall *GetBacklight)(int32_t index, McduBacklightInfo *info);
+
+    int32_t (__stdcall *GetSettingCount)(void);
+    int32_t (__stdcall *GetSetting)(int32_t index, McduSettingDef *def);
+    void    (__stdcall *SetSettingValue)(const char *key, const char *value);
+
+    int32_t (__stdcall *FindUnits)(void);
+    const char *(__stdcall *GetUnitName)(int32_t index);
+    void   *(__stdcall *OpenUnit)(int32_t index);
+    void    (__stdcall *CloseUnit)(void *handle);
+
+    int32_t (__stdcall *WriteScreen)(void *handle, const McduScreenCell *cells, int32_t count);
+    int32_t (__stdcall *SetLamp)(void *handle, int32_t index, int32_t isOn);
+    int32_t (__stdcall *SetBacklight)(void *handle, int32_t index, int32_t percent);
+    void    (__stdcall *Shutdown)(void);
+
+    uint32_t (__stdcall *GetColour)(int32_t colour);               /* optional */
+    int32_t (__stdcall *ShowConfig)(void *parentWindow);           /* optional */
+
+    const char *Date;            /* "YYYY-MM-DD"; optional */
+    const char *Website;         /* optional */
+    const char *Copyright;       /* optional */
+
+    int32_t (__stdcall *GetPreviewImage)(const void **data, int32_t *size); /* optional */
+    void    (__stdcall *ShowAbout)(void *parentWindow);            /* optional */
+    int32_t (__stdcall *SelectPanel)(const char *panel);           /* optional, with BindUnit */
+    int32_t (__stdcall *BindUnit)(void *handle, const char *panel);/* optional, with SelectPanel */
+    const char *(__stdcall *GetBlocker)(void);                     /* optional */
+    const char *(__stdcall *GetLicense)(int32_t which);            /* optional */
+    int32_t (__stdcall *GetDialCount)(void);                       /* optional, with GetDial */
+    int32_t (__stdcall *GetDial)(int32_t index, McduDialInfo *info);
+} McduDeviceApi;
+```
+
+The app zeroes every info record before it calls `GetKey`, `GetLamp`, `GetDial` and so on, so fields you leave alone are 0 or `NULL`. Each `Get...(index, info)` fills `info` for `0 <= index < count` and returns `MCDU_OK`.
+
+## Host functions
+
+**`Log(context, level, msg)`** writes to the app's log (main thread only).
+
+**`KeyEvent(context, handle, keyIndex, pressed)`**: a key of the unit `handle` went down (`pressed` = 1) or up (0). `keyIndex` is the index in your key list. Any thread.
+
+**`DialEvent(context, handle, dialIndex, part, value)`**: a dial moved (see [Dials](#dials)). Any thread.
+
+**`UnitLost(context, handle)`**: the unit stopped responding, for example because it was unplugged. The app then calls `CloseUnit` and reconnects later if the user wants that. Any thread.
+
+**`WriteSetting(context, key, value)`** stores a setting. Main thread, and only while `ShowConfig` runs.
+
+## Describing the hardware
+
+- **Preview:** `PreviewWidth` × `PreviewHeight` is a coordinate system of your choice (for example 1000 × 1600). The screen, every key, lamp and dial is placed in it with `X, Y, W, H`; the app scales it to fit its window.
+- **Screen** (`GetScreen`): rows and columns of characters and the screen's place. `Rows = 0` means no screen.
+- **Keys:** a unique `Name`, an optional `Caption` and a place. Line select keys next to the screen set `Side` and `Line` (1 to 6); they become the side keys `L1`–`L6` and `R1`–`R6` that profiles set per page. `Role` marks brightness keys: the app then makes all backlights 10 % brighter or darker while they are pressed.
+- **Lamps:** a unique `Name` and a place.
+- **Backlights:** a name, the brightness slider that sets it (`Kind`) and a default percentage.
+- **Dials:** see below.
+
+The indexes in these lists are what `KeyEvent`, `DialEvent`, `SetLamp` and `SetBacklight` use. Profiles store key and lamp **names**, so keep names stable between versions of your device plugin.
+
+## Dials
+
+| `Kind` | What it is | What you report with `DialEvent` |
+|---|---|---|
+| `MCDU_DIAL_ENCODER` | An endless knob with detents. | Part `MCDU_DIAL_OUTER`, value = steps since your last call, positive clockwise. |
+| `MCDU_DIAL_DOUBLE` | An outer and an inner ring on one axis. | Part `MCDU_DIAL_OUTER` or `MCDU_DIAL_INNER`, value = steps of that ring. |
+| `MCDU_DIAL_POT` | A potentiometer with a fixed range. | Part `MCDU_DIAL_OUTER`, value = new position 0 to 1000. Report it once after `OpenUnit`, then on every change. |
+
+- `HasPush` = 1 for a knob that can be pressed: report `MCDU_DIAL_PUSH` with value 1 when pressed and 0 when released. Potentiometers have no push.
+- `Steps` (potentiometers only): how many steps the app makes from the whole range; 0 means 20.
+- Report what the hardware did: several steps in one call are fine (the app runs the action once per step, up to 50 per call).
+- In the app every part becomes a key of its own named after the dial: `HDG RIGHT`, `HDG LEFT`, `COM OUTER RIGHT`, `COM INNER LEFT`, `VOL UP`, `VOL DOWN`, `HDG PUSH` and so on. So no key name may start with a dial's name followed by a space.
+
+## Units
+
+One DLL can drive several connected units of its kind, for example two identical panels side by side.
+
+1. `FindUnits()` looks for connected units and returns how many there are. `GetUnitName(index)` returns a display name. The app stores the name to open the same unit next time, so give units that can be told apart different names. Units with the same name get " #2", " #3" added in the order you list them.
+2. `OpenUnit(index)` opens a unit and starts reading it. Return a handle (any non-`NULL` pointer you choose), or `NULL` on failure.
+3. `CloseUnit(handle)` stops reading and closes it. After it returns, never call `KeyEvent`, `DialEvent` or `UnitLost` for that handle again.
+
+## Output
+
+- `WriteScreen(handle, cells, count)`: the whole screen, `Rows * Cols` cells, row by row.
+- `SetLamp(handle, index, isOn)`: 1 = on, 0 = off.
+- `SetBacklight(handle, index, percent)`: 0 to 100.
+
+Return `MCDU_OK`. The app does not wait for the result.
+
+`GetColour(colour)` *(optional)* returns the colour your screen really shows for an `MCDU_COLOUR_*` number, as `0xRRGGBB`, so the app's preview and profile editor use the same colours.
+
+## Settings
+
+As for plugins: `GetSettingCount` / `GetSetting` list the values the app stores for you, `SetSettingValue` hands them over, and `ShowConfig(parentWindow)` *(optional)* shows your own settings window, modal, owned by the app's `HWND`. Store changed values with `WriteSetting` and return 1 when something changed. The app does not reopen units after a change: apply new values to open units yourself before `ShowConfig` returns.
+
+**Settings per panel** *(optional)*. The user can add several entries of your kind, and each may look different. Offer `SelectPanel` and `BindUnit` (both or neither):
+
+- `SelectPanel(panel)`: `panel` is the app's id for one entry, for example `maker.model` or `maker.model#2`. Keep one set of settings per id, starting from your defaults. Until the next `SelectPanel`, `SetSettingValue`, `ShowConfig`, `GetPreviewImage` and `GetColour` are about that entry, and `WriteSetting` stores into it. Return `MCDU_OK`.
+- `BindUnit(handle, panel)`: called right after `OpenUnit`; from then on that unit uses that entry's settings. Return `MCDU_OK`.
+
+Without them, all entries share one set of settings.
+
+## Preview picture
+
+`GetPreviewImage(data, size)` *(optional)* hands the app the bytes of a PNG or JPG file: set `*data` and `*size` and return `MCDU_OK`. Keep the bytes valid until the next call or until the DLL is unloaded. Any other result means "no picture"; the app then tries the file named in `PreviewImage`, then draws a plain dark panel. It is called after loading and again whenever `ShowConfig` returns 1.
+
+The picture is stretched over the whole preview, and the app draws the screen, keys, lamps and dials on top. So it must have the shape of `PreviewWidth` × `PreviewHeight` and show the hardware cropped exactly to its edges. Check pictures a user picks (format, size, shape) and fall back to one that works, logging the reason with `Log`.
+
+## About window and licence
+
+- `Name`, `Version`, `Maker`, `Description`, `Date`, `Website` and `Copyright` are shown in the app's settings and Help > About, exactly as for plugins.
+- `ShowAbout(parentWindow)` *(optional)* shows your own About window, modal. Without it the app shows those fields itself.
+- `GetLicense(which)` *(optional)* returns your licence (`MCDU_LICENSE_OWN`) and the third-party notices (`MCDU_LICENSE_THIRD_PARTY`) as UTF-8. The user agrees to your licence before the DLL loads for the first time. If you include code under a licence that asks binaries to carry its notice (BSD, MIT), return that notice here.
+
+## Other programs on the hardware
+
+Many devices come with their maker's own program, and two programs on one device get in each other's way. `GetBlocker()` *(optional)* is asked once at start, before any unit is opened. Return `NULL` or `""` when the hardware is free. Otherwise return a message for the user that names the program and says how to close it; the app shows it as an error and quits.
+
+## Versioning
+
+The same rules as for plugins: set `ApiVersion` to `MCDU_DEVICE_API_VERSION` (1); the app loads device plugins between `MCDU_DEVICE_API_MIN_VERSION` and its own version; later versions only add fields at the end of the records; check `host->ApiVersion` before you use a host field that a later version adds.
+
+## Pascal declarations
+
+Uses `MCDU_OK`, `MCDU_LOG_*`, `PMcduSettingDef` and the other definitions from the [Plugin API](Plugin-API#pascal-declarations).
+
+```pascal
+{$PACKRECORDS C}
+
+const
+  MCDU_DEVICE_API_VERSION = 1;
+  MCDU_DEVICE_API_MIN_VERSION = 1;
+  MCDU_DEVICE_ENTRY_NAME = 'Mcdu360DeviceInit';
+  MCDU_COLOUR_BLACK = 0;  MCDU_COLOUR_AMBER = 1;  MCDU_COLOUR_WHITE = 2;
+  MCDU_COLOUR_CYAN = 3;  MCDU_COLOUR_GREEN = 4;  MCDU_COLOUR_MAGENTA = 5;
+  MCDU_COLOUR_RED = 6;  MCDU_COLOUR_YELLOW = 7;  MCDU_COLOUR_BROWN = 8;
+  MCDU_COLOUR_GREY = 9;  MCDU_COLOUR_KHAKI = 10;
+  MCDU_CELL_SMALL = 1;
+  MCDU_SIDE_NONE = 0;  MCDU_SIDE_LEFT = 1;  MCDU_SIDE_RIGHT = 2;
+  MCDU_KEY_ROLE_NONE = 0;  MCDU_KEY_ROLE_BRIGHTER = 1;  MCDU_KEY_ROLE_DIMMER = 2;
+  MCDU_BACKLIGHT_KEYS = 0;  MCDU_BACKLIGHT_DISPLAY = 1;
+  MCDU_BACKLIGHT_LAMPS = 2;  MCDU_BACKLIGHT_OTHER = 3;
+  MCDU_DIAL_ENCODER = 0;  MCDU_DIAL_DOUBLE = 1;  MCDU_DIAL_POT = 2;
+  MCDU_DIAL_OUTER = 0;  MCDU_DIAL_INNER = 1;  MCDU_DIAL_PUSH = 2;
+  MCDU_DIAL_MAX = 1000;  MCDU_DIAL_DEFAULT_STEPS = 20;
+
+type
+  PMcduDeviceHostApi = ^TMcduDeviceHostApi;
+  TMcduDeviceHostApi = record
+    ApiVersion: Int32;
+    Context: Pointer;
+    Log: procedure(Context: Pointer; Level: Int32; Msg: PAnsiChar); stdcall;
+    KeyEvent: procedure(Context, Handle: Pointer; KeyIndex, Pressed: Int32); stdcall;
+    UnitLost: procedure(Context, Handle: Pointer); stdcall;
+    WriteSetting: procedure(Context: Pointer; Key, Value: PAnsiChar); stdcall;
+    DialEvent: procedure(Context, Handle: Pointer; DialIndex, Part, Value: Int32); stdcall;
+  end;
+
+  PMcduScreenInfo = ^TMcduScreenInfo;
+  TMcduScreenInfo = record
+    Rows, Cols, X, Y, W, H: Int32;
+  end;
+
+  PMcduKeyInfo = ^TMcduKeyInfo;
+  TMcduKeyInfo = record
+    Name, Caption: PAnsiChar;
+    Side, Line, X, Y, W, H, Role: Int32;
+  end;
+
+  PMcduLampInfo = ^TMcduLampInfo;
+  TMcduLampInfo = record
+    Name: PAnsiChar;
+    X, Y, W, H: Int32;
+  end;
+
+  PMcduDialInfo = ^TMcduDialInfo;
+  TMcduDialInfo = record
+    Name, Caption: PAnsiChar;
+    Kind, HasPush, Steps, X, Y, W, H: Int32;
+  end;
+
+  PMcduBacklightInfo = ^TMcduBacklightInfo;
+  TMcduBacklightInfo = record
+    Name: PAnsiChar;
+    Kind, DefaultPercent: Int32;
+  end;
+
+  PMcduScreenCell = ^TMcduScreenCell;
+  TMcduScreenCell = record
+    Ch: UInt32;
+    Colour, Flags: Int32;
+  end;
+
+  PMcduDeviceApi = ^TMcduDeviceApi;
+  TMcduDeviceApi = record
+    ApiVersion: Int32;
+    Id, Name, Version, Maker, Description: PAnsiChar;
+    PreviewWidth, PreviewHeight: Int32;
+    PreviewImage: PAnsiChar;
+    GetScreen: function(Info: PMcduScreenInfo): Int32; stdcall;
+    GetKeyCount: function: Int32; stdcall;
+    GetKey: function(Index: Int32; Info: PMcduKeyInfo): Int32; stdcall;
+    GetLampCount: function: Int32; stdcall;
+    GetLamp: function(Index: Int32; Info: PMcduLampInfo): Int32; stdcall;
+    GetBacklightCount: function: Int32; stdcall;
+    GetBacklight: function(Index: Int32; Info: PMcduBacklightInfo): Int32; stdcall;
+    GetSettingCount: function: Int32; stdcall;
+    GetSetting: function(Index: Int32; Def: PMcduSettingDef): Int32; stdcall;
+    SetSettingValue: procedure(Key, Value: PAnsiChar); stdcall;
+    FindUnits: function: Int32; stdcall;
+    GetUnitName: function(Index: Int32): PAnsiChar; stdcall;
+    OpenUnit: function(Index: Int32): Pointer; stdcall;
+    CloseUnit: procedure(Handle: Pointer); stdcall;
+    WriteScreen: function(Handle: Pointer; Cells: PMcduScreenCell; Count: Int32): Int32; stdcall;
+    SetLamp: function(Handle: Pointer; Index, IsOn: Int32): Int32; stdcall;
+    SetBacklight: function(Handle: Pointer; Index, Percent: Int32): Int32; stdcall;
+    Shutdown: procedure; stdcall;
+    GetColour: function(Colour: Int32): UInt32; stdcall;
+    ShowConfig: function(ParentWindow: Pointer): Int32; stdcall;
+    Date, Website, Copyright: PAnsiChar;
+    GetPreviewImage: function(Data: PPointer; Size: PInt32): Int32; stdcall;
+    ShowAbout: procedure(ParentWindow: Pointer); stdcall;
+    SelectPanel: function(Panel: PAnsiChar): Int32; stdcall;
+    BindUnit: function(Handle: Pointer; Panel: PAnsiChar): Int32; stdcall;
+    GetBlocker: function: PAnsiChar; stdcall;
+    GetLicense: function(Which: Int32): PAnsiChar; stdcall;
+    GetDialCount: function: Int32; stdcall;
+    GetDial: function(Index: Int32; Info: PMcduDialInfo): Int32; stdcall;
+  end;
+
+  TMcduDeviceInitFunc = function(Host: PMcduDeviceHostApi): PMcduDeviceApi; stdcall;
+
+// In the library:
+//   function Mcdu360DeviceInit(Host: PMcduDeviceHostApi): PMcduDeviceApi; stdcall;
+//   exports Mcdu360DeviceInit;
+```

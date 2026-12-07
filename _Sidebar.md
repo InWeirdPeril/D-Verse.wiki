@@ -12,5 +12,8 @@
 
 **Developers**
 - [For Developers](For-Developers)
+- [Plugin API](Plugin-API)
+- [Device API](Device-API)
+- [Profile Format](Profile-Format)
 
 **[Legal](Legal)**

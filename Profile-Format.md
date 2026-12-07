@@ -1,0 +1,167 @@
+# Profile Format
+
+A profile is a UTF-8 JSON file with the extension `.json`. You normally make and change profiles in the app's **profile editor** (main window > New profile / Edit profile), so you rarely need to edit the JSON by hand.
+
+- Profiles that come with a plugin live in the plugin's folder; the plugin lists them with `GetProfile` (see [Plugin API](Plugin-API)). They are replaced when the plugin is rebuilt or updated, so the editor never overwrites them: saving one creates a modified copy.
+- Modified profiles (edited copies of plugin profiles) and custom profiles (made with New) live in the **profile folder** (Settings > Profiles). They are listed under the plugin named in their `plugin` field, or under "Use device without plugin" when they have none.
+
+## How a profile works
+
+- A profile is a flat list of **pages**. A page is one screen design: the title on the top line, plus a label next to each of the 12 side keys.
+- The **side keys** (L1–L6 left, R1–R6 right) are set per page.
+- **All other keys** (F-PLN, PROG, MCDU MENU, digits, letters…) are set once for the whole profile.
+- **Dials** (on devices that have them) have one action per part, e.g. turn right, turn left and push. They are set for the whole profile, and a page can give a part its own action; see [Dials](#dials).
+- The **lamps** are also set once for the whole profile; see [Lamps](#lamps). Key and lamp names come from the device plugin; on the WINCTRL MCDU-32 the 9 lamps are FAIL, FM, MCDU, MENU, FM1, IND, RDY, LINE and FM2.
+- Every key does one of these. Keys that are not set are **Normal**.
+
+| Mode | `action` | What happens |
+|---|---|---|
+| Normal | *(empty or left out)* | The app does nothing. The game sees the key as a plain joystick button. |
+| Keyboard | `tap:<combo>` | Presses and releases the combo, e.g. `tap:I`, `tap:LCtrl+F1`. |
+| Keyboard (hold) | `hold:<combo>` | Holds the combo as long as the panel key is held. |
+| Go to page | `page:<id>` | Shows that page. |
+| Back | `back` | Shows the page that was on the screen before. |
+| Plugin action | the action's id, e.g. `debug.count` | Passed to the profile's plugin. The editor lists the actions the plugin offers. |
+| Another device's plugin action | `@<plugin>:<id>`, e.g. `@demo:debug.count` | Passed to that plugin, which another ticked device must be using; see [Device combinations](#device-combinations). |
+
+Also understood: `seq:<combo>,<combo>,...` (several taps in a row), `next`, `prev`, `home` (start page) and `reset` (clears remembered on/off states).
+
+## Example
+
+```json
+{
+  "name": "Generic ship",
+  "description": "Shown in the profile list",
+  "author": "you",
+  "version": "1.0",
+  "plugin": "demo",
+  "startPage": "flight",
+  "keys": { "F-PLN": "page:flight", "MCDU MENU": "page:flight", "CLR": "reset" },
+  "pages": [
+    {
+      "id": "flight",
+      "title": "FLIGHT",
+      "L1": { "small": "SHIP", "label": "FLIGHT RDY", "action": "tap:R" },
+      "L2": { "label": "GEAR", "action": "tap:N", "toggle": true, "on": "DOWN", "off": "UP" },
+      "R5": { "label": "INFO", "action": "page:info", "colour": "green" },
+      "R6": { "label": "RETURN", "action": "back" }
+    }
+  ]
+}
+```
+
+## Fields
+
+Profile:
+- `name`, `description`, `author`, `version`: shown in the app.
+- `basedOn`: set by the editor on a modified profile: the file name of the plugin profile it was copied from. The app shows such a profile as "Modified", one without it as "Custom".
+- `plugin`: id of the plugin the profile is for (e.g. `demo`). Leave it out for profiles used without a plugin ("Use device without plugin").
+- `device`: id of the device plugin the profile was made for (e.g. `winctrl.mcdu32`). The editor fills it in on save. Keys and lamps the active device does not have are ignored.
+- `startPage`: id of the page shown first. Default: the first page.
+- `keys`: the other panel keys, name = action (see key names below).
+- `lamps`: the lamps, lamp name (from the device) = lamp settings (see [Lamps](#lamps)).
+- `layout` (optional): the profile's own layout of the device, made with the **Layout** button on the main window: where the screen, keys and lamps are drawn and what the keys say, in the Layout Designer's JSON format (`"format": "mcdu360.layout"`). It is laid over the device plugin's layout by key and lamp name, so keys it does not know stay where the device plugin puts them. Leave it out for the device plugin's layout.
+- `layoutPicture` (optional): the profile's own picture of the device, a PNG or JPG file as base64. Leave it out for the device's picture.
+- `pages`: the pages, in the order the editor shows them.
+
+Page:
+- `id`: used by `page:<id>` links. The editor makes it from the title and keeps it when you rename the page.
+- `title`: top line of the screen.
+- `keys` (optional): dial parts with their own action on this page, part name = action, e.g. `{ "HDG RIGHT": "tap:PageUp" }`. An empty action means Normal on this page. Parts not listed use the profile's `keys`.
+- `L1`–`L6`, `R1`–`R6`: the side keys, top to bottom. Each has:
+  - `label`: big text next to the key (up to 11 characters). Keys that do something get a `<` or `>` arrow and are cyan unless `colour` says otherwise. Normal keys are white, without an arrow.
+  - `small`: small text on the line above.
+  - `action`: see the table above.
+  - `colour`: label colour, one of `white`, `cyan`, `green`, `amber`, `magenta`, `red`, `yellow`, `grey`.
+  - `toggle`: `true` makes the app remember on/off for this key and show `on` / `off` text (default `ON` / `OFF`) in green / amber on the small line. The state flips only when the key was really sent. The app cannot read the game's real state; a key set to `reset` clears all remembered states.
+
+## Lamps
+
+Click a lamp in the editor's panel picture to set it up. The picture shows the lamps live, so you can watch a trigger work.
+
+```json
+"lamps": {
+  "FAIL": { "mode": "on", "blink": true, "interval": 300 },
+  "FM":   { "mode": "trigger", "match": "all",
+            "when": [ { "status": "ship.shields", "op": "<", "value": "25" } ] },
+  "MENU": { "mode": "trigger", "match": "any",
+            "when": [ { "key": "flight.L2", "op": "on" },
+                      { "page": "info", "op": "shown" } ] }
+}
+```
+
+Lamp:
+- `mode`: `off` (default), `on` (lit while the profile is active) or `trigger` (lit while the conditions match).
+- `match`: `all` (AND, default) or `any` (OR).
+- `when`: the conditions. Each looks at one of these:
+  - `status`: a status value from the profile's plugin. `op` and `value` compare it; which operators make sense depends on the value's type (see [Plugin API](Plugin-API#mcdustatusinfo)): `=`, `!=`, `<`, `<=`, `>`, `>=`, `contains`, or `true` / `false` (no `value`). Numbers use a dot as decimal point.
+  - `key`: the remembered on/off state of a side key with `toggle`, written `<page id>.<key>`, e.g. `flight.L2`. `op` is `on` or `off`.
+  - `page`: a page id. `op` is `shown` or `hidden`.
+- `blink`: `true` makes a lit lamp flash; `interval` is the on and off time in milliseconds (100 to 5000, default 500).
+
+Lamps left out are off. A lamp set to `off` keeps its conditions, so you can switch it off and on again in the editor. Deleting a page removes the conditions that look at it.
+
+## Dials
+
+Devices with dials (rotary knobs, double knobs and potentiometers) get keys named after each dial, one per part:
+
+| Dial | Part names |
+| --- | --- |
+| Encoder `HDG` | `HDG RIGHT`, `HDG LEFT` |
+| Double knob `COM` | `COM OUTER RIGHT`, `COM OUTER LEFT`, `COM INNER RIGHT`, `COM INNER LEFT` |
+| Potentiometer `VOL` | `VOL UP`, `VOL DOWN` |
+| Any dial that can be pushed | `HDG PUSH` |
+
+Each step of a ring runs its part's action once, so turning three detents to the right taps `HDG RIGHT`'s combo three times. A potentiometer makes a step each time it passes one of the steps its device plugin gives it (20 over the whole range unless the device says otherwise). Set the parts in the profile's `keys` like any key; a page can give a part its own action in its own `keys`:
+
+```json
+"keys": { "HDG RIGHT": "tap:PageUp", "HDG LEFT": "tap:PageDown", "HDG PUSH": "page:flight" },
+"pages": [
+  { "id": "radio", "title": "RADIO", "keys": { "HDG RIGHT": "tap:Up", "HDG LEFT": "tap:Down" } }
+]
+```
+
+In the profile editor, click a dial on the picture: its right half picks "turn right", its left half "turn left", the middle of a double knob its inner ring, and a right click the push. **Part** switches between the parts, and **This page only** gives the part its own action on the page shown.
+
+## Key combos
+
+Key names are US keyboard **positions**: on a German QWERTZ keyboard, `Y` and `Z` are the physical keys labelled Z and Y. The editor's **Record** button fills this in for you from the key you press.
+
+Names: letters, digits, `F1`–`F12`, `LShift`, `RShift`, `LCtrl`, `RCtrl`, `LAlt`, `RAlt`, `Space`, `Enter`, `Esc`, `Tab`, `Backspace`, `Insert`, `Delete`, `Home`, `End`, `PageUp`, `PageDown`, `Up`, `Down`, `Left`, `Right`, `Numpad0`–`Numpad9`, `NumpadPlus`, `NumpadMinus`, `NumpadMultiply`, `NumpadDivide`, `NumpadEnter`, `NumpadPeriod`, `Minus`, `Equals`, `LBracket`, `RBracket`, `Semicolon`, `Apostrophe`, `Grave`, `Backslash`, `Comma`, `Period`, `Slash`, `CapsLock`, `NumLock`, `ScrollLock`.
+
+The app always sends keyboard actions itself. When the profile has a plugin, the plugin is asked first and may refuse a key press (the Demo plugin can be set to allow keys only while one window has focus).
+
+## Panel key names
+
+`DIR`, `PROG`, `PERF`, `INIT`, `DATA`, `F-PLN`, `RAD NAV`, `FUEL PRED`, `SEC F-PLN`, `ATC COMM`, `MCDU MENU`, `AIRPORT`, `BRT`, `DIM`, `UP`, `DOWN`, `LEFT`, `RIGHT`, `0`–`9`, `.`, `+/-`, `A`–`Z`, `/`, `SP`, `OVFY`, `CLR`, `BLANK1`, `BLANK2`.
+
+## Placeholders
+
+`{time}` (hh:mm:ss) and `{date}` (DD.MM.YYYY) are built in. Anything else is asked from the plugin, e.g. `{game.focused}`, or from another ticked device's plugin, e.g. `{@demo:debug.counter}` (see [Device combinations](#device-combinations)). Pages with placeholders refresh every second.
+
+A side key can show a live value instead of a fixed label: make its `label` just the placeholder, e.g. `"small": "FUEL (L)", "label": "{ship.fuel}"`. In the editor, tick **Show a plugin value instead of the label** and pick the value; the small line above then says what it is.
+
+## Device combinations
+
+With two or more devices ticked, a profile can also use the actions and values of the plugins the other ticked devices use. The profile still belongs to its own device and plugin; the other plugin's ids get its plugin id in front:
+
+```json
+"L1": { "label": "COUNT", "action": "@demo:debug.count" },
+"L2": { "small": "COUNTER", "label": "{@demo:debug.counter}" }
+```
+
+The same works in `keys`, in a page's `keys` and in lamp status conditions. Key presses are still only reported to the profile's own plugin (KeyEvent); the other plugin only runs the actions it is given.
+
+- The editor lists the other ticked devices' plugins' actions and values after the profile's own, with the plugin's name in front. Actions of a plugin the profile uses whose device is not ticked are greyed out.
+- When no ticked device uses the plugin, the key does nothing and the log says which plugin it needs; a value shows `---`.
+- When both devices use the same plugin, nothing changes: the profile's own plugin already has those actions.
+- Every set of ticked devices keeps its own plugin and profile choices (settings section `[Combo.<device>+<device>]`). Ticking or unticking a device switches the others to the choices made for the new set; a set used for the first time starts with each device's own choices.
+
+## Brightness keys
+
+Keys the device plugin marks as brightness keys (on the MCDU-32: `BRT` and `DIM`) make all backlights 10 % brighter or darker, and keep going while held. The new level is saved like the sliders in Settings. By default that is all they do. To also run their action from `keys`, list them in `brightnessAndAction`:
+
+```json
+"keys": { "DIM": "tap:F1" },
+"brightnessAndAction": [ "DIM" ]
+```
