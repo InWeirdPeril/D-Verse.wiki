@@ -1,6 +1,6 @@
 # D-Verse
 
-D-Verse makes small, free Windows tools for games and simulators. Everything here is made by one person, Tobias Albrecht, in his spare time.
+D-Verse makes small, free Windows tools for games and simulators. Everything here is made by D-Verse as a spare-time project.
 
 ## Projects
 
