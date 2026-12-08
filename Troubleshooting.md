@@ -12,6 +12,9 @@ Its file has changed, for example after you installed a new version of it. Check
 **A plugin stopped working.**
 Plugins run on their own. If one crashes or stops answering, the app shuts it down and keeps running. Restart the app to load it again. The live log (Settings > General) shows what happened.
 
+**Windows says "Windows protected your PC".**
+That is Windows SmartScreen. It shows this for programs it hasn't seen often yet. Choose **More info**, then **Run anyway**. How to check that your file is genuine: [Installation](Installation#if-windows-warns-you).
+
 **My antivirus program warns about the setup.**
 New setup files without a code signature sometimes trigger a false alarm. Every D-Verse setup is digitally signed for updates, and the D-Verse Installer and the app refuse anything that isn't. If in doubt, contact us before you allow it.
 

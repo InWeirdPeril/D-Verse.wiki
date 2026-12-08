@@ -14,6 +14,21 @@
 
 The app is installed for your Windows user only, so it needs no administrator rights.
 
+## If Windows warns you
+
+The first time you start a downloaded D-Verse program, Windows may show **Windows protected your PC**. Windows does that for programs it hasn't seen often yet, and D-Verse programs are not yet signed with a paid code signing certificate.
+
+1. Choose **More info**.
+2. Check that the file name is right, then choose **Run anyway**.
+
+To make sure your file is genuine:
+
+- Download it only from the links on this page (the GitHub releases of D-Verse).
+- Compare its SHA-256 checksum with `SHA256SUMS.txt` on the [releases page](https://github.com/InWeirdPeril/D-Verse/releases). In PowerShell: `Get-FileHash <file>`.
+- The D-Verse Installer and the app's updates also check every setup against D-Verse's digital signature and refuse anything else.
+
+This is only about that Windows message. If your antivirus program reports something, see [Troubleshooting](Troubleshooting) and don't turn it off.
+
 ## Updates
 
 Once a day the app looks for a newer version and asks you before it downloads and installs it. **Help > Check for Updates** looks right away. You can turn the daily check off in **Settings > General**.
