@@ -7,13 +7,26 @@ Project MCDU 360° can be extended with two kinds of DLLs:
 
 Both use a plain C interface (32-bit, `stdcall`, UTF-8 strings), so they can be written in any language that can build a Windows DLL: C, C++, Pascal, Rust and others.
 
+## Developer Kit
+
+The **Project MCDU 360° Developer Kit** has everything in one place:
+
+- the API documentation as offline HTML pages (a copy of the pages below),
+- the declarations ready to use: `mcdu360_plugin.h` and `mcdu360_device.h` for C and C++, `Mcdu360Plugin.pas` and `Mcdu360Device.pas` for Free Pascal and Delphi,
+- a minimal plugin in C,
+- the [Layout Designer](Layout-Designer).
+
+**Download:** in the [D-Verse Installer](https://example.invalid/DVerseInstaller.exe) (recommended), tick *Project MCDU 360° Developer Kit*; it keeps the kit up to date. Or download `MCDU360-DevKit-Setup-<version>.exe` or, if you would rather install nothing, `MCDU360-DevKit-<version>.zip` from the [releases page](https://example.invalid/releases). Each kit matches the app release with the same version.
+
+The declarations and the example are under the MIT licence: copy them into your own projects and change them as you like. The declarations are also printed in full on the API pages, so the kit is a convenience, not a requirement.
+
 ## Reference
 
 | Page | What it covers |
 |---|---|
 | [Plugin API](Plugin-API) | Every function and record of the plugin interface, the rules for strings, memory and threads, and a minimal plugin in C. |
 | [Device API](Device-API) | The device plugin interface: describing the hardware, units, keys, dials, screen output, settings and the preview picture. |
-| [Layout Designer](Layout-Designer) | The tool that draws a device's layout and exports it as C, Pascal or JSON for a device plugin. A separate download. |
+| [Layout Designer](Layout-Designer) | The tool that draws a device's layout and exports it as C, Pascal or JSON for a device plugin. Part of the Developer Kit. |
 | [Layout JSON](Layout-JSON) | The JSON export of a layout, field by field, and how a device plugin reads it at run time. |
 | [Profile Format](Profile-Format) | The JSON format of profiles: pages, keys, lamps, dials and placeholders. |
 

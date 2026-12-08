@@ -6,7 +6,7 @@ The Layout Designer draws the layout of a device: where its screen, keys, lamps 
 
 ## Download
 
-The Layout Designer is a separate download, not part of the setup: `MCDU360-LayoutDesigner-<version>.zip` on the [releases page](https://example.invalid/releases). Unpack it anywhere and run `LayoutDesigner.exe`; it installs nothing. Windows 10 (1803) or 11.
+The Layout Designer is part of the **Project MCDU 360° Developer Kit**, not of the app's setup. Get the kit with the [D-Verse Installer](https://example.invalid/DVerseInstaller.exe) or from the [releases page](https://example.invalid/releases); see [For Developers](For-Developers#developer-kit). The kit's Start menu has a *Layout Designer* entry; in the zip, run `LayoutDesigner.exe`, which installs nothing. Windows 10 (1803) or 11.
 
 ## Workflow
 
