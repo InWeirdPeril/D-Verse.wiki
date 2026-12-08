@@ -2,15 +2,15 @@
 
 ## With the D-Verse Installer (recommended)
 
-1. Download the [D-Verse Installer](D-Verse-Installer).
+1. Download the [D-Verse Installer](https://example.invalid/DVerseInstaller.exe). It is a single program; nothing to unpack.
 2. Start it, tick **Project MCDU 360°** and choose **Next**.
-3. It downloads the newest version, checks it and installs it.
+3. It downloads the newest version, checks its signature and installs it.
 4. On the last page you can start the app right away and let it start with Windows.
 
 ## With the setup file
 
-1. Download the newest setup (`MCDU360-Setup-<version>.exe`) from the releases page.
-2. Run it and follow the steps.
+1. Download the newest setup, [MCDU360-Setup.exe](https://example.invalid/MCDU360-Setup-latest.exe). Older versions are on the [releases page](https://example.invalid/releases).
+2. Run it and follow the steps. On the last page you can start the app right away and let it start with Windows.
 
 The app is installed for your Windows user only, so it needs no administrator rights.
 

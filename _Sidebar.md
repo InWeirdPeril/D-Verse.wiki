@@ -7,9 +7,6 @@
 - [Profiles](Profiles)
 - [Troubleshooting](Troubleshooting)
 
-**D-Verse Installer**
-- [Overview](D-Verse-Installer)
-
 **Developers**
 - [For Developers](For-Developers)
 - [Plugin API](Plugin-API)

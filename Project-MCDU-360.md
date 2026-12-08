@@ -21,6 +21,12 @@ It works with any game that can be controlled by the keyboard, and with games th
 |---|---|
 | WINCTRL MCDU-32 | Supported (tested with the captain unit) |
 
+| Plugin | What it does |
+|---|---|
+| Use device without plugin (built in, the default) | No game plugin needed: keys send keys and key combinations to the game in front, switch pages and set the brightness. Works with any game that can be controlled by the keyboard. |
+
+Plugins for individual games add actions and live values; they go into the plugin folder.
+
 More devices can be added through device plugins.
 
 ## System requirements
@@ -32,4 +38,4 @@ Close the maker's own software for the device (for example WinWing SimAppPro) wh
 
 ## Next steps
 
-[Installation](Installation) · [Getting Started](Getting-Started) · [Profiles](Profiles)
+[Installation](Installation) · [Getting Started](Getting-Started) · [Profiles](Profiles) · [For Developers](For-Developers)
