@@ -1,6 +1,6 @@
 # Device API
 
-**Interface version 1** · Project MCDU 360° 0.1.0 and later
+**Interface version 0.01** · Project MCDU 360° 0.1.0 and later
 
 A device plugin is a Windows DLL that drives one kind of hardware: a panel with keys, and optionally a character screen, lamps, backlights and dials (rotary knobs, double knobs, potentiometers). It **describes** the hardware, so the app can draw it, let profiles use its keys and lamps and show its screen, and it **talks** to the hardware.
 
@@ -64,7 +64,7 @@ A device plugin runs in a helper process of its own, like a plugin.
 ## Constants
 
 ```c
-#define MCDU_DEVICE_API_VERSION     1
+#define MCDU_DEVICE_API_VERSION     1   /* 0.01 */
 #define MCDU_DEVICE_API_MIN_VERSION 1
 
 /* Screen colours (McduScreenCell.Colour). Map them to what your hardware shows. */
@@ -304,7 +304,7 @@ Many devices come with their maker's own program, and two programs on one device
 
 ## Versioning
 
-The same rules as for plugins: set `ApiVersion` to `MCDU_DEVICE_API_VERSION` (1); the app loads device plugins between `MCDU_DEVICE_API_MIN_VERSION` and its own version; later versions only add fields at the end of the records; check `host->ApiVersion` before you use a host field that a later version adds.
+The same rules as for plugins: set `ApiVersion` to `MCDU_DEVICE_API_VERSION` (now `1`, version 0.01; numbers are `major * 100 + minor`, see [Plugin API: Versioning](Plugin-API#versioning)); the app loads device plugins between `MCDU_DEVICE_API_MIN_VERSION` and its own version; a new minor version only adds fields at the end of the records, a new major version is breaking and raises `MCDU_DEVICE_API_MIN_VERSION`; check `host->ApiVersion` before you use a host field that a later version adds.
 
 ## Pascal declarations
 

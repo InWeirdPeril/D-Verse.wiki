@@ -1,6 +1,6 @@
 # Plugin API
 
-**Interface version 1** · Project MCDU 360° 0.1.0 and later
+**Interface version 0.01** · Project MCDU 360° 0.1.0 and later
 
 A plugin is a Windows DLL that connects Project MCDU 360° to a game or another program. It can offer:
 
@@ -79,7 +79,7 @@ The app never loads a plugin into its own process. Every plugin DLL runs in a he
 ## Constants
 
 ```c
-#define MCDU_PLUGIN_API_VERSION     1   /* the version this document describes */
+#define MCDU_PLUGIN_API_VERSION     1   /* 0.01, the version this document describes */
 #define MCDU_PLUGIN_API_MIN_VERSION 1   /* the oldest version the app loads */
 
 /* Results */
@@ -323,9 +323,12 @@ A profile key's action is one of these:
 
 ## Versioning
 
-- Set `McduPluginApi.ApiVersion` to `MCDU_PLUGIN_API_VERSION` of the version you build against (1).
+- Version numbers are whole numbers, `major * 100 + minor`, written as `major.minor`: `1` is version 0.01, `100` would be 1.00. The app's About window shows them that way.
+- Set `McduPluginApi.ApiVersion` to `MCDU_PLUGIN_API_VERSION` of the version you build against (now `1`, version 0.01).
 - The app loads plugins with `MCDU_PLUGIN_API_MIN_VERSION <= ApiVersion <= ` its own `MCDU_PLUGIN_API_VERSION` and refuses others.
-- Later versions only **add fields at the end** of the records. The meaning of existing fields does not change. A plugin built for version 1 keeps working with later apps.
+- A new **minor** version (0.01 → 0.02) only **adds fields at the end** of the records or new optional functions. The meaning of existing fields does not change, so a plugin built for 0.01 keeps working with later apps.
+- A new **major** version (→ 1.00) is a breaking change. `MCDU_PLUGIN_API_MIN_VERSION` then rises to it, and plugins built for older versions are refused until they are rebuilt.
+- The API version is independent of the app's version. Number your own DLL however you like; the app only looks at `ApiVersion`.
 - `McduHostApi.ApiVersion` tells you which version the app speaks. Before you use a field that a later version adds, check that `host->ApiVersion` is high enough.
 - `McduKeyState.Size` tells you how much of the record the app filled in.
 

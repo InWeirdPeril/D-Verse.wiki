@@ -28,13 +28,16 @@ All three use only the public Device API: no other files, units or libraries are
 |---|---|---|---|
 | For | C and C++ plugins | Free Pascal and Delphi plugins | Any language; plugins that read their layout at run time |
 | Contains | `LAYOUT_*` constants, `static const` `McduScreenInfo`, `McduKeyInfo[]`, `McduLampInfo[]`, `McduDialInfo[]` and ready functions | The same with `TMcduScreenInfo`, `TMcduKeyInfo` and so on | The same data, documented in [Layout JSON](Layout-JSON) |
-| Needs | The Device API declarations included first | The Device API declarations (Pascal) first, in the implementation section | A JSON parser |
+| Needs | The Plugin API and Device API declarations included first | The Plugin API and Device API declarations (Pascal) first, in the implementation section | A JSON parser |
 | Change the layout | Export again and rebuild | Export again and rebuild | Replace the file next to the DLL |
 
 ### C header
 
 ```c
-#include "mcdu360_device.h"   /* your copy of the Device API declarations */
+/* your copies of the API declarations: the Device API needs the Plugin
+   API's MCDU_OK, MCDU_ERROR and McduSettingDef too */
+#include "mcdu360_plugin.h"
+#include "mcdu360_device.h"
 #include "DeviceLayout.h"
 
 /* in Mcdu360DeviceInit, when you fill your McduDeviceApi: */
@@ -66,7 +69,7 @@ Empty captions are `NULL`. The functions and arrays are `static`, so include the
 ```pascal
 implementation
 
-{$I DeviceLayout.inc}   // after the Device API declarations
+{$I DeviceLayout.inc}   // after the Plugin API and Device API declarations
 
 // when you fill your TMcduDeviceApi:
 FApi.PreviewWidth := LAYOUT_PREVIEW_WIDTH;
