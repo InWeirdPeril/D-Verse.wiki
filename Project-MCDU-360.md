@@ -20,9 +20,9 @@ It works with any game that can be controlled by the keyboard, and with games th
 | Name | Kind | What it does |
 |---|---|---|
 | WINCTRL MCDU-32 | Device | Supported (tested with the captain unit). |
-| WINCTRL 32 ECAM | Device | Keys, key lights and backlight. Not tested on real hardware yet. |
-| WINCTRL CarrierAce PTO 2 | Device | Keys, switches, handles, indicator lights and backlight. Not tested on real hardware yet. |
-| WINCTRL ViperAce ICP | Device | Display, keys and thumbwheels. Not tested on real hardware yet; the keys have numbers instead of names until the key layout is known. |
+| WINCTRL 32 ECAM | Device - Planned for 0.2.0 | Keys, key lights and backlight. Not tested on real hardware yet. |
+| WINCTRL CarrierAce PTO 2 | Device - Planned for 0.2.0 | Keys, switches, handles, indicator lights and backlight. Not tested on real hardware yet. |
+| WINCTRL ViperAce ICP | Device - Planned for 0.2.0 | Display, keys and thumbwheels. Not tested on real hardware yet; the keys have numbers instead of names until the key layout is known. |
 | Use device without plugin | Plugin (built in, the default) | No game plugin needed: keys send keys and key combinations to the game in front, switch pages and set the brightness. Works with any game that can be controlled by the keyboard. |
 
 Plugins for individual games add actions and live values; they go into the plugin folder.
