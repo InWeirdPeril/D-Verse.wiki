@@ -2,7 +2,7 @@
 
 ## With the D-Verse Installer (recommended)
 
-1. Download the [D-Verse Installer](https://github.com/InWeirdPeril/D-Verse/releases/download/installer-v1.0.0/DVerseInstaller.exe). It is a single program; nothing to unpack.
+1. Download the [D-Verse Installer](https://github.com/InWeirdPeril/D-Verse/releases/download/installer-v1.1.0/DVerseInstaller.exe). It is a single program; nothing to unpack.
 2. Start it, tick **Project MCDU 360°** and choose **Next**.
 3. It downloads the newest version, checks its signature and installs it.
 4. On the last page you can start the app right away and let it start with Windows.
