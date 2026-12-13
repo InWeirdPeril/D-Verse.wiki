@@ -60,6 +60,7 @@ Profile:
 - `startPage`: id of the page shown first. Default: the first page.
 - `keys`: the other panel keys, name = action (see key names below).
 - `lamps`: the lamps, lamp name (from the device) = lamp settings (see [Lamps](#lamps)).
+- `displays` (optional): the segment displays, display name (from the device) = display settings (see [Displays](#displays)).
 - `layout` (optional): the profile's own layout of the device, made with the **Layout** button on the main window: where the screen, keys and lamps are drawn and what the keys say, in the Layout Designer's JSON format (`"format": "mcdu360.layout"`). It is laid over the device plugin's layout by key and lamp name, so keys it does not know stay where the device plugin puts them. Leave it out for the device plugin's layout.
 - `layoutPicture` (optional): the profile's own picture of the device, a PNG or JPG file as base64. Leave it out for the device's picture.
 - `pages`: the pages, in the order the editor shows them.
@@ -100,6 +101,27 @@ Lamp:
 - `blink`: `true` makes a lit lamp flash; `interval` is the on and off time in milliseconds (100 to 5000, default 500).
 
 Lamps left out are off. A lamp set to `off` keeps its conditions, so you can switch it off and on again in the editor. Deleting a page removes the conditions that look at it.
+
+## Displays
+
+Devices with segment displays (rows of 7-segment digits, e.g. the code display of the WINCTRL 32 TCAS; device API 0.02) show what the profile says, the same on every page. Click a display in the editor's picture to set it up; the picture shows it live.
+
+```json
+"displays": {
+  "CODE": { "template": "{xpdr.code}", "leadingZeros": true, "missing": "----" },
+  "SPD":  { "template": "{ap.speed}", "width": 3, "decimals": 0, "sign": "none" }
+}
+```
+
+Display (by the name the device plugin gives it):
+- `template`: what it shows: fixed text, plugin values in braces (see [Placeholders](#placeholders)), or both. Empty or left out: the display stays dark.
+- `width`: how many digits the text may use, counted from the right. `0` or left out: all of them.
+- `decimals`: digits after the decimal point of a number; left out: as the plugin sends it. A display without decimal points always shows whole numbers (rounded).
+- `leadingZeros`: `true` fills a number with zeros on the left up to `width`, e.g. `0042`.
+- `sign`: `minus` (default: a minus for negative numbers), `both` (also a plus for positive numbers; segment displays have no plus, so that digit stays dark) or `none`.
+- `missing`: shown while a plugin value is missing, e.g. while the game is not running. Left out: a dash on every digit.
+
+Text is right-aligned. Text that does not fit shows dashes, and characters the display cannot show stay dark. Displays left out stay dark.
 
 ## Dials
 

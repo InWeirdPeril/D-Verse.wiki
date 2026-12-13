@@ -2,7 +2,7 @@
 
 **For device plugin authors** · Project MCDU 360° 0.1.0 and later
 
-The Layout Designer draws the layout of a device: where its screen, keys, lamps and dials are and what they are called. It exports that layout as a C header, a Pascal include file or JSON, ready for a device plugin (see [Device API](Device-API)). Users of the app don't need it.
+The Layout Designer draws the layout of a device: where its screen, keys, lamps, dials and segment displays are and what they are called. It exports that layout as a C header, a Pascal include file or JSON, ready for a device plugin (see [Device API](Device-API)). Users of the app don't need it.
 
 ## Download
 
@@ -13,8 +13,8 @@ The Layout Designer is part of the **Project MCDU 360° Developer Kit**, not of 
 1. **Start** with an empty layout (a screen and no keys), or open a saved `.mcdulayout` file (File > Open, or start the program with the file).
 2. **Set the coordinate system.** Picture width and height are the `PreviewWidth` × `PreviewHeight` of your device plugin, for example 1000 × 1600. Everything is placed in these units. Set the screen's rows and columns (0 rows = no screen).
 3. **Trace your device.** View > Background Picture shows a photo or drawing of your device behind the outlines.
-4. **Add items.** Add Key, Add Lamp, Add Dial, Duplicate and Delete change the item list. Drag an item to move it, drag the small square at its lower right corner to resize it. Arrow keys move the selected item by one grid step, Shift+arrow keys resize it.
-5. **Name them.** On the right: name, caption, side and line (for line select keys next to the screen), role (brightness keys), and for dials the kind, push and steps. Names are what profiles store, so keep them stable.
+4. **Add items.** Add Key, Add Lamp, Add Dial, Add Display, Duplicate and Delete change the item list. Drag an item to move it, drag the small square at its lower right corner to resize it. Arrow keys move the selected item by one grid step, Shift+arrow keys resize it.
+5. **Name them.** On the right: name, caption, side and line (for line select keys next to the screen), role (brightness keys), for dials the kind, push and steps, and for segment displays the number of digits, whether they have dots and which characters they can show. Names are what profiles store, so keep them stable.
 6. **Save** your work as a `.mcdulayout` file (File > Save, Save As).
 7. **Export** with File > Export Code (Ctrl+E) and pick the format by file type.
 
@@ -27,7 +27,7 @@ All three use only the public Device API: no other files, units or libraries are
 | | C header (`.h`) | Pascal include (`.inc`) | JSON (`.json`) |
 |---|---|---|---|
 | For | C and C++ plugins | Free Pascal and Delphi plugins | Any language; plugins that read their layout at run time |
-| Contains | `LAYOUT_*` constants, `static const` `McduScreenInfo`, `McduKeyInfo[]`, `McduLampInfo[]`, `McduDialInfo[]` and ready functions | The same with `TMcduScreenInfo`, `TMcduKeyInfo` and so on | The same data, documented in [Layout JSON](Layout-JSON) |
+| Contains | `LAYOUT_*` constants, `static const` `McduScreenInfo`, `McduKeyInfo[]`, `McduLampInfo[]`, `McduDialInfo[]`, `McduDisplayInfo[]` and ready functions | The same with `TMcduScreenInfo`, `TMcduKeyInfo` and so on | The same data, documented in [Layout JSON](Layout-JSON) |
 | Needs | The Plugin API and Device API declarations included first | The Plugin API and Device API declarations (Pascal) first, in the implementation section | A JSON parser |
 | Change the layout | Export again and rebuild | Export again and rebuild | Replace the file next to the DLL |
 
@@ -50,6 +50,8 @@ api.GetLampCount  = LayoutGetLampCount;
 api.GetLamp       = LayoutGetLamp;
 api.GetDialCount  = LayoutGetDialCount;   /* optional: leave out without dials */
 api.GetDial       = LayoutGetDial;
+api.GetDisplayCount = LayoutGetDisplayCount; /* optional: segment displays, device API 0.02 */
+api.GetDisplay    = LayoutGetDisplay;
 ```
 
 The header defines:
@@ -57,9 +59,9 @@ The header defines:
 | Name | What it is |
 |---|---|
 | `LAYOUT_PREVIEW_WIDTH`, `LAYOUT_PREVIEW_HEIGHT` | The coordinate system. |
-| `LAYOUT_KEY_COUNT`, `LAYOUT_LAMP_COUNT`, `LAYOUT_DIAL_COUNT` | How many there are. |
+| `LAYOUT_KEY_COUNT`, `LAYOUT_LAMP_COUNT`, `LAYOUT_DIAL_COUNT`, `LAYOUT_DISPLAY_COUNT` | How many there are. |
 | `LAYOUT_SCREEN` | `McduScreenInfo` of the screen. |
-| `LAYOUT_KEYS`, `LAYOUT_LAMPS`, `LAYOUT_DIALS` | Arrays in the order of the designer's list; only present when the count is above 0. The array index is the index for `KeyEvent`, `SetLamp` and `DialEvent`. |
+| `LAYOUT_KEYS`, `LAYOUT_LAMPS`, `LAYOUT_DIALS`, `LAYOUT_DISPLAYS` | Arrays in the order of the designer's list; only present when the count is above 0. The array index is the index for `KeyEvent`, `SetLamp`, `DialEvent` and `WriteDisplay`. |
 | `LayoutGetScreen`, `LayoutGet…Count`, `LayoutGet…` | `static __stdcall` functions with the signatures of the `McduDeviceApi` fields. `LayoutGetKey` and the others return `MCDU_ERROR` for an index out of range. |
 
 Empty captions are `NULL`. The functions and arrays are `static`, so include the header in one source file only.
@@ -81,6 +83,9 @@ FApi.GetLampCount := @LayoutGetLampCount;
 FApi.GetLamp := @LayoutGetLamp;
 FApi.GetDialCount := @LayoutGetDialCount;
 FApi.GetDial := @LayoutGetDial;
+// With segment displays (ApiVersion 2 or later), also:
+FApi.GetDisplayCount := @LayoutGetDisplayCount;
+FApi.GetDisplay := @LayoutGetDisplay;
 ```
 
 The same names as in C, as typed constants and `stdcall` functions. Empty captions are `nil`. Works in `{$mode objfpc}` and `{$mode delphi}`.

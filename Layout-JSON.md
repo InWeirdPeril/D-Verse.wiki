@@ -2,7 +2,7 @@
 
 **Format `mcdu360.device-layout`, version 1** · written by the [Layout Designer](Layout-Designer) (File > Export Code, JSON)
 
-The layout of a device as plain JSON, for device plugins that read their layout at run time instead of compiling it in. Every field maps one to one to a field of the [Device API](Device-API#records) records, so a plugin copies the values into `McduScreenInfo`, `McduKeyInfo`, `McduLampInfo` and `McduDialInfo`.
+The layout of a device as plain JSON, for device plugins that read their layout at run time instead of compiling it in. Every field maps one to one to a field of the [Device API](Device-API#records) records, so a plugin copies the values into `McduScreenInfo`, `McduKeyInfo`, `McduLampInfo`, `McduDialInfo` and `McduDisplayInfo`.
 
 ## Example
 
@@ -29,6 +29,10 @@ The layout of a device as plain JSON, for device plugins that read their layout 
   "dials" : [
     { "name" : "HDG", "caption" : "Heading", "kind" : 1, "hasPush" : 1, "steps" : 0,
       "x" : 400, "y" : 1300, "w" : 160, "h" : 160 }
+  ],
+  "displays" : [
+    { "name" : "CODE", "kind" : 2, "digits" : 4, "chars" : "", "hasDot" : 0,
+      "x" : 60, "y" : 90, "w" : 380, "h" : 120 }
   ]
 }
 ```
@@ -46,7 +50,7 @@ The file is UTF-8 without a byte order mark. The designer writes it indented, bu
 | `deviceId`, `deviceName` | string | Id and name set in the designer. Informational; your `McduDeviceApi.Id` and `Name` count. |
 | `previewWidth`, `previewHeight` | integer | The coordinate system: `McduDeviceApi.PreviewWidth` and `PreviewHeight`. |
 | `screen` | object | See below. Always present. |
-| `keys`, `lamps`, `dials` | array | See below. Always present, possibly empty. |
+| `keys`, `lamps`, `dials`, `displays` | array | See below. Always present, possibly empty (`displays` since the Layout Designer that brings device API 0.02; older files have none). |
 
 All coordinates (`x`, `y`, `w`, `h`) are integers in preview units: `x`/`y` is the top left corner, measured from the top left of the preview, `w`/`h` the size.
 
@@ -85,6 +89,19 @@ All coordinates (`x`, `y`, `w`, `h`) are integers in preview units: `x`/`y` is t
 | `hasPush` | integer | `HasPush`: 1 = can be pressed, 0 = not |
 | `steps` | integer | `Steps`: potentiometers only, 0 = 20 |
 | `x`, `y`, `w`, `h` | integer | `X`, `Y`, `W`, `H` (make it square) |
+
+## displays[] → McduDisplayInfo
+
+Segment displays (device API 0.02, see [Segment displays](Device-API#segment-displays)).
+
+| Field | Type | Record field |
+|---|---|---|
+| `name` | string | `Name`: unique among the displays |
+| `kind` | integer | `Kind`: `MCDU_DISPLAY_SEGMENT` 2 |
+| `digits` | integer | `Digits`: 1 to 32 |
+| `chars` | string | `Chars`; `""` means `NULL` (the digits, `-` and blank) |
+| `hasDot` | integer | `HasDot`: 1 = every digit has a dot, 0 = not |
+| `x`, `y`, `w`, `h` | integer | `X`, `Y`, `W`, `H` |
 
 The order of the arrays is the order of the indexes: `keys[i]` is key index `i` for `GetKey` and `KeyEvent`, and so on.
 

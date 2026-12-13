@@ -1,8 +1,8 @@
 # Device API
 
-**Interface version 0.01** · Project MCDU 360° 0.1.0 and later
+**Interface version 0.02** · Project MCDU 360° 0.1.0 and later (segment displays need the app version that brings device API 0.02)
 
-A device plugin is a Windows DLL that drives one kind of hardware: a panel with keys, and optionally a character screen, lamps, backlights and dials (rotary knobs, double knobs, potentiometers). It **describes** the hardware, so the app can draw it, let profiles use its keys and lamps and show its screen, and it **talks** to the hardware.
+A device plugin is a Windows DLL that drives one kind of hardware: a panel with keys, and optionally a character screen, segment displays, lamps, backlights and dials (rotary knobs, double knobs, potentiometers). It **describes** the hardware, so the app can draw it, let profiles use its keys and lamps and show its screen, and it **talks** to the hardware.
 
 Game logic belongs in a plugin: see [Plugin API](Plugin-API). The two kinds are separate DLLs.
 
@@ -16,14 +16,15 @@ Game logic belongs in a plugin: see [Plugin API](Plugin-API). The two kinds are 
 6. [Host functions](#host-functions)
 7. [Describing the hardware](#describing-the-hardware)
 8. [Dials](#dials)
-9. [Units](#units)
-10. [Output](#output)
-11. [Settings](#settings)
-12. [Preview picture](#preview-picture)
-13. [About window and licence](#about-window-and-licence)
-14. [Other programs on the hardware](#other-programs-on-the-hardware)
-15. [Versioning](#versioning)
-16. [Pascal declarations](#pascal-declarations)
+9. [Segment displays](#segment-displays)
+10. [Units](#units)
+11. [Output](#output)
+12. [Settings](#settings)
+13. [Preview picture](#preview-picture)
+14. [About window and licence](#about-window-and-licence)
+15. [Other programs on the hardware](#other-programs-on-the-hardware)
+16. [Versioning](#versioning)
+17. [Pascal declarations](#pascal-declarations)
 
 ## Binary interface
 
@@ -64,8 +65,9 @@ A device plugin runs in a helper process of its own, like a plugin.
 ## Constants
 
 ```c
-#define MCDU_DEVICE_API_VERSION     1   /* 0.01 */
+#define MCDU_DEVICE_API_VERSION     2   /* 0.02 */
 #define MCDU_DEVICE_API_MIN_VERSION 1
+#define MCDU_DEVICE_API_DISPLAYS    2   /* first version with segment displays */
 
 /* Screen colours (McduScreenCell.Colour). Map them to what your hardware shows. */
 #define MCDU_COLOUR_BLACK    0
@@ -110,6 +112,13 @@ A device plugin runs in a helper process of its own, like a plugin.
 
 #define MCDU_DIAL_MAX           1000  /* potentiometer positions 0..MCDU_DIAL_MAX */
 #define MCDU_DIAL_DEFAULT_STEPS 20    /* used when McduDialInfo.Steps is 0 */
+
+/* Display types (McduDisplayInfo.Kind). The character screen of GetScreen is
+   type MCDU_DISPLAY_CHARACTER; GetDisplay lists the others. */
+#define MCDU_DISPLAY_CHARACTER  1     /* rows and columns of characters */
+#define MCDU_DISPLAY_SEGMENT    2     /* a row of 7-segment digits */
+#define MCDU_DISPLAY_MAX_DIGITS 32    /* most digits of one segment display */
+#define MCDU_DISPLAY_DOT        '.'   /* after a digit in WriteDisplay text: its dot is lit */
 ```
 
 ## Records
@@ -153,6 +162,15 @@ typedef struct McduDialInfo {
     int32_t Steps;         /* potentiometers: steps over the range (0 = 20); encoders: 0 */
     int32_t X, Y, W, H;    /* drawn round: make it square */
 } McduDialInfo;
+
+typedef struct McduDisplayInfo { /* device API 0.02 */
+    const char *Name;      /* unique among the displays, e.g. "CODE" */
+    int32_t Kind;          /* MCDU_DISPLAY_SEGMENT */
+    int32_t Digits;        /* 1..MCDU_DISPLAY_MAX_DIGITS */
+    const char *Chars;     /* characters the digits can show; NULL = 0-9, '-' and blank */
+    int32_t HasDot;        /* 1 = every digit has a dot */
+    int32_t X, Y, W, H;
+} McduDisplayInfo;
 
 typedef struct McduBacklightInfo {
     const char *Name;
@@ -214,6 +232,10 @@ typedef struct McduDeviceApi {
     const char *(__stdcall *GetLicense)(int32_t which);            /* optional */
     int32_t (__stdcall *GetDialCount)(void);                       /* optional, with GetDial */
     int32_t (__stdcall *GetDial)(int32_t index, McduDialInfo *info);
+    /* device API 0.02, optional (all three or none): */
+    int32_t (__stdcall *GetDisplayCount)(void);
+    int32_t (__stdcall *GetDisplay)(int32_t index, McduDisplayInfo *info);
+    int32_t (__stdcall *WriteDisplay)(void *handle, int32_t index, const char *text);
 } McduDeviceApi;
 ```
 
@@ -239,6 +261,7 @@ The app zeroes every info record before it calls `GetKey`, `GetLamp`, `GetDial` 
 - **Lamps:** a unique `Name` and a place.
 - **Backlights:** a name, the brightness slider that sets it (`Kind`) and a default percentage.
 - **Dials:** see below.
+- **Segment displays:** see [Segment displays](#segment-displays).
 
 You don't have to write this by hand: the [Layout Designer](Layout-Designer) draws the screen, keys, lamps and dials over a picture of your device and exports them as C, Pascal or [JSON](Layout-JSON), with ready `GetScreen`, `GetKey`, `GetLamp` and `GetDial` functions.
 
@@ -257,6 +280,18 @@ The indexes in these lists are what `KeyEvent`, `DialEvent`, `SetLamp` and `SetB
 - Report what the hardware did: several steps in one call are fine (the app runs the action once per step, up to 50 per call).
 - In the app every part becomes a key of its own named after the dial: `HDG RIGHT`, `HDG LEFT`, `COM OUTER RIGHT`, `COM INNER LEFT`, `VOL UP`, `VOL DOWN`, `HDG PUSH` and so on. So no key name may start with a dial's name followed by a space.
 
+## Segment displays
+
+*Device API 0.02.* Besides the character screen (`GetScreen`, display type `MCDU_DISPLAY_CHARACTER`), a device can have displays of other types. The first other type is `MCDU_DISPLAY_SEGMENT`: a row of 7-segment digits, like the code of a transponder or the speed of an autopilot panel. Labels and fixed symbols printed next to the digits are lamps, not part of the display.
+
+- `GetDisplayCount()` and `GetDisplay(index, info)` list the displays: a unique `Name` (profiles use it, e.g. `CODE`), `Kind`, the number of `Digits` (1 to 32), `Chars` (the characters the digits can show, UTF-8; `NULL` = the digits, `-` and blank), `HasDot` (1 when every digit has a decimal point) and a place on the preview.
+- `WriteDisplay(handle, index, text)` shows `text` (UTF-8) on a display of an open unit. The app formats the text: it is right-aligned and exactly `Digits` characters long, and `MCDU_DISPLAY_DOT` (`.`) right after a character lights that digit's dot (only when `HasDot`). Cope with other text anyway: right-align shorter text, cut longer text on the left, show characters you cannot show as blank. The app calls it when the text changes, after `OpenUnit` for every display, and at most about five times a second.
+- Turn the digits into segments yourself. The app's preview uses the usual 7-segment font, with bit 0 to 6 = segment a to g (top, top right, bottom right, bottom, bottom left, top left, middle): `0` to `9` = `3F 06 5B 4F 66 6D 7D 07 7F 6F`, `-` = `40`, blank = `00`. Use the same, so the preview matches the hardware.
+- Offer all three functions or none, and set `ApiVersion` to at least `MCDU_DEVICE_API_DISPLAYS` (2): the app reads displays only from device plugins of that version or later. Older apps (device API 0.01) never call them, so the rest of your plugin still works there.
+- A display type the app does not know is left out of the preview and the profiles. Leave the dark state to `CloseUnit`: switch the digits off there.
+
+What a display shows is set per profile (see [Profile Format](Profile-Format)): a text with plugin values in braces, and how numbers look (digits used, decimals, sign, leading zeros, text for a missing value).
+
 ## Units
 
 One DLL can drive several connected units of its kind, for example two identical panels side by side.
@@ -270,6 +305,7 @@ One DLL can drive several connected units of its kind, for example two identical
 - `WriteScreen(handle, cells, count)`: the whole screen, `Rows * Cols` cells, row by row.
 - `SetLamp(handle, index, isOn)`: 1 = on, 0 = off.
 - `SetBacklight(handle, index, percent)`: 0 to 100.
+- `WriteDisplay(handle, index, text)`: the text of a segment display (see [Segment displays](#segment-displays)).
 
 Return `MCDU_OK`. The app does not wait for the result.
 
@@ -304,7 +340,7 @@ Many devices come with their maker's own program, and two programs on one device
 
 ## Versioning
 
-The same rules as for plugins: set `ApiVersion` to `MCDU_DEVICE_API_VERSION` (now `1`, version 0.01; numbers are `major * 100 + minor`, see [Plugin API: Versioning](Plugin-API#versioning)); the app loads device plugins between `MCDU_DEVICE_API_MIN_VERSION` and its own version; a new minor version only adds fields at the end of the records, a new major version is breaking and raises `MCDU_DEVICE_API_MIN_VERSION`; check `host->ApiVersion` before you use a host field that a later version adds.
+The same rules as for plugins: set `ApiVersion` to `MCDU_DEVICE_API_VERSION` (now `2`, version 0.02; numbers are `major * 100 + minor`, see [Plugin API: Versioning](Plugin-API#versioning)); the app loads device plugins between `MCDU_DEVICE_API_MIN_VERSION` and its own version; a new minor version only adds fields at the end of the records, a new major version is breaking and raises `MCDU_DEVICE_API_MIN_VERSION`; check `host->ApiVersion` before you use a host field that a later version adds. Version 0.02 added the segment displays at the end of `McduDeviceApi`; a device plugin built for 0.01 still loads unchanged.
 
 ## Pascal declarations
 
@@ -314,8 +350,13 @@ Uses `MCDU_OK`, `MCDU_LOG_*`, `PMcduSettingDef` and the other definitions from t
 {$PACKRECORDS C}
 
 const
-  MCDU_DEVICE_API_VERSION = 1;
+  MCDU_DEVICE_API_VERSION = 2;
   MCDU_DEVICE_API_MIN_VERSION = 1;
+  MCDU_DEVICE_API_DISPLAYS = 2;
+  MCDU_DISPLAY_CHARACTER = 1;
+  MCDU_DISPLAY_SEGMENT = 2;
+  MCDU_DISPLAY_MAX_DIGITS = 32;
+  MCDU_DISPLAY_DOT = '.';
   MCDU_DEVICE_ENTRY_NAME = 'Mcdu360DeviceInit';
   MCDU_COLOUR_BLACK = 0;  MCDU_COLOUR_AMBER = 1;  MCDU_COLOUR_WHITE = 2;
   MCDU_COLOUR_CYAN = 3;  MCDU_COLOUR_GREEN = 4;  MCDU_COLOUR_MAGENTA = 5;
@@ -365,6 +406,14 @@ type
     Kind, HasPush, Steps, X, Y, W, H: Int32;
   end;
 
+  PMcduDisplayInfo = ^TMcduDisplayInfo;
+  TMcduDisplayInfo = record
+    Name: PAnsiChar;
+    Kind, Digits: Int32;
+    Chars: PAnsiChar;
+    HasDot, X, Y, W, H: Int32;
+  end;
+
   PMcduBacklightInfo = ^TMcduBacklightInfo;
   TMcduBacklightInfo = record
     Name: PAnsiChar;
@@ -412,6 +461,9 @@ type
     GetLicense: function(Which: Int32): PAnsiChar; stdcall;
     GetDialCount: function: Int32; stdcall;
     GetDial: function(Index: Int32; Info: PMcduDialInfo): Int32; stdcall;
+    GetDisplayCount: function: Int32; stdcall;
+    GetDisplay: function(Index: Int32; Info: PMcduDisplayInfo): Int32; stdcall;
+    WriteDisplay: function(Handle: Pointer; Index: Int32; Text: PAnsiChar): Int32; stdcall;
   end;
 
   TMcduDeviceInitFunc = function(Host: PMcduDeviceHostApi): PMcduDeviceApi; stdcall;

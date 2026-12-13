@@ -21,6 +21,8 @@ Select a profile and choose **Edit**. Click a key on the device picture and choo
 
 Keys next to the screen are set per page. All other keys are set once for the whole profile. Knobs get an action for turning right, turning left and pushing.
 
+Lamps and segment displays (rows of digits, such as a transponder code) are set once for the whole profile too. Click a display to choose what it shows: fixed text or a plugin value, and how numbers look (digits used, decimals, sign, leading zeros, and what to show while the value is missing). The picture shows the result live.
+
 ## Changing the look
 
 **Layout** lets you move and resize the screen, keys and knobs of a profile, change their captions and pick another picture, for example a photo of your own device. **Reset Layout** goes back to the original.
