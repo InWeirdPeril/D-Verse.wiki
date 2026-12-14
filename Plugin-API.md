@@ -1,6 +1,6 @@
 # Plugin API
 
-**Interface version 0.01** · Project MCDU 360° 0.1.0 and later
+**Interface version 0.02** · Project MCDU 360° 0.1.0 and later (`SendKeys`: 0.02 and later)
 
 A plugin is a Windows DLL that connects Project MCDU 360° to a game or another program. It can offer:
 
@@ -59,7 +59,7 @@ The app never loads a plugin into its own process. Every plugin DLL runs in a he
 - **One thread.** Every call into your DLL comes from the same thread, the helper's main thread. Call the host functions from that thread too.
 - **The user allows it first.** The first time your DLL loads, and again whenever the file changes, the app shows the user its name, version, maker, file and SHA-256 hash and asks whether to allow it. Fill in `Name`, `Version` and `Maker`.
 - **Low rights.** Your plugin runs with low integrity: it can read files and use the network, but it cannot write files, the registry or other programs, and it cannot start programs. Store settings with `Host.WriteSetting`.
-- **No sending of keys.** Windows drops key presses that a low-rights process sends to a game window, so the app sends keyboard actions itself (see [Actions handled by the app](#actions-handled-by-the-app)).
+- **No sending of keys.** Windows drops key presses that a low-rights process sends to a game window, so the app sends keyboard actions itself (see [Actions handled by the app](#actions-handled-by-the-app)). For keys your plugin only knows at run time, ask the app with `SendKeys` (0.02).
 - **Timeouts.** A call that does not return within 10 seconds counts as a hang: the app ends the helper and logs it. Your settings and About windows are exempt and may stay open as long as the user wants.
 - **Crashes stay yours.** If your DLL crashes, the app logs it and keeps running without it.
 - **No console.** Standard input and output belong to the helper; anything written there is lost. Use `Host.Log`.
@@ -79,7 +79,8 @@ The app never loads a plugin into its own process. Every plugin DLL runs in a he
 ## Constants
 
 ```c
-#define MCDU_PLUGIN_API_VERSION     1   /* 0.01, the version this document describes */
+#define MCDU_PLUGIN_API_VERSION     2   /* 0.02, the version this document describes */
+#define MCDU_PLUGIN_API_SEND_KEYS   2   /* 0.02: first version with McduHostApi.SendKeys */
 #define MCDU_PLUGIN_API_MIN_VERSION 1   /* the oldest version the app loads */
 
 /* Results */
@@ -224,6 +225,8 @@ typedef struct McduHostApi {
     int32_t (__stdcall *GetKeyState)(void *context, const char *panel, const char *key,
                                      McduKeyState *state);
     int32_t (__stdcall *IsSimulating)(void *context);
+    /* 0.02 and later: check ApiVersion >= MCDU_PLUGIN_API_SEND_KEYS first */
+    int32_t (__stdcall *SendKeys)(void *context, const char *keys, int32_t pressed);
 } McduHostApi;
 ```
 
@@ -282,6 +285,8 @@ typedef struct McduPluginApi {
 
 **`IsSimulating(context)`** returns 1 while the user simulates the device in the app (key presses then come from clicks on the app's picture, so the app window is in front), else 0. Skip checks for the game window's focus while it returns 1, and grey out such options in your settings window.
 
+**`SendKeys(context, keys, pressed)`** (0.02 and later) asks the app to send keys for one of your actions, for example the key the player bound to a game function in the game's own settings. `keys` is a keyboard action as in profiles: `"tap:LShift+L"`, `"hold:Space"`, `"seq:A,B"`. `pressed` is the value your `ExecuteAction` got: call `SendKeys` on press and on release with it, so `hold:` keys go down and up with the device key (`tap:` and `seq:` are sent on press). It only works **while the app waits for your `ExecuteAction`**; at any other time the app refuses with `MCDU_ERROR` and logs it, so a plugin cannot type into other programs on its own. Returns `MCDU_OK` when the keys were sent, else `MCDU_ERROR` (for example an unknown key name); return that from `ExecuteAction`, so the label turns red when nothing was sent. The field is missing in apps older than 0.02: check `ApiVersion >= MCDU_PLUGIN_API_SEND_KEYS` before you call it.
+
 ## Plugin functions
 
 **`GetSettingCount()`** returns how many settings you have. **`GetSetting(index, def)`** fills `def` for `0 <= index < count` and returns `MCDU_OK`.
@@ -319,12 +324,12 @@ A profile key's action is one of these:
 | `@<plugin>:<id>` | The plugin with that id, used by another device at the same time. |
 | anything else | The profile's plugin, through `ExecuteAction`. |
 
-**Keyboard actions.** Before the app sends a key press, it calls `ExecuteAction` with the keyboard action, for example `ExecuteAction("tap:LCtrl+F1", 1)`. Return `MCDU_ERROR` to refuse it (for example because the game window has no focus); any other result lets the app send it. Key releases are always sent, so no key is left down. Don't send keys yourself: Windows drops them.
+**Keyboard actions.** Before the app sends a key press, it calls `ExecuteAction` with the keyboard action, for example `ExecuteAction("tap:LCtrl+F1", 1)`. Return `MCDU_ERROR` to refuse it (for example because the game window has no focus); any other result lets the app send it. Key releases are always sent, so no key is left down. Don't send keys yourself: Windows drops them. Use `SendKeys` instead.
 
 ## Versioning
 
 - Version numbers are whole numbers, `major * 100 + minor`, written as `major.minor`: `1` is version 0.01, `100` would be 1.00. The app's About window shows them that way.
-- Set `McduPluginApi.ApiVersion` to `MCDU_PLUGIN_API_VERSION` of the version you build against (now `1`, version 0.01).
+- Set `McduPluginApi.ApiVersion` to `MCDU_PLUGIN_API_VERSION` of the version you build against (now `2`, version 0.02).
 - The app loads plugins with `MCDU_PLUGIN_API_MIN_VERSION <= ApiVersion <= ` its own `MCDU_PLUGIN_API_VERSION` and refuses others.
 - A new **minor** version (0.01 → 0.02) only **adds fields at the end** of the records or new optional functions. The meaning of existing fields does not change, so a plugin built for 0.01 keeps working with later apps.
 - A new **major** version (→ 1.00) is a breaking change. `MCDU_PLUGIN_API_MIN_VERSION` then rises to it, and plugins built for older versions are refused until they are rebuilt.
@@ -406,7 +411,8 @@ The same interface for Free Pascal and Delphi.
 {$PACKRECORDS C}
 
 const
-  MCDU_PLUGIN_API_VERSION = 1;
+  MCDU_PLUGIN_API_VERSION = 2;
+  MCDU_PLUGIN_API_SEND_KEYS = 2;
   MCDU_PLUGIN_API_MIN_VERSION = 1;
   MCDU_PLUGIN_ENTRY_NAME = 'Mcdu360PluginInit';
   MCDU_OK = 0;  MCDU_ERROR = -1;  MCDU_NOT_HANDLED = 1;
@@ -435,6 +441,7 @@ type
     GetKeyState: function(Context: Pointer; Panel, Key: PAnsiChar;
       State: PMcduKeyState): Int32; stdcall;
     IsSimulating: function(Context: Pointer): Int32; stdcall;
+    SendKeys: function(Context: Pointer; Keys: PAnsiChar; Pressed: Int32): Int32; stdcall; // 0.02
   end;
 
   PMcduSettingDef = ^TMcduSettingDef;
