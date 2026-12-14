@@ -181,7 +181,7 @@ With two or more devices ticked, a profile can also use the actions and values o
 
 The same works in `keys`, in a page's `keys` and in lamp status conditions. Key presses are still only reported to the profile's own plugin (KeyEvent); the other plugin only runs the actions it is given.
 
-- The editor lists the other ticked devices' plugins' actions and values after the profile's own, with the plugin's name in front. Actions of a plugin the profile uses whose device is not ticked are greyed out.
+- The editor lists the profile's own plugin's actions first, then those of the other plugins the profile already uses, each under a grey heading with the plugin's name. Actions of a used plugin whose device is not ticked are greyed out. Tick **Other devices' plugins** to also list the actions of every other ticked device's plugin. Values (placeholders) of the other ticked devices' plugins are always offered, with the plugin's name in front.
 - When no ticked device uses the plugin, the key does nothing and the log says which plugin it needs; a value shows `---`.
 - When both devices use the same plugin, nothing changes: the profile's own plugin already has those actions.
 - Every set of ticked devices keeps its own plugin and profile choices (settings section `[Combo.<device>+<device>]`). Ticking or unticking a device switches the others to the choices made for the new set; a set used for the first time starts with each device's own choices.
