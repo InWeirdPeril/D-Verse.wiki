@@ -22,7 +22,6 @@ A profile is a UTF-8 JSON file with the extension `.json`. You normally make and
 | Go to page | `page:<id>` | Shows that page. |
 | Back | `back` | Shows the page that was on the screen before. |
 | Plugin action | the action's id, e.g. `ed.gear` | Passed to the profile's plugin. The editor lists the actions the plugin offers. |
-| Another device's plugin action | `@<plugin>:<id>`, e.g. `@elite:ed.gear` | Passed to that plugin, which another ticked device must be using; see [Device combinations](#device-combinations). |
 
 Also understood: `seq:<combo>,<combo>,...` (several taps in a row), `next`, `prev`, `home` (start page) and `reset` (clears remembered on/off states).
 
@@ -166,24 +165,17 @@ The app always sends keyboard actions itself. When the profile has a plugin, the
 
 ## Placeholders
 
-`{time}` (hh:mm:ss) and `{date}` (DD.MM.YYYY) are built in. Anything else is asked from the plugin, e.g. `{ed.gear}`, or from another ticked device's plugin, e.g. `{@elite:ed.gear}` (see [Device combinations](#device-combinations)). Pages with placeholders refresh every second.
+`{time}` (hh:mm:ss) and `{date}` (DD.MM.YYYY) are built in. Anything else is asked from the profile's plugin, e.g. `{ed.gear}`. Pages with placeholders refresh every second.
 
 A side key can show a live value instead of a fixed label: make its `label` just the placeholder, e.g. `"small": "FUEL (L)", "label": "{ship.fuel}"`. In the editor, tick **Show a plugin value instead of the label** and pick the value; the small line above then says what it is.
 
 ## Device combinations
 
-With two or more devices ticked, a profile can also use the actions and values of the plugins the other ticked devices use. The profile still belongs to its own device and plugin; the other plugin's ids get its plugin id in front:
+Several devices can be ticked at once. Devices that use the same plugin form a group, and several groups can run at the same time, for example Elite Dangerous on an MCDU-32 and a TCAS-32 while Arma 3 runs on the ICP. Each device still picks its own plugin and profile on the main window.
 
-```json
-"L1": { "label": "GEAR", "action": "@elite:ed.gear" },
-"L2": { "small": "GEAR", "label": "{@elite:ed.gear}" }
-```
+A profile only ever uses its own plugin: the editor lists only that plugin's actions and values, and the profile's keys, values and lamp conditions go to that plugin only.
 
-The same works in `keys`, in a page's `keys` and in lamp status conditions. Key presses are still only reported to the profile's own plugin (KeyEvent); the other plugin only runs the actions it is given.
-
-- The editor lists the profile's own plugin's actions first, then those of the other plugins the profile already uses, each under a grey heading with the plugin's name. Actions of a used plugin whose device is not ticked are greyed out. Tick **Other devices' plugins** to also list the actions of every other ticked device's plugin. Values (placeholders) of the other ticked devices' plugins are always offered, with the plugin's name in front.
-- When no ticked device uses the plugin, the key does nothing and the log says which plugin it needs; a value shows `---`.
-- When both devices use the same plugin, nothing changes: the profile's own plugin already has those actions.
+- Older profiles may still contain another plugin's action or value, written `@<plugin>:<id>` (e.g. `"action": "@elite:ed.gear"` or `"label": "{@elite:ed.gear}"`). Such a key does nothing and the log says so; such a value shows `---`; such a lamp condition never matches. The editor marks them "(uses another plugin)". Written with the profile's own plugin id, `@<plugin>:<id>` works like the plain id.
 - Every set of ticked devices keeps its own plugin and profile choices (settings section `[Combo.<device>+<device>]`). Ticking or unticking a device switches the others to the choices made for the new set; a set used for the first time starts with each device's own choices.
 
 ## Brightness keys

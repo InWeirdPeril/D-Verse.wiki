@@ -321,7 +321,7 @@ A profile key's action is one of these:
 |---|---|
 | `page:<id>`, `back`, `next`, `prev`, `home`, `reset` | The app. Never reaches the plugin. |
 | `tap:<combo>`, `hold:<combo>`, `seq:<combo>,<combo>,...` | The app sends the keys, after asking the plugin (below). |
-| `@<plugin>:<id>` | The plugin with that id, used by another device at the same time. |
+| `@<plugin>:<id>` | Older profiles only: the profile's plugin when <plugin> is its id; any other plugin's action does nothing (a profile only uses its own plugin). |
 | anything else | The profile's plugin, through `ExecuteAction`. |
 
 **Keyboard actions.** Before the app sends a key press, it calls `ExecuteAction` with the keyboard action, for example `ExecuteAction("tap:LCtrl+F1", 1)`. Return `MCDU_ERROR` to refuse it (for example because the game window has no focus); any other result lets the app send it. Key releases are always sent, so no key is left down. Don't send keys yourself: Windows drops them. Use `SendKeys` instead.
