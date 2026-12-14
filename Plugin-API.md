@@ -237,7 +237,7 @@ Your side, returned from `Mcdu360PluginInit`. Fields marked *optional* may be `N
 ```c
 typedef struct McduPluginApi {
     int32_t ApiVersion;          /* set to MCDU_PLUGIN_API_VERSION */
-    const char *Id;              /* short unique id, e.g. "demo" */
+    const char *Id;              /* short unique id, e.g. "elite" */
     const char *Name;
     const char *Version;         /* e.g. "1.2.0" */
     const char *Maker;           /* person or company */
