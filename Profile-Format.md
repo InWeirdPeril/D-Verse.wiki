@@ -7,7 +7,7 @@ A profile is a UTF-8 JSON file with the extension `.json`. You normally make and
 
 ## How a profile works
 
-- A profile is a flat list of **pages**. A page is one screen design: the title on the top line, plus a label next to each of the 12 side keys.
+- A profile is a flat list of **pages**. A page is one screen design: the title on the top line, plus a label next to each of the 12 side keys and any rows of the screen it sets itself (`lines`, for devices without side keys too).
 - The **side keys** (L1–L6 left, R1–R6 right) are set per page.
 - **All other keys** (F-PLN, PROG, MCDU MENU, digits, letters…) are set once for the whole profile.
 - **Dials** (on devices that have them) have one action per part, e.g. turn right, turn left and push. They are set for the whole profile, and a page can give a part its own action; see [Dials](#dials).
@@ -61,13 +61,13 @@ Profile:
 - `keys`: the other panel keys, name = action (see key names below).
 - `lamps`: the lamps, lamp name (from the device) = lamp settings (see [Lamps](#lamps)).
 - `displays` (optional): the segment displays, display name (from the device) = display settings (see [Displays](#displays)).
-- `layout` (optional): the profile's own layout of the device, made with the **Layout** button on the main window: where the screen, keys and lamps are drawn and what the keys say, in the Layout Designer's JSON format (`"format": "mcdu360.layout"`). It is laid over the device plugin's layout by key and lamp name, so keys it does not know stay where the device plugin puts them. Leave it out for the device plugin's layout.
-- `layoutPicture` (optional): the profile's own picture of the device, a PNG or JPG file as base64. Leave it out for the device's picture.
+- `layouts` (optional): the profile's own layouts of the device, made with the **Layout** button on the main window, one per device type: device id (e.g. `winctrl.mcdu32`) = layout. A profile that names no `device` can run on several devices, and each keeps its own layout, so moving or resizing the screen for one device never changes it on another; units of the same type share one. Each layout says where the screen, keys and lamps are drawn and what the keys say, in the Layout Designer's JSON format (`"format": "mcdu360.layout"`), plus `picture`: the profile's own picture of that device, a PNG or JPG file as base64 (left out for the device's picture). A layout is laid over the device plugin's layout by key and lamp name, so keys it does not know stay where the device plugin puts them. Device types not listed use the device plugin's layout.
+- `layout` and `layoutPicture` (older profiles): one layout and picture for the whole profile. They are still read, as the layout of the device id the layout names (else the profile's `device`), and saved as `layouts` from then on.
 - `pages`: the pages, in the order the editor shows them.
 
 Page:
 - `id`: used by `page:<id>` links. The editor makes it from the title and keeps it when you rename the page.
-- `title`: top line of the screen.
+- `title`: top line of the screen (row 0, centred).
 - `keys` (optional): dial parts with their own action on this page, part name = action, e.g. `{ "HDG RIGHT": "tap:PageUp" }`. An empty action means Normal on this page. Parts not listed use the profile's `keys`.
 - `L1`–`L6`, `R1`–`R6`: the side keys, top to bottom. Each has:
   - `label`: big text next to the key (up to 11 characters). Keys that do something get a `<` or `>` arrow and are cyan unless `colour` says otherwise. Normal keys are white, without an arrow.
@@ -75,6 +75,13 @@ Page:
   - `action`: see the table above.
   - `colour`: label colour, one of `white`, `cyan`, `green`, `amber`, `magenta`, `red`, `yellow`, `grey`.
   - `toggle`: `true` makes the app remember on/off for this key and show `on` / `off` text (default `ON` / `OFF`) in green / amber on the small line. The state flips only when the key was really sent. The app cannot read the game's real state; a key set to `reset` clears all remembered states.
+- `lines` (optional): rows of a character screen the page sets itself, for any device with a screen, also those without side keys (such as the ICP). The editor sets them when you click the screen. Each has:
+  - `row`: the screen row, 0 = top. Rows the device's screen does not have are left out on it.
+  - `left`, `center`, `right`: text at the left edge, in the middle and at the right edge of the row. Plugin values in braces work as in labels, also several in one text, e.g. `"FUEL {ship.fuel} T"`.
+  - `colour`: one of the label colours above; default white.
+  - `small`: `true` for small text.
+
+  The title and the side key labels are drawn over the lines. In the editor, row 0's centre is the title, and on a device with side keys the left and right of rows 1 to 12 are the side keys' small lines and labels (the same text as in the key settings).
 
 ## Lamps
 
