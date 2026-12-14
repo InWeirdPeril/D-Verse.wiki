@@ -21,8 +21,8 @@ A profile is a UTF-8 JSON file with the extension `.json`. You normally make and
 | Keyboard (hold) | `hold:<combo>` | Holds the combo as long as the panel key is held. |
 | Go to page | `page:<id>` | Shows that page. |
 | Back | `back` | Shows the page that was on the screen before. |
-| Plugin action | the action's id, e.g. `debug.count` | Passed to the profile's plugin. The editor lists the actions the plugin offers. |
-| Another device's plugin action | `@<plugin>:<id>`, e.g. `@demo:debug.count` | Passed to that plugin, which another ticked device must be using; see [Device combinations](#device-combinations). |
+| Plugin action | the action's id, e.g. `ed.gear` | Passed to the profile's plugin. The editor lists the actions the plugin offers. |
+| Another device's plugin action | `@<plugin>:<id>`, e.g. `@elite:ed.gear` | Passed to that plugin, which another ticked device must be using; see [Device combinations](#device-combinations). |
 
 Also understood: `seq:<combo>,<combo>,...` (several taps in a row), `next`, `prev`, `home` (start page) and `reset` (clears remembered on/off states).
 
@@ -34,7 +34,7 @@ Also understood: `seq:<combo>,<combo>,...` (several taps in a row), `next`, `pre
   "description": "Shown in the profile list",
   "author": "you",
   "version": "1.0",
-  "plugin": "demo",
+  "plugin": "elite",
   "startPage": "flight",
   "keys": { "F-PLN": "page:flight", "MCDU MENU": "page:flight", "CLR": "reset" },
   "pages": [
@@ -55,7 +55,7 @@ Also understood: `seq:<combo>,<combo>,...` (several taps in a row), `next`, `pre
 Profile:
 - `name`, `description`, `author`, `version`: shown in the app.
 - `basedOn`: set by the editor on a modified profile: the file name of the plugin profile it was copied from. The app shows such a profile as "Modified", one without it as "Custom".
-- `plugin`: id of the plugin the profile is for (e.g. `demo`). Leave it out for profiles used without a plugin ("Use device without plugin").
+- `plugin`: id of the plugin the profile is for (e.g. `elite`). Leave it out for profiles used without a plugin ("Use device without plugin").
 - `device`: id of the device plugin the profile was made for (e.g. `winctrl.mcdu32`). The editor fills it in on save. Keys and lamps the active device does not have are ignored.
 - `startPage`: id of the page shown first. Default: the first page.
 - `keys`: the other panel keys, name = action (see key names below).
@@ -151,7 +151,7 @@ Key names are US keyboard **positions**: on a German QWERTZ keyboard, `Y` and `Z
 
 Names: letters, digits, `F1`–`F12`, `LShift`, `RShift`, `LCtrl`, `RCtrl`, `LAlt`, `RAlt`, `Space`, `Enter`, `Esc`, `Tab`, `Backspace`, `Insert`, `Delete`, `Home`, `End`, `PageUp`, `PageDown`, `Up`, `Down`, `Left`, `Right`, `Numpad0`–`Numpad9`, `NumpadPlus`, `NumpadMinus`, `NumpadMultiply`, `NumpadDivide`, `NumpadEnter`, `NumpadPeriod`, `Minus`, `Equals`, `LBracket`, `RBracket`, `Semicolon`, `Apostrophe`, `Grave`, `Backslash`, `Comma`, `Period`, `Slash`, `CapsLock`, `NumLock`, `ScrollLock`.
 
-The app always sends keyboard actions itself. When the profile has a plugin, the plugin is asked first and may refuse a key press (the Demo plugin can be set to allow keys only while one window has focus).
+The app always sends keyboard actions itself. When the profile has a plugin, the plugin is asked first and may refuse a key press (the Elite Dangerous plugin can be set to allow keys only while the game window has focus).
 
 ## Panel key names
 
@@ -159,7 +159,7 @@ The app always sends keyboard actions itself. When the profile has a plugin, the
 
 ## Placeholders
 
-`{time}` (hh:mm:ss) and `{date}` (DD.MM.YYYY) are built in. Anything else is asked from the plugin, e.g. `{game.focused}`, or from another ticked device's plugin, e.g. `{@demo:debug.counter}` (see [Device combinations](#device-combinations)). Pages with placeholders refresh every second.
+`{time}` (hh:mm:ss) and `{date}` (DD.MM.YYYY) are built in. Anything else is asked from the plugin, e.g. `{ed.gear}`, or from another ticked device's plugin, e.g. `{@elite:ed.gear}` (see [Device combinations](#device-combinations)). Pages with placeholders refresh every second.
 
 A side key can show a live value instead of a fixed label: make its `label` just the placeholder, e.g. `"small": "FUEL (L)", "label": "{ship.fuel}"`. In the editor, tick **Show a plugin value instead of the label** and pick the value; the small line above then says what it is.
 
@@ -168,8 +168,8 @@ A side key can show a live value instead of a fixed label: make its `label` just
 With two or more devices ticked, a profile can also use the actions and values of the plugins the other ticked devices use. The profile still belongs to its own device and plugin; the other plugin's ids get its plugin id in front:
 
 ```json
-"L1": { "label": "COUNT", "action": "@demo:debug.count" },
-"L2": { "small": "COUNTER", "label": "{@demo:debug.counter}" }
+"L1": { "label": "GEAR", "action": "@elite:ed.gear" },
+"L2": { "small": "GEAR", "label": "{@elite:ed.gear}" }
 ```
 
 The same works in `keys`, in a page's `keys` and in lamp status conditions. Key presses are still only reported to the profile's own plugin (KeyEvent); the other plugin only runs the actions it is given.
