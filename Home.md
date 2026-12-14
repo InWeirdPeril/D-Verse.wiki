@@ -8,6 +8,13 @@ D-Verse makes small, free Windows tools for games and simulators. Everything her
 |---|---|
 | [Project MCDU 360°](Project-MCDU-360) | Turns a cockpit control unit such as the WINCTRL MCDU-32 into programmable keys for your games. |
 
+## Mods
+
+| Mod | What it does |
+|---|---|
+| [[A3AE] Arma 3 - Antistasi Immersive Item Management](https://steamcommunity.com/sharedfiles/filedetails/?id=3845016400) | Server-side mod for Antistasi Community: one text file decides which arsenal items are unlocked, unlockable, stocked or blocked and which default radios TFAR Beta hands out, per role and per side. |
+
+
 ## Where to start
 
 - New here? Read [Installation](Installation), then [Getting Started](Getting-Started).
