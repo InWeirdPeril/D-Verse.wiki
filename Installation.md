@@ -2,15 +2,16 @@
 
 ## With the D-Verse Installer (recommended)
 
-1. Download the [D-Verse Installer](https://github.com/InWeirdPeril/D-Verse/releases/download/installer-v1.1.0/DVerseInstaller.exe). It is a single program; nothing to unpack.
-2. Start it, tick **Project MCDU 360°** and choose **Next**.
-3. It downloads the newest version, checks its signature and installs it.
+1. Download the [D-Verse Installer](https://github.com/InWeirdPeril/D-Verse/releases/download/installer-v1.2.0/DVerseInstaller.exe). It is a single program; nothing to unpack.
+2. Start it and tick **Project MCDU 360°**. Below it, tick the devices you have (under **Devices**) and the games you play (under **Game Plugins**), then choose **Next**.
+3. It downloads the newest versions, checks their signatures and installs them.
 4. On the last page you can start the app right away and let it start with Windows.
 
 ## With the setup file
 
-1. Download the newest setup, [MCDU360-Setup-0.2.0.exe](https://github.com/InWeirdPeril/D-Verse/releases/download/mcdu360-v0.2.0/MCDU360-Setup-0.2.0.exe). Older versions are on the [releases page](https://github.com/InWeirdPeril/D-Verse/releases).
+1. Download the newest setup, [MCDU360-Setup-0.3.0.exe](https://github.com/InWeirdPeril/D-Verse/releases/download/mcdu360-v0.3.0/MCDU360-Setup-0.3.0.exe). Older versions are on the [releases page](https://github.com/InWeirdPeril/D-Verse/releases).
 2. Run it and follow the steps. On the last page you can start the app right away and let it start with Windows.
+3. The setup brings the app only. At its first start the app opens **Tools > Devices and Plugins**: tick your devices and games there and choose **Install**.
 
 The app is installed for your Windows user only, so it needs no administrator rights.
 
@@ -33,8 +34,16 @@ This is only about that Windows message. If your antivirus program reports somet
 
 Once a day the app looks for a newer version and asks you before it downloads and installs it. **Help > Check for Updates** looks right away. You can turn the daily check off in **Tools > Settings > General**.
 
-The plugins and device plugins that come with the app are updated together with it. The Arma 3 mod is not: install its new version as described in [Game Plugins](Game-Plugins#arma-3).
+## Devices and game plugins
+
+Each device plugin (such as the WINCTRL MCDU-32) and each game plugin (such as Elite Dangerous) is installed and updated on its own, so you only get the ones you use. In the app: **Tools > Devices and Plugins**. Tick what you want and choose **Install**; **Remove** takes it off again. The app looks for new versions once a day and shows their number in the menu, for example **Devices and Plugins (2 Updates)**. The D-Verse Installer lists them below Project MCDU 360° too.
+
+The first time a device or game plugin is used, the app shows its licence once; its later versions start without asking. Everything is checked against D-Verse's digital signature before it is used.
+
+Coming from an older version that brought all of them along? After the update the app offers the ones you had, already ticked.
+
+The Arma 3 mod comes with the Arma 3 plugin, but the game needs its own copy: after an update of the plugin, copy the mod again as described in [Game Plugins](Game-Plugins#arma-3).
 
 ## Uninstalling
 
-Windows Settings > Apps > **Project MCDU 360°** > Uninstall. Your settings stay in `%APPDATA%\ProjectMCDU360` in case you install it again; delete that folder to remove them too.
+Windows Settings > Apps > **Project MCDU 360°** > Uninstall. Its device and game plugins go with it. Your settings stay in `%APPDATA%\ProjectMCDU360` in case you install it again; delete that folder to remove them too.

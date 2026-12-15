@@ -1,6 +1,6 @@
 # Device API
 
-**Interface version 0.02** · Project MCDU 360° 0.1.0 and later (segment displays: 0.2.0 and later)
+**Interface version 0.02** · Project MCDU 360° 0.1.0 and later (segment displays: 0.3.0 and later)
 
 A device plugin is a Windows DLL that drives one kind of hardware: a panel with keys, and optionally a character screen, segment displays, lamps, backlights and dials (rotary knobs, double knobs, potentiometers). It **describes** the hardware, so the app can draw it, let profiles use its keys and lamps and show its screen, and it **talks** to the hardware.
 

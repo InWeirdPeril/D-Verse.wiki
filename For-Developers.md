@@ -16,7 +16,7 @@ The **Project MCDU 360° Developer Kit** has everything in one place:
 - a minimal plugin in C,
 - the [Layout Designer](Layout-Designer).
 
-**Download:** in the [D-Verse Installer](https://github.com/InWeirdPeril/D-Verse/releases/download/installer-v1.1.0/DVerseInstaller.exe) (recommended), tick *Project MCDU 360° Developer Kit*; it keeps the kit up to date. Or download `MCDU360-DevKit-Setup-<version>.exe` or, if you would rather install nothing, `MCDU360-DevKit-<version>.zip` from the [releases page](https://github.com/InWeirdPeril/D-Verse/releases). Each kit matches the app release with the same version.
+**Download:** in the [D-Verse Installer](https://github.com/InWeirdPeril/D-Verse/releases/download/installer-v1.2.0/DVerseInstaller.exe) (recommended), tick *Project MCDU 360° Developer Kit*; it keeps the kit up to date. Or download `MCDU360-DevKit-Setup-<version>.exe` or, if you would rather install nothing, `MCDU360-DevKit-<version>.zip` from the [releases page](https://github.com/InWeirdPeril/D-Verse/releases). Each kit matches the app release with the same version.
 
 The declarations and the example are under the MIT licence: copy them into your own projects and change them as you like. The declarations are also printed in full on the API pages, so the kit is a convenience, not a requirement.
 
@@ -30,6 +30,6 @@ The declarations and the example are under the MIT licence: copy them into your 
 | [Layout JSON](Layout-JSON) | The JSON export of a layout, field by field, and how a device plugin reads it at run time. |
 | [Profile Format](Profile-Format) | The JSON format of profiles: pages, screen rows, keys, lamps, segment displays, dials, placeholders and the profile's own layouts per device type. |
 
-The Plugin API is at **version 0.02** (`ApiVersion` = 2; 0.02 added `SendKeys`), the Device API at **version 0.02** (`ApiVersion` = 2; 0.02 added segment displays). Both came with Project MCDU 360° 0.2.0. Each has its own version, independent of the app's version: a new minor version (0.02) only adds, so a DLL built for 0.01 keeps working; a new major version (1.00) is breaking and needs a rebuild.
+The Plugin API is at **version 0.02** (`ApiVersion` = 2; 0.02 added `SendKeys`), the Device API at **version 0.02** (`ApiVersion` = 2; 0.02 added segment displays). Both came with Project MCDU 360° 0.3.0. Each has its own version, independent of the app's version: a new minor version (0.02) only adds, so a DLL built for 0.01 keeps working; a new major version (1.00) is breaking and needs a rebuild.
 
 Your own plugins, device plugins, profiles and layouts belong to you, and so do the files the Layout Designer exports for you. You choose their licence. See [Legal](Legal).

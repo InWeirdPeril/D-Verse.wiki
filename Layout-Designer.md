@@ -1,12 +1,12 @@
 # Layout Designer
 
-**For device plugin authors** · Developer Kit 0.1.0 and later (segment displays and the screen's display type: 0.2.0 and later)
+**For device plugin authors** · Developer Kit 0.1.0 and later (segment displays and the screen's display type: 0.3.0 and later)
 
 The Layout Designer draws the layout of a device: where its screen, keys, lamps, dials and segment displays are and what they are called. It exports that layout as a C header, a Pascal include file or JSON, ready for a device plugin (see [Device API](Device-API)). Users of the app don't need it.
 
 ## Download
 
-The Layout Designer is part of the **Project MCDU 360° Developer Kit**, not of the app's setup. Get the kit with the [D-Verse Installer](https://github.com/InWeirdPeril/D-Verse/releases/download/installer-v1.1.0/DVerseInstaller.exe) or from the [releases page](https://github.com/InWeirdPeril/D-Verse/releases); see [For Developers](For-Developers#developer-kit). The kit's Start menu has a *Layout Designer* entry; in the zip, run `LayoutDesigner.exe`, which installs nothing. Windows 10 (1803) or 11.
+The Layout Designer is part of the **Project MCDU 360° Developer Kit**, not of the app's setup. Get the kit with the [D-Verse Installer](https://github.com/InWeirdPeril/D-Verse/releases/download/installer-v1.2.0/DVerseInstaller.exe) or from the [releases page](https://github.com/InWeirdPeril/D-Verse/releases); see [For Developers](For-Developers#developer-kit). The kit's Start menu has a *Layout Designer* entry; in the zip, run `LayoutDesigner.exe`, which installs nothing. Windows 10 (1803) or 11.
 
 ## Workflow
 

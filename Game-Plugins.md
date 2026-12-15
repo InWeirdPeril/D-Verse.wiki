@@ -25,12 +25,12 @@ Lights lamps and shows live values from your soldier and vehicle (engine, lights
 
 **Setup:** the plugin needs the client-side Arma 3 mod **Project MCDU 360° Link** in the game:
 
-1. Download `ProjectMCDU360Link-<version>.zip` from the [releases page](https://github.com/InWeirdPeril/D-Verse/releases) (the same version as the app).
-2. Unpack it and copy the folder `@ProjectMCDU360Link` into your Arma 3 folder.
+1. The mod comes with the Arma 3 plugin. Open the plugin's folder: in Windows Explorer, type `%LOCALAPPDATA%\Programs\Project MCDU 360\plugins\Arma3\mod` into the address bar (if you chose another folder for the app, look there).
+2. Copy the folder `@ProjectMCDU360Link` into your Arma 3 folder.
 3. Turn the mod on in the Arma 3 Launcher (Mods), or start the game with `-mod=@ProjectMCDU360Link`.
 4. Start a mission. The lamp RDY of the ready-made profile lights up once the game is connected; the plugin's settings window shows the connection too.
 
-For a new version of the app, install the new version of the mod the same way.
+When the Arma 3 plugin is updated (Tools > Devices and Plugins), copy the mod again the same way: plugin and mod always have the same version.
 
 **Good to know:**
 - The mod runs only on your PC. Servers need nothing; a server that checks mod signatures needs the mod's key (`keys\mcdu360link_1.bikey` in the mod folder), as for any other mod.

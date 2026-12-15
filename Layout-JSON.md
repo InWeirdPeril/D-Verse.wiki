@@ -10,7 +10,7 @@ The layout of a device as plain JSON, for device plugins that read their layout 
 {
   "format" : "mcdu360.device-layout",
   "version" : 1,
-  "generator" : "Project MCDU 360° Layout Designer 0.2.0",
+  "generator" : "Project MCDU 360° Layout Designer 0.3.0",
   "notice" : "You may use, change and distribute this generated file freely.",
   "deviceId" : "maker.panel",
   "deviceName" : "My Panel",
@@ -50,7 +50,7 @@ The file is UTF-8 without a byte order mark. The designer writes it indented, bu
 | `deviceId`, `deviceName` | string | Id and name set in the designer. Informational; your `McduDeviceApi.Id` and `Name` count. |
 | `previewWidth`, `previewHeight` | integer | The coordinate system: `McduDeviceApi.PreviewWidth` and `PreviewHeight`. |
 | `screen` | object | See below. Always present. |
-| `keys`, `lamps`, `dials`, `displays` | array | See below. Always present, possibly empty (`displays` since Layout Designer 0.2.0; older files have none). |
+| `keys`, `lamps`, `dials`, `displays` | array | See below. Always present, possibly empty (`displays` since Layout Designer 0.3.0; older files have none). |
 
 All coordinates (`x`, `y`, `w`, `h`) are integers in preview units: `x`/`y` is the top left corner, measured from the top left of the preview, `w`/`h` the size.
 
