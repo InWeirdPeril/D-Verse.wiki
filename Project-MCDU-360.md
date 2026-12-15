@@ -16,7 +16,7 @@ It works with any game that can be controlled by the keyboard, and with games th
 - **Only what you use:** each device and each game plugin is installed and updated on its own, in Tools > Devices and Plugins or with the D-Verse Installer.
 - **Updates:** the app looks for a new version once a day and asks before it installs anything. Device and game plugins are checked for new versions too. You can turn this off in Tools > Settings > General.
 
-## Supported devices and plugins
+## Supported devices
 
 | Name | Kind | What it does |
 |---|---|---|
@@ -25,7 +25,12 @@ It works with any game that can be controlled by the keyboard, and with games th
 | WINCTRL CarrierAce PTO 2 | Device | Keys, switches, handles, indicator lights and backlight. Not tested on real hardware yet. |
 | WINCTRL ViperAce ICP | Device | Display, keys and thumbwheels. Not tested on real hardware yet; the keys have numbers instead of names until the key layout is known. |
 | WINCTRL 32 TCAS | Device | Keys, switch positions, the code display and the ATC FAIL light. Not tested on real hardware yet. |
-| Use device without plugin | Plugin (built in, the default) | No game plugin needed: keys send keys and key combinations to the game in front, switch pages and set the brightness. Works with any game that can be controlled by the keyboard. |
+
+## Supported games (Plugins)
+
+| Name | Kind | What it does |
+|---|---|---|
+| Use device without plugin | Plugin | No game plugin needed: keys send keys and key combinations to the game in front, switch pages and set the brightness. Works with any game that can be controlled by the keyboard. |
 | Elite Dangerous | Plugin | Runs your own key bindings from the game's settings, lights lamps from the ship's state (landing gear, hardpoints, mass lock, heat, low fuel and more) and shows live values such as fuel, the current system and the jumps left on your route. Comes with a ready-made profile. |
 | Arma 3 | Plugin | Lights lamps and shows live values from your soldier and vehicle (engine, lights, collision lights, auto hover, speed, altitude, fuel, damage, weapon, fire mode, rounds and more) and runs actions such as lights, engine, gear, flaps, stance and night vision from your device keys. Needs the client-side Arma 3 mod **Project MCDU 360° Link** in the game (nothing on the server). Comes with a ready-made profile. |
 
