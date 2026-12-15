@@ -1,6 +1,6 @@
 # Plugin API
 
-**Interface version 0.02** · Project MCDU 360° 0.1.0 and later (`SendKeys`: 0.02 and later)
+**Interface version 0.02** · Project MCDU 360° 0.1.0 and later (`SendKeys`: 0.3.0 and later)
 
 A plugin is a Windows DLL that connects Project MCDU 360° to a game or another program. It can offer:
 
@@ -285,7 +285,7 @@ typedef struct McduPluginApi {
 
 **`IsSimulating(context)`** returns 1 while the user simulates the device in the app (key presses then come from clicks on the app's picture, so the app window is in front), else 0. Skip checks for the game window's focus while it returns 1, and grey out such options in your settings window.
 
-**`SendKeys(context, keys, pressed)`** (0.02 and later) asks the app to send keys for one of your actions, for example the key the player bound to a game function in the game's own settings. `keys` is a keyboard action as in profiles: `"tap:LShift+L"`, `"hold:Space"`, `"seq:A,B"`. `pressed` is the value your `ExecuteAction` got: call `SendKeys` on press and on release with it, so `hold:` keys go down and up with the device key (`tap:` and `seq:` are sent on press). It only works **while the app waits for your `ExecuteAction`**; at any other time the app refuses with `MCDU_ERROR` and logs it, so a plugin cannot type into other programs on its own. Returns `MCDU_OK` when the keys were sent, else `MCDU_ERROR` (for example an unknown key name); return that from `ExecuteAction`, so the label turns red when nothing was sent. The field is missing in apps older than 0.02: check `ApiVersion >= MCDU_PLUGIN_API_SEND_KEYS` before you call it.
+**`SendKeys(context, keys, pressed)`** (0.02 and later) asks the app to send keys for one of your actions, for example the key the player bound to a game function in the game's own settings. `keys` is a keyboard action as in profiles: `"tap:LShift+L"`, `"hold:Space"`, `"seq:A,B"`. `pressed` is the value your `ExecuteAction` got: call `SendKeys` on press and on release with it, so `hold:` keys go down and up with the device key (`tap:` and `seq:` are sent on press). It only works **while the app waits for your `ExecuteAction`**; at any other time the app refuses with `MCDU_ERROR` and logs it, so a plugin cannot type into other programs on its own. Returns `MCDU_OK` when the keys were sent, else `MCDU_ERROR` (for example an unknown key name); return that from `ExecuteAction`, so the label turns red when nothing was sent. The field is missing in apps that speak plugin API 0.01 (Project MCDU 360° 0.1.0): check `ApiVersion >= MCDU_PLUGIN_API_SEND_KEYS` before you call it.
 
 ## Plugin functions
 
