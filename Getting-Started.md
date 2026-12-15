@@ -18,7 +18,7 @@ No device at hand? Choose **Device > Simulate Device**. The picture on the right
 
 ## 3. Pick a plugin
 
-Below the device list, choose the plugin for your game. Without a plugin (**Use device without plugin**) the keys can still press keyboard keys.
+Below the device list, choose the plugin for your game. Without a plugin (**Use device without plugin**) the keys can still press keyboard keys. Some games need a little setup first: see [Game Plugins](Game-Plugins).
 
 ## 4. Choose a profile
 

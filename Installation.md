@@ -9,7 +9,7 @@
 
 ## With the setup file
 
-1. Download the newest setup, [MCDU360-Setup-0.1.0.exe](https://github.com/InWeirdPeril/D-Verse/releases/download/mcdu360-v0.1.0/MCDU360-Setup-0.1.0.exe). Older versions are on the [releases page](https://github.com/InWeirdPeril/D-Verse/releases).
+1. Download the newest setup, [MCDU360-Setup-0.2.0.exe](https://github.com/InWeirdPeril/D-Verse/releases/download/mcdu360-v0.2.0/MCDU360-Setup-0.2.0.exe). Older versions are on the [releases page](https://github.com/InWeirdPeril/D-Verse/releases).
 2. Run it and follow the steps. On the last page you can start the app right away and let it start with Windows.
 
 The app is installed for your Windows user only, so it needs no administrator rights.
@@ -31,9 +31,9 @@ This is only about that Windows message. If your antivirus program reports somet
 
 ## Updates
 
-Once a day the app looks for a newer version and asks you before it downloads and installs it. **Help > Check for Updates** looks right away. You can turn the daily check off in **Settings > General**.
+Once a day the app looks for a newer version and asks you before it downloads and installs it. **Help > Check for Updates** looks right away. You can turn the daily check off in **Tools > Settings > General**.
 
-Plugins and device plugins are updated together with the app.
+The plugins and device plugins that come with the app are updated together with it. The Arma 3 mod is not: install its new version as described in [Game Plugins](Game-Plugins#arma-3).
 
 ## Uninstalling
 

@@ -3,7 +3,7 @@
 A profile is a UTF-8 JSON file with the extension `.json`. You normally make and change profiles in the app's **profile editor** (main window > New profile / Edit profile), so you rarely need to edit the JSON by hand.
 
 - Profiles that come with a plugin live in the plugin's folder; the plugin lists them with `GetProfile` (see [Plugin API](Plugin-API)). They are replaced when the plugin is rebuilt or updated, so the editor never overwrites them: saving one creates a modified copy.
-- Modified profiles (edited copies of plugin profiles) and custom profiles (made with New) live in the **profile folder** (Settings > Profiles). They are listed under the plugin named in their `plugin` field, or under "Use device without plugin" when they have none.
+- Modified profiles (edited copies of plugin profiles) and custom profiles (made with New) live in the **profile folder** (Tools > Settings > Profiles). They are listed under the plugin named in their `plugin` field, or under "Use device without plugin" when they have none.
 
 ## How a profile works
 
@@ -76,7 +76,7 @@ Page:
   - `toggle`: `true` makes the app remember on/off for this key and show `on` / `off` text (default `ON` / `OFF`) in green / amber on the small line. The state flips only when the key was really sent. The app cannot read the game's real state; a key set to `reset` clears all remembered states.
 - `lines` (optional): rows of a character screen the page sets itself, for any device with a screen, also those without side keys (such as the ICP). The editor sets them when you click the screen. Each has:
   - `row`: the screen row, 0 = top. Rows the device's screen does not have are left out on it.
-  - `left`, `center`, `right`: text at the left edge, in the middle and at the right edge of the row. Plugin values in braces work as in labels, also several in one text, e.g. `"FUEL {ship.fuel} T"`.
+  - `left`, `center`, `right`: text at the left edge, in the middle and at the right edge of the row. Plugin values in braces work as in labels, also several in one text, e.g. `"FUEL {ed.fuel} T"`.
   - `colour`: one of the label colours above; default white.
   - `small`: `true` for small text.
 
@@ -90,7 +90,7 @@ Click a lamp in the editor's panel picture to set it up. The picture shows the l
 "lamps": {
   "FAIL": { "mode": "on", "blink": true, "interval": 300 },
   "FM":   { "mode": "trigger", "match": "all",
-            "when": [ { "status": "ship.shields", "op": "<", "value": "25" } ] },
+            "when": [ { "status": "ed.fuel.pct", "op": "<", "value": "25" } ] },
   "MENU": { "mode": "trigger", "match": "any",
             "when": [ { "key": "flight.L2", "op": "on" },
                       { "page": "info", "op": "shown" } ] }
@@ -155,7 +155,7 @@ In the profile editor, click a dial on the picture: its right half picks "turn r
 
 Key names are US keyboard **positions**: on a German QWERTZ keyboard, `Y` and `Z` are the physical keys labelled Z and Y. The editor's **Record** button fills this in for you from the key you press.
 
-Names: letters, digits, `F1`–`F12`, `LShift`, `RShift`, `LCtrl`, `RCtrl`, `LAlt`, `RAlt`, `Space`, `Enter`, `Esc`, `Tab`, `Backspace`, `Insert`, `Delete`, `Home`, `End`, `PageUp`, `PageDown`, `Up`, `Down`, `Left`, `Right`, `Numpad0`–`Numpad9`, `NumpadPlus`, `NumpadMinus`, `NumpadMultiply`, `NumpadDivide`, `NumpadEnter`, `NumpadPeriod`, `Minus`, `Equals`, `LBracket`, `RBracket`, `Semicolon`, `Apostrophe`, `Grave`, `Backslash`, `Comma`, `Period`, `Slash`, `CapsLock`, `NumLock`, `ScrollLock`.
+Names: letters, digits, `F1`–`F12`, `LShift`, `RShift`, `LCtrl`, `RCtrl`, `LAlt`, `RAlt`, `Space`, `Enter`, `Esc`, `Tab`, `Backspace`, `Insert`, `Delete`, `Home`, `End`, `PageUp`, `PageDown`, `Up`, `Down`, `Left`, `Right`, `Numpad0`–`Numpad9`, `NumpadPlus`, `NumpadMinus`, `NumpadMultiply`, `NumpadDivide`, `NumpadEnter`, `NumpadPeriod`, `Minus`, `Equals`, `LBracket`, `RBracket`, `Semicolon`, `Apostrophe`, `Grave`, `Backslash`, `Comma`, `Period`, `Slash`, `CapsLock`, `NumLock`, `ScrollLock`, `Oem102` (the extra key next to left Shift on ISO keyboards, `<` on German ones).
 
 The app always sends keyboard actions itself. When the profile has a plugin, the plugin is asked first and may refuse a key press (the Elite Dangerous plugin can be set to allow keys only while the game window has focus).
 
@@ -167,7 +167,7 @@ The app always sends keyboard actions itself. When the profile has a plugin, the
 
 `{time}` (hh:mm:ss) and `{date}` (DD.MM.YYYY) are built in. Anything else is asked from the profile's plugin, e.g. `{ed.gear}`. Pages with placeholders refresh every second.
 
-A side key can show a live value instead of a fixed label: make its `label` just the placeholder, e.g. `"small": "FUEL (L)", "label": "{ship.fuel}"`. In the editor, tick **Show a plugin value instead of the label** and pick the value; the small line above then says what it is.
+A side key can show a live value instead of a fixed label: make its `label` just the placeholder, e.g. `"small": "FUEL (T)", "label": "{ed.fuel}"`. In the editor, tick **Show a plugin value instead of the label** and pick the value; the small line above then says what it is.
 
 ## Device combinations
 

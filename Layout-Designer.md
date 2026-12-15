@@ -1,6 +1,6 @@
 # Layout Designer
 
-**For device plugin authors** · Project MCDU 360° 0.1.0 and later
+**For device plugin authors** · Developer Kit 0.1.0 and later (segment displays and the screen's display type: 0.2.0 and later)
 
 The Layout Designer draws the layout of a device: where its screen, keys, lamps, dials and segment displays are and what they are called. It exports that layout as a C header, a Pascal include file or JSON, ready for a device plugin (see [Device API](Device-API)). Users of the app don't need it.
 

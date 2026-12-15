@@ -10,7 +10,7 @@ The maker's software (for example WinWing SimAppPro) is running. Close it, then 
 Its file has changed, for example after you installed a new version of it. Check that you trust where it came from, then allow it.
 
 **A plugin stopped working.**
-Plugins run on their own. If one crashes or stops answering, the app shuts it down and keeps running. Restart the app to load it again. The live log (Settings > General) shows what happened.
+Plugins run on their own. If one crashes or stops answering, the app shuts it down and keeps running. Restart the app to load it again. The live log (turn it on in Tools > Settings > General) shows what happened.
 
 **Windows says "Windows protected your PC".**
 That is Windows SmartScreen. It shows this for programs it hasn't seen often yet. Choose **More info**, then **Run anyway**. How to check that your file is genuine: [Installation](Installation#if-windows-warns-you).

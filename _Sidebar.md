@@ -5,6 +5,7 @@
 - [Installation](Installation)
 - [Getting Started](Getting-Started)
 - [Profiles](Profiles)
+- [Game Plugins](Game-Plugins)
 - [Troubleshooting](Troubleshooting)
 
 **Developers**
