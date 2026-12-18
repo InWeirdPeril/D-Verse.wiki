@@ -59,6 +59,7 @@ Profile:
 - `startPage`: id of the page shown first. Default: the first page.
 - `keys`: the other panel keys, name = action (see key names below).
 - `lamps`: the lamps, lamp name (from the device) = lamp settings (see [Lamps](#lamps)).
+- `faces` (optional): what keys on a pixel screen show (see [Key faces](#key-faces)).
 - `displays` (optional): the segment displays, display name (from the device) = display settings (see [Displays](#displays)).
 - `layouts` (optional): the profile's own layouts of the device, made with the **Layout** button on the main window, one per device type: device id (e.g. `winctrl.mcdu32`) = layout. A profile that names no `device` can run on several devices, and each keeps its own layout, so moving or resizing the screen for one device never changes it on another; units of the same type share one. Each layout says where the screen, keys and lamps are drawn and what the keys say, in the Layout Designer's JSON format (`"format": "mcdu360.layout"`), plus `picture`: the profile's own picture of that device, a PNG or JPG file as base64 (left out for the device's picture). A layout is laid over the device plugin's layout by key and lamp name, so keys it does not know stay where the device plugin puts them. Device types not listed use the device plugin's layout.
 - `layout` and `layoutPicture` (older profiles): one layout and picture for the whole profile. They are still read, as the layout of the device id the layout names (else the profile's `device`), and saved as `layouts` from then on.
@@ -67,7 +68,8 @@ Profile:
 Page:
 - `id`: used by `page:<id>` links. The editor makes it from the title and keeps it when you rename the page.
 - `title`: top line of the screen (row 0, centred).
-- `keys` (optional): dial parts with their own action on this page, part name = action, e.g. `{ "HDG RIGHT": "tap:PageUp" }`. An empty action means Normal on this page. Parts not listed use the profile's `keys`.
+- `faces` (optional): key faces for this page only, the same as the profile's `faces`; they win over the profile's.
+- `keys` (optional): dial parts and touch cell keys with their own action on this page, part name = action, e.g. `{ "HDG RIGHT": "tap:PageUp" }`. An empty action means Normal on this page. Parts not listed use the profile's `keys`.
 - `L1`–`L6`, `R1`–`R6`: the side keys, top to bottom. Each has:
   - `label`: big text next to the key (up to 11 characters). Keys that do something get a `<` or `>` arrow and are cyan unless `colour` says otherwise. Normal keys are white, without an arrow.
   - `small`: small text on the line above.
@@ -105,8 +107,27 @@ Lamp:
   - `key`: the remembered on/off state of a side key with `toggle`, written `<page id>.<key>`, e.g. `flight.L2`. `op` is `on` or `off`.
   - `page`: a page id. `op` is `shown` or `hidden`.
 - `blink`: `true` makes a lit lamp flash; `interval` is the on and off time in milliseconds (100 to 5000, default 500).
+- `colour`, `offColour` (RGB lamps only, such as the round buttons of a Loupedeck Live): the colour when lit and when not lit, as `#RRGGBB` or a label colour name. Defaults: white when lit, dark when not.
 
 Lamps left out are off. A lamp set to `off` keeps its conditions, so you can switch it off and on again in the editor. Deleting a page removes the conditions that look at it.
+
+## Key faces
+
+Keys that sit on a pixel screen (the touch cells of a Gridded Display Screen, such as the 12 keys and the side strips of a Loupedeck Live) show a face drawn by the app. Click such a key in the editor to set it.
+
+```json
+"faces": {
+  "KEY 1": { "label": "GEAR", "small": "{sc.gear}", "colour": "#FFFFFF", "background": "#204080" }
+}
+```
+
+Face (by key name):
+- `label`: the big text in the middle; long words make the text smaller until they fit.
+- `small`: a small line at the top.
+- `colour`: text colour, `#RRGGBB` or a label colour name; default light grey.
+- `background`: background colour, `#RRGGBB` or a label colour name; default black.
+
+Plugin values in braces work in both texts. A key looks lighter while it is pressed. A page's `faces` win over the profile's for that page; keys with no face stay black.
 
 ## Displays
 

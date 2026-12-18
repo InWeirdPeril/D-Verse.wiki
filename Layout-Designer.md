@@ -1,8 +1,8 @@
 # Layout Designer
 
-**For device plugin authors** · Developer Kit 0.1.0 and later (segment displays and the screen's display type: 0.3.0 and later)
+**For device plugin authors** · Developer Kit 0.1.0 and later (segment displays and the screen's display type: 0.3.0 and later; pixel displays, touch cells and RGB lamps: the next version)
 
-The Layout Designer draws the layout of a device: where its screen, keys, lamps, dials and segment displays are and what they are called. It exports that layout as a C header, a Pascal include file or JSON, ready for a device plugin (see [Device API](Device-API)). Users of the app don't need it.
+The Layout Designer draws the layout of a device: where its screen, keys, lamps, dials and displays (segment displays, Display Screens and Gridded Display Screens) are and what they are called. It exports that layout as a C header, a Pascal include file or JSON, ready for a device plugin (see [Device API](Device-API)). Users of the app don't need it.
 
 ## Download
 
@@ -14,7 +14,7 @@ The Layout Designer is part of the **Project MCDU 360° Developer Kit**, not of 
 2. **Set the coordinate system.** Picture width and height are the `PreviewWidth` × `PreviewHeight` of your device plugin, for example 1000 × 1600. Everything is placed in these units. Select the screen to set its display type (a character screen; segment displays are items of their own), its rows and columns (0 rows = no screen) and which rows show small text, e.g. `1, 3, 5` (counted from 0 at the top). Small rows stay in the `.mcdulayout` file and in profile layouts, where the profile editor uses them for new screen rows; the exports leave them out, because the Device API does not carry them.
 3. **Trace your device.** View > Background Picture shows a photo or drawing of your device behind the outlines.
 4. **Add items.** Add Key, Add Lamp, Add Dial, Add Display, Duplicate and Delete change the item list. Drag an item to move it, drag the small square at its lower right corner to resize it. Arrow keys move the selected item by one grid step, Shift+arrow keys resize it.
-5. **Name them.** On the right: name, caption, side and line (for line select keys next to the screen), role (brightness keys), for dials the kind, push and steps, and for segment displays the number of digits, whether they have dots and which characters they can show. Names are what profiles store, so keep them stable.
+5. **Name them.** On the right: name, caption, side and line (for line select keys next to the screen), role (brightness keys), for dials the kind, push and steps, and for displays the **Display type**: a segment display gets the number of digits, whether they have dots and which characters they can show; a Display Screen gets its **Resolution** in pixels; a Gridded Display Screen also gets **Columns, rows** and **Cell gap, margin**. Both pixel types take **Max FPS, KB/s**, the most the hardware can take (0 = 20 frames, no byte limit). A key becomes a touch cell with **Touch cell of** (the grid) and its cell number; it is then drawn on that cell. Tick **Lamp shows any colour (RGB)** for lamps that can light in any colour. Names are what profiles store, so keep them stable.
 6. **Save** your work as a `.mcdulayout` file (File > Save, Save As).
 7. **Export** with File > Export Code (Ctrl+E) and pick the format by file type.
 
@@ -50,7 +50,7 @@ api.GetLampCount  = LayoutGetLampCount;
 api.GetLamp       = LayoutGetLamp;
 api.GetDialCount  = LayoutGetDialCount;   /* optional: leave out without dials */
 api.GetDial       = LayoutGetDial;
-api.GetDisplayCount = LayoutGetDisplayCount; /* optional: segment displays, device API 0.02 */
+api.GetDisplayCount = LayoutGetDisplayCount; /* optional: displays, device API 0.02 (pixel displays 0.03) */
 api.GetDisplay    = LayoutGetDisplay;
 ```
 
@@ -83,7 +83,7 @@ FApi.GetLampCount := @LayoutGetLampCount;
 FApi.GetLamp := @LayoutGetLamp;
 FApi.GetDialCount := @LayoutGetDialCount;
 FApi.GetDial := @LayoutGetDial;
-// With segment displays (ApiVersion 2 or later), also:
+// With displays (ApiVersion 2 or later; pixel displays, touch cells, RGB lamps: 3), also:
 FApi.GetDisplayCount := @LayoutGetDisplayCount;
 FApi.GetDisplay := @LayoutGetDisplay;
 ```

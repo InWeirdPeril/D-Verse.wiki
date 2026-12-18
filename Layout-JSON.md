@@ -71,6 +71,8 @@ All coordinates (`x`, `y`, `w`, `h`) are integers in preview units: `x`/`y` is t
 | `line` | integer | `Line`: 1 to 6 for line select keys, else 0 |
 | `x`, `y`, `w`, `h` | integer | `X`, `Y`, `W`, `H` (`w` = 0: not drawn) |
 | `role` | integer | `Role`: `MCDU_KEY_ROLE_NONE` 0, `_BRIGHTER` 1, `_DIMMER` 2 |
+| `display` | integer | `Display`: index of the Gridded Display Screen in `displays` + 1 for a touch cell, 0 for an ordinary key (device API 0.03) |
+| `cell` | integer | `Cell`: the touch cell, row by row from the top left, from 0 |
 
 ## lamps[] → McduLampInfo
 
@@ -78,6 +80,7 @@ All coordinates (`x`, `y`, `w`, `h`) are integers in preview units: `x`/`y` is t
 |---|---|---|
 | `name` | string | `Name`: unique among the lamps |
 | `x`, `y`, `w`, `h` | integer | `X`, `Y`, `W`, `H` |
+| `kind` | integer | `Kind`: `MCDU_LAMP_PLAIN` 0, `MCDU_LAMP_RGB` 1 (device API 0.03) |
 
 ## dials[] → McduDialInfo
 
@@ -92,16 +95,21 @@ All coordinates (`x`, `y`, `w`, `h`) are integers in preview units: `x`/`y` is t
 
 ## displays[] → McduDisplayInfo
 
-Segment displays (device API 0.02, see [Segment displays](Device-API#segment-displays)).
+Segment displays (device API 0.02, see [Segment displays](Device-API#segment-displays)) and pixel displays (device API 0.03, see [Pixel displays](Device-API#pixel-displays)). Fields that do not apply to a display's kind are 0 or `""`.
 
 | Field | Type | Record field |
 |---|---|---|
 | `name` | string | `Name`: unique among the displays |
-| `kind` | integer | `Kind`: `MCDU_DISPLAY_SEGMENT` 2 |
+| `kind` | integer | `Kind`: `MCDU_DISPLAY_SEGMENT` 2, `MCDU_DISPLAY_PIXEL` 3, `MCDU_DISPLAY_PIXEL_GRID` 4 |
 | `digits` | integer | `Digits`: 1 to 32 |
 | `chars` | string | `Chars`; `""` means `NULL` (the digits, `-` and blank) |
 | `hasDot` | integer | `HasDot`: 1 = every digit has a dot, 0 = not |
 | `x`, `y`, `w`, `h` | integer | `X`, `Y`, `W`, `H` |
+| `pixelWidth`, `pixelHeight` | integer | `PixelWidth`, `PixelHeight`: the resolution of a pixel display |
+| `cols`, `rows` | integer | `Cols`, `Rows`: cells of a Gridded Display Screen |
+| `cellGap`, `margin` | integer | `CellGap`, `Margin`: pixels between cells and at the edge |
+| `maxFps` | integer | `MaxFps`: 0 = 20 |
+| `maxBytesPerSecond` | integer | `MaxBytesPerSecond`: 0 = no limit |
 
 The order of the arrays is the order of the indexes: `keys[i]` is key index `i` for `GetKey` and `KeyEvent`, and so on.
 
