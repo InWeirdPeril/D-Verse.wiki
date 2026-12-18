@@ -18,6 +18,7 @@ Runs your own key bindings from the game's settings, lights lamps from the ship'
 - *Game folder:* leave it empty; the plugin finds the usual folder by itself.
 - *Key bindings file:* leave it empty to use the bindings the game uses, or pick a `.binds` file.
 - *Only send keys while the game window has focus* (on by default): keeps device keys from typing into other programs. It is not used while *Simulate Device* is on.
+- *Test Connection:* connects once with what you entered (also before you press OK), asks the game for its list of actions and shows the result in the status line: *Connected, 12 actions available*, *Wrong passphrase*, *No passphrase set in the game yet* or *Game not running or telemetry off*. It never runs an action.
 
 ## Arma 3
 
@@ -61,6 +62,8 @@ Lights lamps and shows live values from the game's own telemetry (landing gear, 
 - *Host* and *Port:* leave them at `127.0.0.1` and `2942` unless you changed the port in the game.
 - *Game folder* and *Channel:* only used for actions the game does not offer. Leave the folder empty to find it by itself; *Played Last* takes LIVE, PTU, EPTU or HOTFIX, whichever ran last.
 - *Only send keys while the game window has focus* (on by default): keeps device keys from typing into other programs. It is not used while *Simulate Device* is on.
+
+The plugin is free to use and to pass on, but not for commercial use (its own licence and the game maker's terms for tools).
 
 This plugin is unofficial and independent. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games.
 
