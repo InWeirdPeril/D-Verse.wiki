@@ -38,6 +38,32 @@ When the Arma 3 plugin is updated (Tools > Devices and Plugins), copy the mod ag
 - The mod only runs actions you could do yourself, for example vehicle actions only as driver or pilot.
 - *Send actions to the game* in the settings window: turn it off to only show values and light lamps.
 
+## Star Citizen
+
+Lights lamps and shows live values from the game's own telemetry (landing gear, power, master mode, quantum drive, shields, the ship's warning annunciators, fuel, location, your tracked contract and more) and runs game actions such as landing gear, lights, flight ready, quantum mode or master modes from your device keys.
+
+**Setup:**
+
+1. In Star Citizen, open *Options > Comms, FOIP, VR & Head Tracking*.
+2. Turn on *Game Telemetry* (lamps and values) and *Game Telemetry Actions* (keys that run game actions).
+3. Copy the *Game Telemetry Passphrase* shown there.
+4. In Project MCDU 360°, open the Star Citizen plugin's settings window and paste the passphrase. The status line there says *Connected* once the game runs and accepts it, and the lamp RDY of the ready-made profile lights up.
+
+**Good to know:**
+- One key press runs exactly one game action. The plugin never runs an action by itself, never repeats one and never runs one because a value or lamp changed.
+- Actions that can be held (such as the radar ping) are held as long as you hold the key, up to 10 seconds.
+- Actions the game does not offer to tools press the key you bound to them in the game instead (they say *(key)* in the action list). These only work while the game window has focus; the plugin reads your bindings from the game's `actionmaps.xml` and never changes any game file.
+- The list of game actions comes from the game. It is saved when you close the plugin's settings window, so you can make profiles while the game is not running.
+- Telemetry stays on your PC. The passphrase is stored encrypted for your Windows user and never written to the log.
+
+**Settings window:**
+- *Game Telemetry Passphrase:* the passphrase from the game's options.
+- *Host* and *Port:* leave them at `127.0.0.1` and `2942` unless you changed the port in the game.
+- *Game folder* and *Channel:* only used for actions the game does not offer. Leave the folder empty to find it by itself; *Played Last* takes LIVE, PTU, EPTU or HOTFIX, whichever ran last.
+- *Only send keys while the game window has focus* (on by default): keeps device keys from typing into other programs. It is not used while *Simulate Device* is on.
+
+This plugin is unofficial and independent. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games.
+
 ## Several games at once
 
 Several devices can run at the same time. Devices that use the same plugin form a group, and different devices can use different plugins, for example Elite Dangerous on one device and Arma 3 on another. Each device has its own profile, and a profile only uses its own plugin's actions and values.
