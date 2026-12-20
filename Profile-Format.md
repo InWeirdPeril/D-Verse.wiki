@@ -117,7 +117,15 @@ Keys that sit on a pixel screen (the touch cells of a Gridded Display Screen, su
 
 ```json
 "faces": {
-  "KEY 1": { "label": "GEAR", "small": "{sc.gear}", "colour": "#FFFFFF", "background": "#204080" }
+  "KEY 1": { "label": "GEAR", "small": "{gear.state}", "colour": "#FFFFFF", "background": "#204080" },
+  "KEY 2": {
+    "label": "SHIELDS", "labelAt": "bottom", "fit": "fill", "picture": "iVBORw0KGgo...",
+    "status": {
+      "picture": "iVBORw0KGgo...",
+      "match": "all",
+      "when": [ { "status": "shields.up", "op": "false" } ]
+    }
+  }
 }
 ```
 
@@ -126,8 +134,12 @@ Face (by key name):
 - `small`: a small line at the top.
 - `colour`: text colour, `#RRGGBB` or a label colour name; default light grey.
 - `background`: background colour, `#RRGGBB` or a label colour name; default black.
+- `picture` (optional): a picture under the text, as a PNG file in base64. The editor makes it the key's size when you choose it (PNG or JPG), so a profile stays small and does not need the file later.
+- `fit` (optional): `fit` (default) shows all of the picture, with the background colour where its shape differs from the key; `fill` covers the whole key and cuts off what sticks out.
+- `labelAt` (optional): where the label and small line go: `centre` (default), `top`, `bottom` or `hidden` (the picture alone). On a picture the text gets a dark outline.
+- `status` (optional): a second picture, shown instead of `picture` while its conditions match. `when` and `match` work as for [lamps](#lamps); `picture` as above.
 
-Plugin values in braces work in both texts. A key looks lighter while it is pressed. A page's `faces` win over the profile's for that page; keys with no face stay black.
+Plugin values in braces work in both texts. A key looks lighter while it is pressed (a key with a picture gets a light frame). A page's `faces` win over the profile's for that page; keys with no face stay black.
 
 ## Displays
 
