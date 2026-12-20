@@ -12,15 +12,15 @@ Every profile belongs to one plugin (or to *Use device without plugin*) and only
 
 ## Editing a profile
 
-Select a profile and choose **Edit**. Click a key on the device picture and choose what it does:
+Select a profile and choose **Edit**. Click a key on the device picture. Its settings appear in a table on the right, one row each, and only the rows that apply to that key; under the table you read what the selected setting does. Choose what the key does in **What it does**:
 
 | Mode | What the key does |
 |---|---|
 | Normal | The app does nothing; the game sees the key as a plain button of the device. The plugin still hears about it. |
-| Keyboard | Presses a key or key combination. Record it by simply pressing it. |
+| Keyboard | Presses a key or key combination. Type it, or click the small button in its row and simply press it. |
 | Go to page | Switches to another page of the profile. |
 | Back | Returns to the page you came from. |
-| Plugin action | Runs one of the plugin's actions, for example lowering the landing gear. The list shows the actions of the profile's plugin. |
+| Plugin action | Runs one of the plugin's actions, for example lowering the landing gear. The drop-down shows the actions of the profile's plugin; type the start of a name to jump to it. |
 
 Keys next to the screen are set per page. All other keys are set once for the whole profile. Knobs get an action for turning right, turning left and pushing.
 
@@ -28,7 +28,7 @@ Click the screen to set the text of one of its rows: a left, a centre and a righ
 
 Keys on a touch screen, such as the keys of a Loupedeck Live, show a face: a label, a small line, a text and a background colour, also with plugin values. Set it for the whole profile or, with **This page only**, for one page. Lamps that can light in any colour get an on and an off colour.
 
-Lamps and segment displays (rows of digits, such as a transponder code) are set once for the whole profile too. Click a display to choose what it shows: fixed text or a plugin value, and how numbers look (digits used, decimals, sign, leading zeros, and what to show while the value is missing). The picture shows the result live.
+Lamps and segment displays (rows of digits, such as a transponder code) are set once for the whole profile too. A lamp is off, on, or **lit by a trigger**: the small button in its **Conditions** row opens a window where you say when it lights (plugin values, the on/off state of keys next to the screen, or the page shown). Click a display to choose what it shows: fixed text or a plugin value, and how numbers look (digits used, decimals, sign, leading zeros, and what to show while the value is missing). The picture shows the result live.
 
 ## Changing the look
 
