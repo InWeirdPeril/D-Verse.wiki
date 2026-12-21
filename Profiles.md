@@ -12,10 +12,10 @@ Every profile belongs to one plugin (or to *Use device without plugin*) and only
 
 ## Editing a profile
 
-Select a profile and choose **Edit**. The left side of the editor lists the profile, its pages and the device's keys, dials, lamps, displays and screen. Choose one there, or click it on the device picture. Its settings appear in the table below the list, one row each, and only the rows that apply; under the table you read what the selected setting does.
+Select a profile and choose **Edit**. Next to the device picture, **Pages and controls** lists the profile, its pages and the device's keys, dials, lamps, displays and screen. Choose one there, or click it on the picture. Its settings appear under **Settings**, one row each, and only the rows that apply; point at a setting to read what it does.
 
 - **Profile** holds the name, author, description, the plugin it belongs to and the start page.
-- A **page** holds its title, its place in the list and whether it is the start page. The buttons under the list add, delete and move pages.
+- A **page** holds its title, its place in the list and whether it is the start page. The small buttons above the list add (+), delete (−), move (▲ ▼) pages and make the page shown the start page (★).
 
 Choose what a key does in **What it does**:
 
