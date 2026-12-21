@@ -36,6 +36,21 @@ Only what the drawing itself contains is used: embedded pictures work, linked fi
 
 **Moving parts** in the table opens the window again later. The label and small line of the key are still drawn on top of the overlay.
 
+## 3. Change the drawing
+
+In the **Moving parts** window, **Edit Drawing** opens the drawing in your SVG editor. Each time you save it there, the window takes the new drawing back and shows it straight away; **OK** keeps it in the profile.
+
+- If you chose the drawing from a file in this session, that file is opened (and never overwritten). Otherwise the drawing is written to a file in the temp folder first.
+- A part whose ID is no longer in the drawing stays in the list, marked **(not in the drawing)**. Pick its new ID under **Element**, or remove it.
+
+Set the editor under **Tools > Settings > External Tools**:
+
+- **Program**: the editor, e.g. `C:\Program Files\Inkscape\bin\inkscape.exe` (filled in for you when Inkscape is installed in its usual place). Leave it empty to use the program Windows opens `.svg` files with.
+- **Arguments**: what the program gets; `%1` stands for the file. The default `"%1"` (the file in quotes) works for nearly every editor.
+- **Test** opens a small test drawing to check that the editor gets the file.
+
+Figma cannot open local files; use Inkscape, Illustrator or another desktop editor here.
+
 ## In the profile file
 
 A face (see [Profile Format](Profile-Format#key-faces)) can hold an `overlay`. A whole Display Screen uses a face under the screen's name.
