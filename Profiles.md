@@ -12,7 +12,7 @@ Every profile belongs to one plugin (or to *Use device without plugin*) and only
 
 ## Editing a profile
 
-Select a profile and choose **Edit**. Next to the device picture, **Pages and controls** lists the profile, its pages and the device's keys, dials, lamps, displays and screen. Choose one there, or click it on the picture. Its settings appear under **Settings**, one row each, and only the rows that apply; point at a setting to read what it does.
+Select a profile and choose **Edit**. Next to the device picture, **Pages and controls** lists the profile and each page with what is set for that page alone (the keys next to the screen, the screen, and keys and dials with **This page only**). **Ungrouped** lists every key, dial, lamp and display of the device. Choose one there, or click it on the picture. To give a page or a control a name of your own, press F2 on it (or click it again), or use its **Name** row; the device's name stays in brackets. Its settings appear under **Settings**, one row each, and only the rows that apply; point at a setting to read what it does.
 
 - **Profile** holds the name, author, description, the plugin it belongs to and the start page.
 - A **page** holds its title, its place in the list and whether it is the start page. The small buttons above the list add (+), delete (−), move (▲ ▼) pages and make the page shown the start page (★).
@@ -29,7 +29,7 @@ Choose what a key does in **What it does**:
 
 Keys next to the screen are set per page. All other keys are set once for the whole profile. Knobs get an action for turning right, turning left and pushing.
 
-Click the screen (or **Screen** in the list) to set the text of one of its rows: a left, a centre and a right part, its colour and small or big text, for the page shown. That is how devices without keys next to the screen, such as the ICP, get their screen filled. The page title and the labels of the keys next to the screen show up there too and are the same text.
+Click the screen (or **Screen** under a page) to set the text of one of its rows: a left, a centre and a right part, its colour and small or big text, for the page shown. That is how devices without keys next to the screen, such as the ICP, get their screen filled. The page title and the labels of the keys next to the screen show up there too and are the same text.
 
 Keys on a touch screen, such as the keys of a Loupedeck Live, show a face: a label, a small line, a text and a background colour, also with plugin values. Set it for the whole profile or, with **This page only**, for one page. A face can show a picture too: in **Picture**, choose **Choose a picture file** (PNG or JPG). The picture is made the key's size and kept in the profile. **Picture size** fits all of it in or fills the key, and **Label position** puts the text in the middle, at the top, at the bottom, or hides it. A **Status picture** replaces the picture while its trigger matches, for example a red picture while the shields are down; the small button in its **Shown when** row opens the same trigger window as for lamps. Lamps that can light in any colour get an on and an off colour.
 
