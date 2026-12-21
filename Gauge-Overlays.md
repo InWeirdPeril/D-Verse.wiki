@@ -1,0 +1,68 @@
+# Gauge Overlays
+
+A gauge overlay is a drawing laid over a key's picture, or over a whole Display Screen, whose parts move with live values from the game plugin: a needle that turns, a bar that fills, a warning that shows or hides, a readout that shows a number.
+
+The drawing is a normal **SVG file**, the standard vector picture format. Draw it in any program that saves SVG, such as Inkscape (free), Figma or Illustrator. The app needs no special format: it only needs to know which parts of the drawing should move.
+
+Overlays work on screens the app draws itself: the keys of a Gridded Display Screen (for example the 12 keys of a Loupedeck Live) and free Display Screens.
+
+## 1. Draw the gauge
+
+- Draw the gauge at about the size of the key or screen, for example 90 × 90 for a Loupedeck key. The drawing is scaled to fit and centred, keeping its shape.
+- Leave the background empty (transparent) if the key's picture should show through.
+- Give every part that moves a short **ID**, for example `needle`, `bar`, `value`, `warning`.
+  - Inkscape: select the part, open **Object > Object Properties** (Ctrl+Shift+O), type the ID and click **Set**.
+  - Figma and Illustrator: the layer name becomes the ID when you export to SVG (Illustrator: tick "Layer Names" under Object IDs in the SVG options).
+- Draw a needle pointing straight up, the way it should look in the middle of its range.
+- Draw a bar completely full.
+- A readout is a text element; its text is replaced by the value.
+- Parts are drawn in the order of the file, so a hub drawn after the needle stays on top of it.
+
+Only what the drawing itself contains is used: embedded pictures work, linked files and animations do not. Files over 1 MB are refused.
+
+## 2. Add it in the profile editor
+
+1. Click the key (or choose the screen under **Displays** in the list on the right).
+2. Under **Gauge overlay**, set **Overlay** to **Choose an SVG file**. The drawing is copied into the profile, so the file is no longer needed afterwards.
+3. The **Moving parts** window opens. Click **Add** for each part that moves and set:
+   - **Element**: the part's ID.
+   - **What it does**:
+     - **Turn (a needle)**: turns between **Angle when empty** and **Angle when full** (degrees, 0 = as drawn, clockwise is positive). Click the picture to set the point it turns around.
+     - **Fill (a bar)**: shows the part from one side (**Grows** from the left, bottom, right or top) up to the value.
+     - **Show or hide (a warning)**: shown only while the value is between **Shown from** and **Shown up to**.
+     - **Text (a readout)**: shows the text in **Shows**; values in braces, like `{sc.fuel}`, are filled in live (**Add a value** puts one in).
+   - **Value**: the plugin value that moves the part, with **Value when empty** and **Value when full** (a value outside that range stops at the end).
+4. Use **Try it** to move every part by hand and check the result, then click **OK**.
+
+**Moving parts** in the table opens the window again later. The label and small line of the key are still drawn on top of the overlay.
+
+## In the profile file
+
+A face (see [Profile Format](Profile-Format#key-faces)) can hold an `overlay`. A whole Display Screen uses a face under the screen's name.
+
+```json
+"faces": {
+  "KEY 1": {
+    "overlay": {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" ...>...</svg>",
+      "parts": [
+        { "element": "needle", "effect": "turn", "value": "sc.speed", "min": 0, "max": 300,
+          "from": -135, "to": 135, "pivotX": 50, "pivotY": 50 },
+        { "element": "bar", "effect": "fill", "value": "sc.fuel", "min": 0, "max": 100, "fillFrom": "bottom" },
+        { "element": "warning", "effect": "show", "value": "sc.fuel", "min": 0, "max": 10 },
+        { "element": "value", "effect": "text", "text": "{sc.fuel}" }
+      ]
+    }
+  }
+}
+```
+
+- `svg`: the drawing itself, as text.
+- `parts`: the moving parts, each with `element` (the ID) and `effect` (`turn`, `fill`, `show` or `text`).
+- `value`, `min`, `max`: the plugin value and the range from empty to full (for `show`: the range in which the part is shown). Default range 0 to 100.
+- `from`, `to`: angles for `turn`, default -135 and 135.
+- `pivotX`, `pivotY`: the point a `turn` part turns around, in percent of the drawing's width and height, default 50.
+- `fillFrom`: `left` (default), `bottom`, `right` or `top`.
+- `text`: the text of a `text` part, with values in braces.
+
+While a part's value is not known (yet), a needle stays at its empty angle, a bar stays empty and a show-or-hide part stays hidden. A readout with nothing in **Shows** keeps the drawing's own text. The app draws overlays with [Image32](https://github.com/AngusJohnson/Image32) (Boost Software Licence).

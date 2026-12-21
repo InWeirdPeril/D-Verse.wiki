@@ -126,6 +126,7 @@ Face (by key name):
 - `small`: a small line at the top.
 - `colour`: text colour, `#RRGGBB` or a label colour name; default light grey.
 - `background`: background colour, `#RRGGBB` or a label colour name; default black.
+- `overlay`: a gauge drawn over the face, an SVG drawing whose parts move with plugin values (see [Gauge Overlays](Gauge-Overlays)).
 
 Plugin values in braces work in both texts. A key looks lighter while it is pressed. A page's `faces` win over the profile's for that page; keys with no face stay black.
 
