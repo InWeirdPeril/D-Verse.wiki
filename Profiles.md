@@ -37,7 +37,7 @@ Lamps and segment displays (rows of digits, such as a transponder code) are set 
 
 ## Changing the look
 
-**Layout** lets you move and resize the screen, keys and knobs of a profile, change their captions and pick another picture, for example a photo of your own device. A profile keeps its own layout for each kind of device, so changing it for one device never moves anything on another. **Reset Layout** goes back to the original.
+**Layout** lets you move and resize the screen, keys and knobs of a profile, change their captions and pick another picture, for example a photo of your own device. A profile keeps its own layout for each kind of device, so changing it for one device never moves anything on another. Touch keys sit on their cell of the screen: to move them, move the screen. Set **Disabled** to **Yes** to switch off a key, knob, lamp or screen you don't use: it moves to **Disabled** in the list, disappears from the picture and the profile editor (which lists it under **Disabled**, with its settings kept), and does nothing on the device. **Reset Layout** goes back to the original.
 
 ## Backups
 
