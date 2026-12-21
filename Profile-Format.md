@@ -60,16 +60,17 @@ Profile:
 - `keys`: the other panel keys, name = action (see key names below).
 - `lamps`: the lamps, lamp name (from the device) = lamp settings (see [Lamps](#lamps)).
 - `faces` (optional): what keys on a pixel screen show (see [Key faces](#key-faces)).
+- `names` (optional): your own names for controls, shown in the editor only: `<kind>:<device name>` = name, kind `key`, `dial`, `lamp` or `display`, e.g. `{ "key:KEY 3": "Gear" }`. Controls not listed keep the device's name.
 - `displays` (optional): the segment displays, display name (from the device) = display settings (see [Displays](#displays)).
-- `layouts` (optional): the profile's own layouts of the device, made with the **Layout** button on the main window, one per device type: device id (e.g. `winctrl.mcdu32`) = layout. A profile that names no `device` can run on several devices, and each keeps its own layout, so moving or resizing the screen for one device never changes it on another; units of the same type share one. Each layout says where the screen, keys and lamps are drawn and what the keys say, in the Layout Designer's JSON format (`"format": "mcdu360.layout"`), plus `picture`: the profile's own picture of that device, a PNG or JPG file as base64 (left out for the device's picture). A layout is laid over the device plugin's layout by key and lamp name, so keys it does not know stay where the device plugin puts them. Device types not listed use the device plugin's layout.
+- `layouts` (optional): the profile's own layouts of the device, made with the **Layout** button on the main window, one per device type: device id (e.g. `winctrl.mcdu32`) = layout. A profile that names no `device` can run on several devices, and each keeps its own layout, so moving or resizing the screen for one device never changes it on another; units of the same type share one. Each layout says where the screen, keys and lamps are drawn and what the keys say, in the Layout Designer's JSON format (`"format": "mcdu360.layout"`), plus `picture`: the profile's own picture of that device, a PNG or JPG file as base64 (left out for the device's picture). A layout is laid over the device plugin's layout by key and lamp name, so keys it does not know stay where the device plugin puts them. An item with `"disabled": true` is switched off in this profile: it is not drawn, the profile editor lists it under **Disabled**, its key or dial presses are dropped and a lamp stays dark (a touch key also when its screen is switched off). Device types not listed use the device plugin's layout.
 - `layout` and `layoutPicture` (older profiles): one layout and picture for the whole profile. They are still read, as the layout of the device id the layout names (else the profile's `device`), and saved as `layouts` from then on.
 - `pages`: the pages, in the order the editor shows them.
 
 Page:
 - `id`: used by `page:<id>` links. The editor makes it from the title and keeps it when you rename the page.
 - `title`: top line of the screen (row 0, centred).
-- `faces` (optional): key faces for this page only, the same as the profile's `faces`; they win over the profile's.
-- `keys` (optional): dial parts and touch cell keys with their own action on this page, part name = action, e.g. `{ "HDG RIGHT": "tap:PageUp" }`. An empty action means Normal on this page. Parts not listed use the profile's `keys`.
+- `faces` (optional): faces of the keys that belong to this page, the same as the profile's `faces`.
+- `keys` (optional): the keys that belong to this page (any key except the keys next to the screen, which are set under `left`/`right`), key name = action, e.g. `{ "HDG RIGHT": "tap:PageUp" }`. An empty action means Normal. A key listed here shows and works only on this page; on the other pages it is blank and Normal. The editor keeps such a key out of the profile's `keys` and `faces`, and all parts of a dial on the same page. Keys on no page use the profile's `keys` and `faces` on every page.
 - `L1`–`L6`, `R1`–`R6`: the side keys, top to bottom. Each has:
   - `label`: big text next to the key (up to 11 characters). Keys that do something get a `<` or `>` arrow and are cyan unless `colour` says otherwise. Normal keys are white, without an arrow.
   - `small`: small text on the line above.
@@ -117,7 +118,15 @@ Keys that sit on a pixel screen (the touch cells of a Gridded Display Screen, su
 
 ```json
 "faces": {
-  "KEY 1": { "label": "GEAR", "small": "{sc.gear}", "colour": "#FFFFFF", "background": "#204080" }
+  "KEY 1": { "label": "GEAR", "small": "{gear.state}", "colour": "#FFFFFF", "background": "#204080" },
+  "KEY 2": {
+    "label": "SHIELDS", "labelAt": "bottom", "fit": "fill", "picture": "iVBORw0KGgo...",
+    "status": {
+      "picture": "iVBORw0KGgo...",
+      "match": "all",
+      "when": [ { "status": "shields.up", "op": "false" } ]
+    }
+  }
 }
 ```
 
@@ -126,9 +135,13 @@ Face (by key name):
 - `small`: a small line at the top.
 - `colour`: text colour, `#RRGGBB` or a label colour name; default light grey.
 - `background`: background colour, `#RRGGBB` or a label colour name; default black.
+- `picture` (optional): a picture under the text, as a PNG file in base64. The editor makes it the key's size when you choose it (PNG or JPG), so a profile stays small and does not need the file later.
+- `fit` (optional): `fit` (default) shows all of the picture, with the background colour where its shape differs from the key; `fill` covers the whole key and cuts off what sticks out.
+- `labelAt` (optional): where the label and small line go: `centre` (default), `top`, `bottom` or `hidden` (the picture alone). On a picture the text gets a dark outline.
+- `status` (optional): a second picture, shown instead of `picture` while its conditions match. `when` and `match` work as for [lamps](#lamps); `picture` as above.
 - `overlay`: a gauge drawn over the face, an SVG drawing whose parts move with plugin values (see [Gauge Overlays](Gauge-Overlays)).
 
-Plugin values in braces work in both texts. A key looks lighter while it is pressed. A page's `faces` win over the profile's for that page; keys with no face stay black.
+Plugin values in braces work in both texts. A key looks lighter while it is pressed (a key with a picture gets a light frame). A page's `faces` win over the profile's for that page; keys with no face stay black.
 
 ## Displays
 
@@ -171,7 +184,7 @@ Each step of a ring runs its part's action once, so turning three detents to the
 ]
 ```
 
-In the profile editor, click a dial on the picture: its right half picks "turn right", its left half "turn left", the middle of a double knob its inner ring, and a right click the push. **Part** switches between the parts, and **This page only** gives the part its own action on the page shown.
+In the profile editor, click a dial on the picture: its right half picks "turn right", its left half "turn left", the middle of a double knob its inner ring, and a right click the push. **Part** switches between the parts, and **Page** puts the whole dial on one page or on every page (Ungrouped).
 
 ## Key combos
 

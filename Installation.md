@@ -36,7 +36,7 @@ Once a day the app looks for a newer version and asks you before it downloads an
 
 ## Devices and game plugins
 
-Each device plugin (such as the WINCTRL MCDU-32) and each game plugin (such as Elite Dangerous) is installed and updated on its own, so you only get the ones you use. In the app: **Tools > Devices and Plugins**. A tick means installed: tick what you want, untick what you no longer need, and choose **Save**. **Abort** closes the window without a change. The app looks for new versions once a day and shows their number in the menu, for example **Devices and Plugins (2 Updates)**. The D-Verse Installer lists them below Project MCDU 360° too.
+Each device plugin (such as the WINCTRL MCDU-32) and each game plugin (such as Elite Dangerous) is installed and updated on its own, so you only get the ones you use. In the app: **Tools > Devices and Plugins**. A tick means installed: tick what you want, untick what you no longer need, and choose **Save**. **Close** closes the window without a change. The app looks for new versions once a day and shows their number in the menu, for example **Devices and Plugins (2 Updates)**. The D-Verse Installer lists them below Project MCDU 360° too.
 
 The first time a device or game plugin is used, the app shows its licence once; its later versions start without asking. Everything is checked against D-Verse's digital signature before it is used.
 
