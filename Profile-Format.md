@@ -69,8 +69,8 @@ Profile:
 Page:
 - `id`: used by `page:<id>` links. The editor makes it from the title and keeps it when you rename the page.
 - `title`: top line of the screen (row 0, centred).
-- `faces` (optional): key faces for this page only, the same as the profile's `faces`; they win over the profile's.
-- `keys` (optional): dial parts and touch cell keys with their own action on this page, part name = action, e.g. `{ "HDG RIGHT": "tap:PageUp" }`. An empty action means Normal on this page. Parts not listed use the profile's `keys`.
+- `faces` (optional): faces of the keys that belong to this page, the same as the profile's `faces`.
+- `keys` (optional): the keys that belong to this page (any key except the keys next to the screen, which are set under `left`/`right`), key name = action, e.g. `{ "HDG RIGHT": "tap:PageUp" }`. An empty action means Normal. A key listed here shows and works only on this page; on the other pages it is blank and Normal. The editor keeps such a key out of the profile's `keys` and `faces`, and all parts of a dial on the same page. Keys on no page use the profile's `keys` and `faces` on every page.
 - `L1`–`L6`, `R1`–`R6`: the side keys, top to bottom. Each has:
   - `label`: big text next to the key (up to 11 characters). Keys that do something get a `<` or `>` arrow and are cyan unless `colour` says otherwise. Normal keys are white, without an arrow.
   - `small`: small text on the line above.
@@ -183,7 +183,7 @@ Each step of a ring runs its part's action once, so turning three detents to the
 ]
 ```
 
-In the profile editor, click a dial on the picture: its right half picks "turn right", its left half "turn left", the middle of a double knob its inner ring, and a right click the push. **Part** switches between the parts, and **This page only** gives the part its own action on the page shown.
+In the profile editor, click a dial on the picture: its right half picks "turn right", its left half "turn left", the middle of a double knob its inner ring, and a right click the push. **Part** switches between the parts, and **Page** puts the whole dial on one page or on every page (Ungrouped).
 
 ## Key combos
 
