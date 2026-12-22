@@ -11,7 +11,7 @@
 
 1. Download the newest setup, [MCDU360-Setup-0.3.1.exe](https://github.com/InWeirdPeril/D-Verse/releases/download/mcdu360-v0.3.1/MCDU360-Setup-0.3.1.exe). Older versions are on the [releases page](https://github.com/InWeirdPeril/D-Verse/releases).
 2. Run it and follow the steps. On the last page you can start the app right away and let it start with Windows.
-3. The setup brings the app only. At its first start the app opens **Tools > Devices and Plugins**: tick your devices and games there and choose **Save**.
+3. The setup brings the app only. At its first start the app opens the window **Devices and Plugins**: tick your devices and games there and choose **Save**.
 
 The app is installed for your Windows user only, so it needs no administrator rights.
 
@@ -36,7 +36,7 @@ Once a day the app looks for a newer version and asks you before it downloads an
 
 ## Devices and game plugins
 
-Each device plugin (such as the WINCTRL MCDU-32) and each game plugin (such as Elite Dangerous) is installed and updated on its own, so you only get the ones you use. In the app: **Tools > Devices and Plugins**. A tick means installed: tick what you want, untick what you no longer need, and choose **Save**. **Close** closes the window without a change. The app looks for new versions once a day and shows their number in the menu, for example **Devices and Plugins (2 Updates)**. The D-Verse Installer lists them below Project MCDU 360° too.
+Each device plugin (such as the WINCTRL MCDU-32) and each game plugin (such as Elite Dangerous) is installed and updated on its own, so you only get the ones you use. In the app: the **Install** buttons under **Tools > Settings > Devices** and **Plugins**. A tick means installed: tick what you want, untick what you no longer need, and choose **Save**. **Close** closes the window without a change. The app looks for new versions once a day and shows their number in the menu, for example **Tools > Settings (2 Updates)**, and on the tab they belong to. The D-Verse Installer lists them below Project MCDU 360° too.
 
 The first time a device or game plugin is used, the app asks you to agree to its licence (see below); its later versions start without asking unless the licence changes. Everything is checked against D-Verse's digital signature before it is used.
 

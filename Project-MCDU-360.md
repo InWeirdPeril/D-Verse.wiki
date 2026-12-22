@@ -13,7 +13,7 @@ It works with any game that can be controlled by the keyboard, and with games th
 - **Try without hardware:** *Simulate Device* shows the device on screen, so you can click its keys and try a profile without owning the device.
 - **Your own look:** move keys around, change their captions and use a photo of your own device as the picture.
 - **Safe plugins:** every plugin runs on its own with limited rights. The app asks you before a new plugin is used, and again whenever its file changes.
-- **Only what you use:** each device and each game plugin is installed and updated on its own, in Tools > Devices and Plugins or with the D-Verse Installer.
+- **Only what you use:** each device and each game plugin is installed and updated on its own, in Tools > Settings or with the D-Verse Installer.
 - **Updates:** the app looks for a new version once a day and asks before it installs anything. Device and game plugins are checked for new versions too. You can turn this off in Tools > Settings > General.
 
 ## Supported devices

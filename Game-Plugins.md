@@ -31,7 +31,7 @@ Lights lamps and shows live values from your soldier and vehicle (engine, lights
 3. Turn the mod on in the Arma 3 Launcher (Mods), or start the game with `-mod=@ProjectMCDU360Link`.
 4. Start a mission. The lamp RDY of the ready-made profile lights up once the game is connected; the plugin's settings window shows the connection too.
 
-When the Arma 3 plugin is updated (Tools > Devices and Plugins), copy the mod again the same way: plugin and mod always have the same version.
+When the Arma 3 plugin is updated (**Install** under Tools > Settings > Plugins), copy the mod again the same way: plugin and mod always have the same version.
 
 **Good to know:**
 - The mod runs only on your PC. Servers need nothing; a server that checks mod signatures needs the mod's key (`keys\mcdu360link_1.bikey` in the mod folder), as for any other mod.
