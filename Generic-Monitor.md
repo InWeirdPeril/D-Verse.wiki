@@ -23,7 +23,7 @@ One Generic Monitor has eight screens, **Screen 1** to **Screen 8**. All of them
 
 What a screen shows is part of the profile, as for every other Display Screen: choose the screen under **Displays** in the profile editor and give it a label, a picture or a [gauge overlay](Gauge-Overlays).
 
-The picture beside the list shows the selected screen in the middle, as large as fits, and your other screens in a row below it; click one of them to select it. With the profile or a page selected, and in the main window, all screens share the space.
+The picture beside the list shows the selected screen in the middle, as large as fits, and your other screens in a row below it; click one of them to select it. With the profile or a page selected, and in the main window, all screens that are switched on share the space. A screen that is off is only in the picture while it is selected in the editor.
 
 Its **Shown when** row says when the screen shows: **Always**, or only while conditions match, for example a warning strip that appears while the shields are down. The small button opens the same trigger window as for lamps. In the profile editor every screen always shows, so that you can change it.
 

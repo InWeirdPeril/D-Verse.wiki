@@ -26,7 +26,7 @@ Below the device list, choose the plugin for your game. Without a plugin (**Use 
 
 The **profile list** shows the profiles of the chosen plugin and your own ones. Select one and press **Upload** (or double-click it). The device now shows the profile's first page.
 
-**Stop** ends it again: a device with a screen shows DISCONNECTED, lamps and displays go off, and everything shown on your monitors disappears. The device stays ticked, but the app leaves it alone until you press **Upload** (or choose **Device > Connect**). Only the device shown is stopped; others keep running.
+**Stop** ends it again: a device with a screen says NO PROFILE LOADED, lamps and displays go off, and everything shown on your monitors disappears. The device stays connected; **Upload** starts it again. Only the device shown is stopped; others keep running.
 
 ## 5. Play
 
