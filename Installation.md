@@ -51,7 +51,7 @@ New and changed plugins are listed together in the window **Approve Devices and 
 - **Compare** opens a window where you paste the SHA-256 the plugin's author publishes; it says whether your file is the same one. For D-Verse plugins, newer releases list it in `SHA256SUMS.txt`.
 - **Save** remembers your answers, also a No. **Close** changes nothing: what you have not accepted stays off. Either way the window comes up by itself again only when a plugin is new or has changed.
 
-Changed your mind? **Tools > Approve Devices and Plugins** shows all installed plugins, also the ones you turned down, and you can tick or untick them there. The **Approve** buttons under **Tools > Settings > Devices** and **Plugins** open the same window with only the devices or only the plugins. The lists there, and the one under **Help > About**, show every installed plugin with its status, for example Loaded, Not accepted yet or Turned down.
+Changed your mind? **Tools > Approve Devices and Plugins** shows all installed plugins, also the ones you declined, and you can tick or untick them there. The **Approve** buttons under **Tools > Settings > Devices** and **Plugins** open the same window with only the devices or only the plugins. The lists there, and the one under **Help > About**, show every installed plugin with its status, for example Loaded, Not accepted yet or Declined.
 
 The Arma 3 mod comes with the Arma 3 plugin, but the game needs its own copy: after an update of the plugin, copy the mod again as described in [Game Plugins](Game-Plugins#arma-3).
 
