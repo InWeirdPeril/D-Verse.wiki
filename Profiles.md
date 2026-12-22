@@ -27,6 +27,13 @@ Choose what a key does in **What it does**:
 | Back | Returns to the page you came from. |
 | Plugin action | Runs one of the plugin's actions, for example lowering the landing gear. The drop-down shows the actions of the profile's plugin; type the start of a name to jump to it. |
 
+**When held** adds something for holding the key down:
+
+- **Repeat the action**: after a moment the action runs again and again until you let go, for example to turn a volume up. This works for key taps and plugin actions.
+- **Another action (long press)**: holding the key runs a second action. The normal one then runs when you let go early, so a key can do two things.
+
+**Starts after** and **Repeats every** set the times. Check the rules of your game before you use repeats: some online games do not allow one key press to do several actions.
+
 Keys next to the screen are set per page. All other keys are set once for the whole profile. Knobs get an action for turning right, turning left and pushing.
 
 Click the screen (or **Screen** under a page) to set the text of one of its rows: a left, a centre and a right part, its colour and small or big text, for the page shown. That is how devices without keys next to the screen, such as the ICP, get their screen filled. The page title and the labels of the keys next to the screen show up there too and are the same text.

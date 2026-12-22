@@ -60,6 +60,7 @@ Profile:
 - `keys`: the other panel keys, name = action (see key names below).
 - `lamps`: the lamps, lamp name (from the device) = lamp settings (see [Lamps](#lamps)).
 - `faces` (optional): what keys on a pixel screen show (see [Key faces](#key-faces)).
+- `held` (optional): what keys do while they are held down (see [Held keys](#held-keys)).
 - `names` (optional): your own names for controls, shown in the editor only: `<kind>:<device name>` = name, kind `key`, `dial`, `lamp` or `display`, e.g. `{ "key:KEY 3": "Gear" }`. Controls not listed keep the device's name.
 - `displays` (optional): the segment displays, display name (from the device) = display settings (see [Displays](#displays)).
 - `layouts` (optional): the profile's own layouts of the device, made with the **Layout** button on the main window, one per device type: device id (e.g. `winctrl.mcdu32`) = layout. A profile that names no `device` can run on several devices, and each keeps its own layout, so moving or resizing the screen for one device never changes it on another; units of the same type share one. Each layout says where the screen, keys and lamps are drawn and what the keys say, in the Layout Designer's JSON format (`"format": "mcdu360.layout"`), plus `picture`: the profile's own picture of that device, a PNG or JPG file as base64 (left out for the device's picture). A layout is laid over the device plugin's layout by key and lamp name, so keys it does not know stay where the device plugin puts them. An item with `"disabled": true` is switched off in this profile: it is not drawn, the profile editor lists it under **Disabled**, its key or dial presses are dropped and a lamp stays dark (a touch key also when its screen is switched off). Device types not listed use the device plugin's layout.
@@ -70,6 +71,7 @@ Page:
 - `id`: used by `page:<id>` links. The editor makes it from the title and keeps it when you rename the page.
 - `title`: top line of the screen (row 0, centred).
 - `faces` (optional): faces of the keys that belong to this page, the same as the profile's `faces`.
+- `held` (optional): what the keys of this page do while held, the same as the profile's `held`; the side keys as `L1`–`R6`.
 - `keys` (optional): the keys that belong to this page (any key except the keys next to the screen, which are set under `left`/`right`), key name = action, e.g. `{ "HDG RIGHT": "tap:PageUp" }`. An empty action means Normal. A key listed here shows and works only on this page; on the other pages it is blank and Normal. The editor keeps such a key out of the profile's `keys` and `faces`, and all parts of a dial on the same page. Keys on no page use the profile's `keys` and `faces` on every page.
 - `L1`–`L6`, `R1`–`R6`: the side keys, top to bottom. Each has:
   - `label`: big text next to the key (up to 11 characters). Keys that do something get a `<` or `>` arrow and are cyan unless `colour` says otherwise. Normal keys are white, without an arrow.
@@ -111,6 +113,24 @@ Lamp:
 - `colour`, `offColour` (RGB lamps only, such as the round buttons of a Loupedeck Live): the colour when lit and when not lit, as `#RRGGBB` or a label colour name. Defaults: white when lit, dark when not.
 
 Lamps left out are off. A lamp set to `off` keeps its conditions, so you can switch it off and on again in the editor. Deleting a page removes the conditions that look at it.
+
+## Held keys
+
+A key can do something more while it is held down. `held` lists such keys by name, on the profile for its `keys` and on a page for the page's own keys. Keys not listed do nothing more.
+
+```json
+"held": {
+  "KEY 1": { "mode": "long", "action": "ed.gear", "after": 500 },
+  "KEY 2": { "mode": "repeat", "after": 500, "every": 200 }
+}
+```
+
+- `mode`: `long` runs another action once the key was held long enough; `repeat` runs the key's own action again and again until it is let go.
+- `action` (`long` only): any action of the table above. The key's own action then runs when the key is let go before that, not when it is pressed. A `hold:` action holds its keys from the long press until the key is let go.
+- `after`: milliseconds from the press to the long press or the first repeat, 200 to 5000, default 500.
+- `every` (`repeat` only): milliseconds from one repeat to the next, 50 to 5000, default 200.
+
+Normal keys, page actions and `hold:` actions do not repeat, and an action that fails stops repeating. Of a dial only the push can be held.
 
 ## Key faces
 
