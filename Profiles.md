@@ -48,7 +48,7 @@ Click the screen (or **Screen** under a page) to set the text of one of its rows
 
 Keys on a touch screen, such as the keys of a Loupedeck Live, show a face: a label, a small line, a text and a background colour, also with plugin values. Its **Page** row decides where the key works: **Ungrouped (every page)**, or one page; then it shows and works only on that page and is blank on the others. Its action and face move along with it. A face can show a picture too: in **Picture**, choose **Choose a picture file** (PNG or JPG). The picture is made the key's size and kept in the profile. **Picture size** fits all of it in or fills the key, and **Label position** puts the text in the middle, at the top, at the bottom, or hides it. A **Status picture** replaces the picture while its trigger matches, for example a red picture while the shields are down; the small button in its **Shown when** row opens the same trigger window as for lamps. Lamps that can light in any colour get an on and an off colour.
 
-Lamps and segment displays (rows of digits, such as a transponder code) are set once for the whole profile too. A lamp is off, on, or **lit by a trigger**: the small button in its **Conditions** row opens a window where you say when it lights (plugin values, the on/off state of keys next to the screen, or the page shown). Click a display to choose what it shows: fixed text or a plugin value, and how numbers look (digits used, decimals, sign, leading zeros, and what to show while the value is missing). The picture shows the result live.
+Lamps and segment displays (rows of digits, such as a transponder code) are set once for the whole profile too. A lamp is off, on, or **lit by a trigger**: the small button in its **Conditions** row opens a window where you say when it lights (plugin values, the on/off state of keys next to the screen, or the page shown); **Save** keeps the conditions, **Close** leaves them as they were. Click a display to choose what it shows: fixed text or a plugin value, and how numbers look (digits used, decimals, sign, leading zeros, and what to show while the value is missing). The picture shows the result live.
 
 ## Calculated values
 
@@ -59,6 +59,8 @@ A profile can work out values of its own from the plugin's values. Choose **Prof
 - **Smoothing (ms)**: how long a change takes to arrive, so a needle glides instead of jumping. 0 shows changes at once.
 - **Goes round**: for headings and angles, so smoothing takes the short way from 359 to 1.
 - **Decimals in texts**: how many digits after the point a text shows.
+
+**Save** keeps the values, **Close** leaves them as they were.
 
 Calculated values are then in every list of values, under **Calculated**: for labels, displays, gauges, lamps and conditions. All functions are listed under [Profile Format](Profile-Format#calculated-values).
 

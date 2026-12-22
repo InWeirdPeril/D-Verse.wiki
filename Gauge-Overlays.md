@@ -33,7 +33,7 @@ Only what the drawing itself contains is used: embedded pictures work, linked fi
      - **Show or hide (a warning)**: shown only while the value is between **Shown from** and **Shown up to**.
      - **Text (a readout)**: shows the text in **Shows**; values in braces, like `{sc.fuel}`, are filled in live (**Add a value** puts one in).
    - **Value**: the plugin value that moves the part, with **Value when empty** and **Value when full** (a value outside that range stops at the end). For a needle that jumps, or a dial whose marks are not evenly spaced, make a [calculated value](Profiles#calculated-values) with smoothing or a scaling curve and choose that here.
-4. Use **Try it** to move every part by hand and check the result, then click **OK**.
+4. Use **Try it** to move every part by hand and check the result, then click **Save**.
 
 **Moving parts** in the table opens the window again later. The label and small line of the key are still drawn on top of the overlay.
 
@@ -61,7 +61,7 @@ Drawings follow their values about 20 times a second, if the game and the device
 
 ## 3. Change the drawing
 
-In the **Moving parts** window, **Edit Drawing** opens the drawing in your SVG editor. Each time you save it there, the window takes the new drawing back and shows it straight away; **OK** keeps it in the profile.
+In the **Moving parts** window, **Edit Drawing** opens the drawing in your SVG editor. Each time you save it there, the window takes the new drawing back and shows it straight away; **Save** keeps it in the profile.
 
 - If you chose the drawing from a file in this session, that file is opened (and never overwritten). Otherwise the drawing is written to a file in the temp folder first.
 - A part whose ID is no longer in the drawing stays in the list, marked **(not in the drawing)**. Pick its new ID under **Element**, or remove it.
