@@ -49,9 +49,10 @@ New and changed plugins are listed together in the window **Approve Devices and 
 - **Accept:** a tick agrees to the plugin's licence and lets it load. **License** in the same row shows the licence. **Accept all signed by D-Verse** ticks all of ours at once.
 - **Source** says whether D-Verse signed the file and whether it is new or changed. Below the table you see the selected plugin's file, its SHA-256 and what accepting it means.
 - **Compare** opens a window where you paste the SHA-256 the plugin's author publishes; it says whether your file is the same one. For D-Verse plugins, newer releases list it in `SHA256SUMS.txt`.
-- **Save** remembers your answers, also a No. **Close** changes nothing: what you have not accepted stays off. Either way the window comes up by itself again only when a plugin is new or has changed.
+- **Save** remembers your answers, also a No. The window comes up by itself again only when a plugin is new or has changed.
+- **Close** changes nothing. If the window came up while the app was starting, the app ends and asks again the next time you start it. If it came up later, what you have not accepted stays off.
 
-Changed your mind? **Tools > Approve Devices and Plugins** shows all installed plugins, also the ones you declined, and you can tick or untick them there. The **Approve** buttons under **Tools > Settings > Devices** and **Plugins** open the same window with only the devices or only the plugins. The lists there, and the one under **Help > About**, show every installed plugin with its status, for example Loaded, Not accepted yet or Declined.
+Changed your mind? The **Approve** buttons under **Tools > Settings > Devices** and **Plugins** show all installed devices or plugins, also the ones you declined, and you can tick or untick them there. The lists there, and the one under **Help > About**, show every installed plugin with its status, for example Loaded, Not accepted yet or Declined.
 
 The Arma 3 mod comes with the Arma 3 plugin, but the game needs its own copy: after an update of the plugin, copy the mod again as described in [Game Plugins](Game-Plugins#arma-3).
 

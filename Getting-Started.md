@@ -6,7 +6,7 @@ Close the maker's software for your device first (for example WinWing SimAppPro)
 
 No devices or games yet? Choose **Tools > Devices and Plugins**, tick your device and your games and choose **Save** (see [Installation](Installation#devices-and-game-plugins)).
 
-Before a plugin or device plugin is used for the first time, the app lists it in the window **Approve Devices and Plugins**. Tick **Accept** to agree to its licence and let it load, or **Accept all signed by D-Verse** for all of ours at once, and choose **Save**. Plugins from anyone else have to be ticked one by one: only accept those whose author you trust. See [Accepting plugins](Installation#accepting-plugins).
+Before a plugin or device plugin is used for the first time, the app lists it in the window **Approve Devices and Plugins**. Tick **Accept** to agree to its licence and let it load, or **Accept all signed by D-Verse** for all of ours at once, and choose **Save**; **Close** ends the app without loading anything. Plugins from anyone else have to be ticked one by one: only accept those whose author you trust. See [Accepting plugins](Installation#accepting-plugins).
 
 ## 2. Pick your device
 
