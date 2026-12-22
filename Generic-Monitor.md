@@ -27,6 +27,22 @@ The picture beside the list shows the selected screen in the middle, as large as
 
 Its **Shown when** row says when the screen shows: **Always**, or only while conditions match, for example a warning strip that appears while the shields are down. The small button opens the same trigger window as for lamps. In the profile editor every screen always shows, so that you can change it.
 
+## Virtual Areas: buttons on a screen
+
+A Virtual Area is a part of a screen that works like a key: click it, or touch it on a touch screen.
+
+1. Choose the screen in the profile editor, on the picture or under **Displays**.
+2. Click **Add Area** below the picture. The new area belongs to the page shown.
+3. Drag it to its place, and drag its lower right corner to change its size. With **Snap to grid** it goes to the lines of the grid. The **Left**, **Top**, **Width** and **Height** rows set the same in percent.
+4. Set what it does and what it shows in the settings table, as for a key: an action, a label, a picture, a second picture while a condition matches, or a gauge.
+
+- **Even grid** fills the screen with areas of the same size: set **Columns** and **Rows** and click **Fill**. Places that are taken stay as they are.
+- **Duplicate** adds an area with the same size and settings, the bin takes the selected one away, and **Undo** takes back the last change to the areas themselves.
+- **Page** decides where an area is there: on one page, or on every page (Ungrouped). An area that goes to another page can so change all the areas of a screen.
+- With a black **Background** the screen shows through, for example when its picture has buttons drawn on it already.
+- **Shown when** makes an area come and go. While it is gone it cannot be pressed.
+- Only the areas take the mouse, also with **Mouse clicks go through** on; everywhere else the clicks reach the window below. The game keeps the keyboard, and a touch does not move the mouse.
+
 ## Good to know
 
 - **Black counts as no background colour.** For a solid black screen, leave **Transparent background** off; for a dark one that is not see-through, pick a very dark grey.

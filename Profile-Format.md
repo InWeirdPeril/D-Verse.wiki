@@ -63,6 +63,7 @@ Profile:
 - `keyOptions` (optional): what keys do when they are held, let go or turned fast, and when they work (see [Key options](#key-options)).
 - `values` (optional): values the profile works out itself (see [Calculated values](#calculated-values)).
 - `names` (optional): your own names for controls, shown in the editor only: `<kind>:<device name>` = name, kind `key`, `dial`, `lamp` or `display`, e.g. `{ "key:KEY 3": "Gear" }`. Controls not listed keep the device's name.
+- `areas` (optional): Virtual Areas, parts of a screen on a monitor that work like keys (see [Virtual Areas](#virtual-areas)).
 - `displays` (optional): the segment displays, display name (from the device) = display settings (see [Displays](#displays)).
 - `layouts` (optional): the profile's own layouts of the device, made with the **Layout** button on the main window, one per device type: device id (e.g. `winctrl.mcdu32`) = layout. A profile that names no `device` can run on several devices, and each keeps its own layout, so moving or resizing the screen for one device never changes it on another; units of the same type share one. Each layout says where the screen, keys and lamps are drawn and what the keys say, in the Layout Designer's JSON format (`"format": "mcdu360.layout"`), plus `picture`: the profile's own picture of that device, a PNG or JPG file as base64 (left out for the device's picture). A layout is laid over the device plugin's layout by key and lamp name, so keys it does not know stay where the device plugin puts them. An item with `"disabled": true` is switched off in this profile: it is not drawn, the profile editor lists it under **Disabled**, its key or dial presses are dropped and a lamp stays dark (a touch key also when its screen is switched off). Device types not listed use the device plugin's layout.
 - `layout` and `layoutPicture` (older profiles): one layout and picture for the whole profile. They are still read, as the layout of the device id the layout names (else the profile's `device`), and saved as `layouts` from then on.
@@ -80,7 +81,7 @@ Page:
   - `action`: see the table above.
   - `colour`: label colour, one of `white`, `cyan`, `green`, `amber`, `magenta`, `red`, `yellow`, `grey`.
   - `toggle`: `true` makes the app remember on/off for this key and show `on` / `off` text (default `ON` / `OFF`) in green / amber on the small line. The state flips only when the key was really sent. The app cannot read the game's real state; a key set to `reset` clears all remembered states.
-- `lines` (optional): rows of a character screen the page sets itself, for any device with a screen, also those without side keys (such as the ICP). The editor sets them when you click the screen. Each has:
+- `lines` (optional): rows of a character screen the page sets itself, for any device with a screen, also those without side keys (such as the ICP). In the editor, click a row of the screen, or choose it under **Displays** > **Screen**. Each has:
   - `row`: the screen row, 0 = top. Rows the device's screen does not have are left out on it.
   - `left`, `center`, `right`: text at the left edge, in the middle and at the right edge of the row. Plugin values in braces work as in labels, also several in one text, e.g. `"FUEL {ed.fuel} T"`.
   - `colour`: one of the label colours above; default white.
@@ -176,11 +177,32 @@ Face (by key name):
 - `labelAt` (optional): where the label and small line go: `centre` (default), `top`, `bottom` or `hidden` (the picture alone). On a picture the text gets a dark outline.
 - `status` (optional): a second picture, shown instead of `picture` while its conditions match. `when` and `match` work as for [lamps](#lamps); `picture` as above.
 - `overlay`: a gauge drawn over the face, an SVG drawing whose parts move with plugin values (see [Gauge Overlays](Gauge-Overlays)).
-- `shownWhen` (optional, Display Screens only): the screen shows only while its conditions match; `when` and `match` work as for [lamps](#lamps). Otherwise a screen on a monitor is hidden and a screen of a device is blank. Left out: it always shows.
+- `shownWhen` (optional, Display Screens and Virtual Areas only): it shows only while its conditions match; `when` and `match` work as for [lamps](#lamps). Otherwise a screen on a monitor is hidden, a screen of a device is blank, and an area is gone and cannot be pressed. Left out: it always shows.
 
 A whole Display Screen (a pixel screen without cells) has a face too, by the name of the display, e.g. `"Screen 1": { "label": "SHIELDS DOWN", "shownWhen": { "when": [ { "status": "shields.up", "op": "false" } ] } }`.
 
 Plugin values in braces work in both texts. A key looks lighter while it is pressed (a key with a picture gets a light frame). A page's `faces` win over the profile's for that page; keys with no face stay black.
+
+## Virtual Areas
+
+A Virtual Area is a part of a [Generic Monitor](Generic-Monitor) screen that works like a key, by mouse or touch. `areas` says where they are:
+
+```json
+"areas": [
+  { "name": "AREA 1", "screen": "Screen 1", "left": 5, "top": 70, "width": 20, "height": 25 }
+],
+"pages": [
+  { "id": "main", "title": "MAIN",
+    "keys": { "AREA 1": "tap:N" },
+    "faces": { "AREA 1": { "label": "GEAR", "background": "#285A8C" } } }
+]
+```
+
+- `name`: its name in this profile. The editor numbers new ones: `AREA 1`, `AREA 2` and so on.
+- `screen`: the name of the screen it is on.
+- `left`, `top`, `width`, `height`: its place, in percent of the screen, so that it fits a screen of any size.
+
+Everything else is set under that name, exactly as for a key: `keys`, `faces`, `keyOptions` and `names`. An area in a page's `keys` is only there on that page; otherwise it is there on every page. Where areas overlap, the later one in the list is on top. An area without a `background` lets the screen show through. Areas belong to the profile, not to the layout, and a device without a screen of that name leaves them out.
 
 ## Displays
 
