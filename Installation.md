@@ -49,9 +49,9 @@ New and changed plugins are listed together in the window **Approve Devices and 
 - **Accept:** a tick agrees to the plugin's licence and lets it load. **License** in the same row shows the licence. **Accept all signed by D-Verse** ticks all of ours at once.
 - **Source** says whether D-Verse signed the file and whether it is new or changed. Below the table you see the selected plugin's file, its SHA-256 and what accepting it means.
 - **Compare** opens a window where you paste the SHA-256 the plugin's author publishes; it says whether your file is the same one. For D-Verse plugins, newer releases list it in `SHA256SUMS.txt`.
-- **Save** remembers your answers, also a No: you are asked again only when a file or a licence changes. **Close** remembers nothing, and the app asks again at the next start.
+- **Save** remembers your answers, also a No. **Close** changes nothing: what you have not accepted stays off. Either way the window comes up by itself again only when a plugin is new or has changed.
 
-Changed your mind? **Tools > Approve Devices and Plugins** shows all installed plugins, and you can tick or untick them there.
+Changed your mind? **Tools > Approve Devices and Plugins** shows all installed plugins, also the ones you turned down, and you can tick or untick them there. The **Approve** button under **Tools > Settings > Devices** and **Plugins** opens the same window.
 
 The Arma 3 mod comes with the Arma 3 plugin, but the game needs its own copy: after an update of the plugin, copy the mod again as described in [Game Plugins](Game-Plugins#arma-3).
 
