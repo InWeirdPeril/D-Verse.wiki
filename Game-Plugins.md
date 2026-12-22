@@ -18,7 +18,7 @@ Runs your own key bindings from the game's settings, lights lamps from the ship'
 - *Game folder:* leave it empty; the plugin finds the usual folder by itself.
 - *Key bindings file:* leave it empty to use the bindings the game uses, or pick a `.binds` file.
 - *Only send keys while the game window has focus* (on by default): keeps device keys from typing into other programs. It is not used while *Simulate Device* is on.
-- *Test Connection:* connects once with the passphrase and port you entered (also before you press OK), asks the game for its list of actions and shows the result in the status line: *Connected, 12 actions available*, *Wrong passphrase*, *No passphrase set in the game yet* or *Game not running or telemetry off*. It never runs an action.
+- *Test Connection:* connects once with the passphrase and port you entered (also before you press Save), asks the game for its list of actions and shows the result in the status line: *Connected, 12 actions available*, *Wrong passphrase*, *No passphrase set in the game yet* or *Game not running or telemetry off*. It never runs an action.
 
 ## Arma 3
 
@@ -55,7 +55,7 @@ Lights lamps and shows live values from the game's own telemetry (landing gear, 
 - Actions that can be held (such as the radar ping) are held as long as you hold the key, up to 10 seconds.
 - Actions the game does not offer to tools can press the key you bound to them in the game instead, but only if you tick *Also press my bound keys for actions the game does not offer* in the settings (off by default). They say *(key)* in the action list, or *(key, off)* while that is off, and then do nothing. They only work while the game window has focus; the plugin reads your bindings from the game's `actionmaps.xml` and never changes any game file.
 - The list of game actions comes from the game. It is saved when you close the plugin's settings window, so you can make profiles while the game is not running.
-- **Your data:** telemetry is only used for the lamps and values on your device. It is not stored and not sent anywhere: the plugin only connects to the game on this PC. Stored in the app's settings (`%APPDATA%\ProjectMCDU360\settings.ini`, section `Plugin.starcitizen`): your passphrase, encrypted for your Windows user and never written to the log, and the list of game actions. To delete the passphrase, clear it in the settings window and press OK; to delete everything, remove that section (uninstalling the plugin leaves it in place).
+- **Your data:** telemetry is only used for the lamps and values on your device. It is not stored and not sent anywhere: the plugin only connects to the game on this PC. Stored in the app's settings (`%APPDATA%\ProjectMCDU360\settings.ini`, section `Plugin.starcitizen`): your passphrase, encrypted for your Windows user and never written to the log, and the list of game actions. To delete the passphrase, clear it in the settings window and press Save; to delete everything, remove that section (uninstalling the plugin leaves it in place).
 - **Support and privacy contact:** inweirdperil@gmail.com
 
 **Settings window:**
