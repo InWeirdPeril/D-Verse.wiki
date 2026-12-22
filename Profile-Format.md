@@ -176,6 +176,9 @@ Face (by key name):
 - `labelAt` (optional): where the label and small line go: `centre` (default), `top`, `bottom` or `hidden` (the picture alone). On a picture the text gets a dark outline.
 - `status` (optional): a second picture, shown instead of `picture` while its conditions match. `when` and `match` work as for [lamps](#lamps); `picture` as above.
 - `overlay`: a gauge drawn over the face, an SVG drawing whose parts move with plugin values (see [Gauge Overlays](Gauge-Overlays)).
+- `shownWhen` (optional, Display Screens only): the screen shows only while its conditions match; `when` and `match` work as for [lamps](#lamps). Otherwise a screen on a monitor is hidden and a screen of a device is blank. Left out: it always shows.
+
+A whole Display Screen (a pixel screen without cells) has a face too, by the name of the display, e.g. `"Screen 1": { "label": "SHIELDS DOWN", "shownWhen": { "when": [ { "status": "shields.up", "op": "false" } ] } }`.
 
 Plugin values in braces work in both texts. A key looks lighter while it is pressed (a key with a picture gets a light frame). A page's `faces` win over the profile's for that page; keys with no face stay black.
 

@@ -136,6 +136,8 @@ A device plugin runs in a helper process of its own, like a plugin.
 /* McduWindowInfo.Flags (0.03) */
 #define MCDU_WINDOW_TOPMOST       1   /* stays above other windows */
 #define MCDU_WINDOW_CLICK_THROUGH 2   /* the mouse reaches what lies below */
+#define MCDU_WINDOW_TRANSPARENT   4   /* what lies below shines through where
+                                         the profile sets no background colour */
 
 /* WindowEvent (0.03) */
 #define MCDU_WINDOW_MONITOR_GONE 1    /* its monitor is not connected any more: hidden */
@@ -382,6 +384,8 @@ What a display shows is set per profile (see [Profile Format](Profile-Format)): 
 
 - All numbers are real pixels, whatever scaling Windows uses, and areas are counted from the monitor's top left corner. An area that does not fit the monitor any more is moved and made smaller until it does.
 - `WindowEvent(handle, index, event)` *(optional)* tells you that a window's monitor went away (`MCDU_WINDOW_MONITOR_GONE`) or came back (`MCDU_WINDOW_MONITOR_BACK`), for example for the log. The app has hidden or shown the window already. It reads this field only when one of your displays has `Window` = 1.
+- `Flags` with `MCDU_WINDOW_TRANSPARENT`: what lies below shows wherever the profile sets no background colour. What the profile draws keeps its soft edges.
+- A profile can say when a screen shows; while it does not, the app hides the window. Your plugin is not told.
 - The user can hide all these windows at once with **Hide Monitor Screens** in the app's tray menu.
 - Windows appear over programs in windowed or borderless mode, not over exclusive full screen.
 - Check `host->ApiVersion >= 3` before you use these host functions.
@@ -467,6 +471,7 @@ const
   MCDU_LAMP_PLAIN = 0;
   MCDU_LAMP_RGB = 1;
   MCDU_WINDOW_TOPMOST = 1;  MCDU_WINDOW_CLICK_THROUGH = 2;
+  MCDU_WINDOW_TRANSPARENT = 4;
   MCDU_WINDOW_MONITOR_GONE = 1;  MCDU_WINDOW_MONITOR_BACK = 2;
   MCDU_DEVICE_ENTRY_NAME = 'Mcdu360DeviceInit';
   MCDU_COLOUR_BLACK = 0;  MCDU_COLOUR_AMBER = 1;  MCDU_COLOUR_WHITE = 2;
