@@ -51,7 +51,7 @@ A device plugin runs in a helper process of its own, like a plugin.
 - **Colours are asked once:** `GetColour` is called for all colours after loading, after `SelectPanel` and after your settings window closes, not per cell.
 - **While your settings window is open**, screen output is held back. The app draws every panel again when the window closes.
 - **Crashes and hangs:** the app treats your panels as unplugged and keeps running. A call that does not return within 10 seconds counts as a hang (your own windows are exempt).
-- **The user allows it first**, by name, version, maker and SHA-256, as for plugins.
+- **The user allows it first**, by name, version, maker, licence and SHA-256, as for plugins. Publish the SHA-256 of your DLL with every release, so users can compare it.
 
 ## Lifecycle
 

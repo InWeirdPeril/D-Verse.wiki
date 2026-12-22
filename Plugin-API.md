@@ -57,7 +57,7 @@ Put your DLL in a folder of its own inside the app's plugin folder, for example 
 The app never loads a plugin into its own process. Every plugin DLL runs in a helper process of its own, which loads the DLL and passes the calls on. For your code this means:
 
 - **One thread.** Every call into your DLL comes from the same thread, the helper's main thread. Call the host functions from that thread too.
-- **The user allows it first.** The first time your DLL loads, and again whenever the file changes, the app shows the user its name, version, maker, file and SHA-256 hash and asks whether to allow it. Fill in `Name`, `Version` and `Maker`.
+- **The user allows it first.** The first time your DLL loads, and again whenever the file changes, the app shows the user its name, version, maker, licence, file and SHA-256 hash and asks whether to accept it. Fill in `Name`, `Version` and `Maker`, and publish the SHA-256 of the DLL itself (not only of your download) with every release: users can compare it in that window. PowerShell: `Get-FileHash <file>`.
 - **Low rights.** Your plugin runs with low integrity: it can read files and use the network, but it cannot write files, the registry or other programs, and it cannot start programs. Store settings with `Host.WriteSetting`.
 - **No sending of keys.** Windows drops key presses that a low-rights process sends to a game window, so the app sends keyboard actions itself (see [Actions handled by the app](#actions-handled-by-the-app)). For keys your plugin only knows at run time, ask the app with `SendKeys` (0.02).
 - **Timeouts.** A call that does not return within 10 seconds counts as a hang: the app ends the helper and logs it. Your settings and About windows are exempt and may stay open as long as the user wants.

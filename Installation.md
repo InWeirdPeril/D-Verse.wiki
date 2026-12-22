@@ -38,9 +38,20 @@ Once a day the app looks for a newer version and asks you before it downloads an
 
 Each device plugin (such as the WINCTRL MCDU-32) and each game plugin (such as Elite Dangerous) is installed and updated on its own, so you only get the ones you use. In the app: **Tools > Devices and Plugins**. A tick means installed: tick what you want, untick what you no longer need, and choose **Save**. **Close** closes the window without a change. The app looks for new versions once a day and shows their number in the menu, for example **Devices and Plugins (2 Updates)**. The D-Verse Installer lists them below Project MCDU 360° too.
 
-The first time a device or game plugin is used, the app shows its licence once; its later versions start without asking. Everything is checked against D-Verse's digital signature before it is used.
+The first time a device or game plugin is used, the app asks you to agree to its licence (see below); its later versions start without asking unless the licence changes. Everything is checked against D-Verse's digital signature before it is used.
 
 Coming from an older version that brought all of them along? After the update the app offers the ones you had, already ticked.
+
+### Accepting plugins
+
+New and changed plugins are listed together in the window **Approve Devices and Plugins** before they load:
+
+- **Accept:** a tick agrees to the plugin's licence and lets it load. **License** in the same row shows the licence. **Accept all signed by D-Verse** ticks all of ours at once.
+- **Source** says whether D-Verse signed the file and whether it is new or changed. Below the table you see the selected plugin's file, its SHA-256 and what accepting it means.
+- **Compare** opens a window where you paste the SHA-256 the plugin's author publishes; it says whether your file is the same one. For D-Verse plugins, newer releases list it in `SHA256SUMS.txt`.
+- **Save** remembers your answers, also a No: you are asked again only when a file or a licence changes. **Close** remembers nothing, and the app asks again at the next start.
+
+Changed your mind? **Tools > Approve Devices and Plugins** shows all installed plugins, and you can tick or untick them there.
 
 The Arma 3 mod comes with the Arma 3 plugin, but the game needs its own copy: after an update of the plugin, copy the mod again as described in [Game Plugins](Game-Plugins#arma-3).
 
