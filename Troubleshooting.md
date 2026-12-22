@@ -18,5 +18,11 @@ That is Windows SmartScreen. It shows this for programs it hasn't seen often yet
 **My antivirus program warns about the setup.**
 New setup files without a code signature sometimes trigger a false alarm. Every D-Verse setup is digitally signed for updates, and the D-Verse Installer and the app refuse anything that isn't. If in doubt, contact us before you allow it.
 
+**A Generic Monitor screen does not show over my game.**
+The game runs in exclusive full screen. Set it to borderless or windowed, or put the screen on another monitor. Also check that **Always on top** is ticked for the screen, and that **Hide Monitor Screens** is not ticked in the menu of the app's icon next to the clock.
+
+**A Generic Monitor screen covers the app.**
+Right-click the app's icon next to the clock and tick **Hide Monitor Screens**, then move the screen in the device's **Additional Settings**.
+
 **Something else?**
 Write to inweirdperil@gmail.com and describe what you did and what happened.

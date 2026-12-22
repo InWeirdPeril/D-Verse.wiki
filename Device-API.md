@@ -132,11 +132,35 @@ A device plugin runs in a helper process of its own, like a plugin.
 /* McduLampInfo.Kind (0.03) */
 #define MCDU_LAMP_PLAIN 0             /* on or off */
 #define MCDU_LAMP_RGB   1             /* any colour: SetLampColour */
+
+/* McduWindowInfo.Flags (0.03) */
+#define MCDU_WINDOW_TOPMOST       1   /* stays above other windows */
+#define MCDU_WINDOW_CLICK_THROUGH 2   /* the mouse reaches what lies below */
+
+/* WindowEvent (0.03) */
+#define MCDU_WINDOW_MONITOR_GONE 1    /* its monitor is not connected any more: hidden */
+#define MCDU_WINDOW_MONITOR_BACK 2    /* its monitor is back: shown again */
 ```
 
 ## Records
 
 ```c
+typedef struct McduMonitorInfo { /* device API 0.03 */
+    const char *Id;        /* stays the same as long as the monitor is on the same socket */
+    const char *Name;      /* the model name it reports; not unique */
+    int32_t X, Y, W, H;    /* place and size on the desktop, in real pixels */
+    int32_t ScalePercent;  /* Windows' scaling for it, 100 = none */
+    int32_t IsMain;        /* 1 for the main monitor */
+} McduMonitorInfo;
+
+typedef struct McduWindowInfo {  /* device API 0.03 */
+    const char *Monitor;    /* McduMonitorInfo.Id; NULL or "" = the main monitor */
+    int32_t X, Y, W, H;     /* real pixels from the monitor's top left; W or H 0 = all of it */
+    int32_t OpacityPercent; /* 1..100; 0 = 100 */
+    int32_t Flags;          /* MCDU_WINDOW_* */
+    int32_t MaxFps;         /* most redraws per second; 0 = the display's MaxFps */
+} McduWindowInfo;
+
 typedef struct McduDeviceHostApi {
     int32_t ApiVersion;    /* the app's MCDU_DEVICE_API_VERSION */
     void *Context;         /* pass back unchanged */
@@ -146,6 +170,13 @@ typedef struct McduDeviceHostApi {
     void (__stdcall *WriteSetting)(void *context, const char *key, const char *value);
     void (__stdcall *DialEvent)(void *context, void *handle, int32_t dialIndex,
                                 int32_t part, int32_t value);
+    /* device API 0.03: displays the app shows on a monitor */
+    int32_t (__stdcall *GetMonitorCount)(void *context);
+    int32_t (__stdcall *GetMonitor)(void *context, int32_t index, McduMonitorInfo *info);
+    int32_t (__stdcall *PickArea)(void *context, McduWindowInfo *window);
+    int32_t (__stdcall *ShowDisplay)(void *context, void *handle, int32_t index,
+                                     const McduWindowInfo *window);
+    int32_t (__stdcall *HideDisplay)(void *context, void *handle, int32_t index);
 } McduDeviceHostApi;
 
 typedef struct McduScreenInfo {
@@ -192,6 +223,7 @@ typedef struct McduDisplayInfo { /* device API 0.02 */
     int32_t CellGap, Margin;         /* grid: pixels between cells, pixels at the edge */
     int32_t MaxFps;                  /* most redraws per second; 0 = MCDU_DISPLAY_DEFAULT_FPS */
     int32_t MaxBytesPerSecond;       /* most picture bytes per second; 0 = no limit */
+    int32_t Window;                  /* 1 = the app shows it on a monitor (ShowDisplay) */
 } McduDisplayInfo;
 
 typedef struct McduBacklightInfo {
@@ -263,6 +295,7 @@ typedef struct McduDeviceApi {
         int32_t w, int32_t h, const void *pixels);
     int32_t (__stdcall *PresentDisplay)(void *handle, int32_t index);
     int32_t (__stdcall *SetLampColour)(void *handle, int32_t index, uint32_t rgb);
+    void    (__stdcall *WindowEvent)(void *handle, int32_t index, int32_t event); /* optional */
 } McduDeviceApi;
 ```
 
@@ -279,6 +312,8 @@ The app zeroes every info record before it calls `GetKey`, `GetLamp`, `GetDial` 
 **`UnitLost(context, handle)`**: the unit stopped responding, for example because it was unplugged. The app then calls `CloseUnit` and reconnects later if the user wants that. Any thread.
 
 **`WriteSetting(context, key, value)`** stores a setting. Main thread, and only while `ShowConfig` runs.
+
+**`GetMonitorCount`, `GetMonitor`, `PickArea`, `ShowDisplay`, `HideDisplay`**: see [Displays on a monitor](#displays-on-a-monitor). Main thread, while the app calls you.
 
 ## Describing the hardware
 
@@ -335,6 +370,22 @@ What a display shows is set per profile (see [Profile Format](Profile-Format)): 
 - After `OpenUnit` the app sends the whole screen once. Offer both functions or neither; `WriteDisplay` may be `NULL` when you have no segment display.
 - Darken the screen in `CloseUnit`.
 
+## Displays on a monitor
+
+*Device API 0.03.* A Display Screen does not need hardware of its own: the app can show it in a window on any Windows monitor. The app opens the window, draws it, keeps it on top and looks after the monitors. Your plugin only says which displays to show and where. This suits a plugin that turns monitor areas into displays, and a button frame that is mounted on a monitor: its buttons are ordinary keys, and the app draws the screen behind them.
+
+1. Set `Window` = 1 in `GetDisplay` (only for `Kind` = `MCDU_DISPLAY_PIXEL`). `PixelWidth` and `PixelHeight` are the size used until the display has a window. `WriteDisplayImage` and `PresentDisplay` are not called for it and may stay `NULL`.
+2. **`GetMonitorCount(context)`** looks for the connected monitors, **`GetMonitor(context, index, info)`** describes one. Index 0 is the main monitor. Store the `Id`, show the `Name`.
+3. **`PickArea(context, window)`** lets the user drag and resize a frame on the real desktop. Fill in where the frame starts. On `MCDU_OK`, `Monitor`, `X`, `Y`, `W` and `H` are the chosen area; `MCDU_NOT_HANDLED` means that the user closed it. The call returns when the user is done, and your settings window is disabled meanwhile. It works only during `ShowConfig`.
+4. **`ShowDisplay(context, handle, index, window)`** opens the window or changes the one that is there. Call it in `BindUnit` for every display the user wants to see, and again after your settings changed. `MCDU_OK`: it is shown. `MCDU_NOT_HANDLED`: the monitor is not connected; the app shows the display as soon as it is, and never on another monitor.
+5. **`HideDisplay(context, handle, index)`** closes the window. `CloseUnit` closes all windows of the unit.
+
+- All numbers are real pixels, whatever scaling Windows uses, and areas are counted from the monitor's top left corner. An area that does not fit the monitor any more is moved and made smaller until it does.
+- `WindowEvent(handle, index, event)` *(optional)* tells you that a window's monitor went away (`MCDU_WINDOW_MONITOR_GONE`) or came back (`MCDU_WINDOW_MONITOR_BACK`), for example for the log. The app has hidden or shown the window already. It reads this field only when one of your displays has `Window` = 1.
+- The user can hide all these windows at once with **Hide Monitor Screens** in the app's tray menu.
+- Windows appear over programs in windowed or borderless mode, not over exclusive full screen.
+- Check `host->ApiVersion >= 3` before you use these host functions.
+
 ## RGB lamps
 
 *Device API 0.03.* A lamp with `Kind` = `MCDU_LAMP_RGB` can show any colour. The user picks an on and an off colour per lamp in the profile, and the app calls **`SetLampColour(handle, index, rgb)`** (`0xRRGGBB`, 0 = dark) instead of `SetLamp`. Without `SetLampColour` the app falls back to `SetLamp`. Plain lamps keep `Kind` = `MCDU_LAMP_PLAIN` (0).
@@ -389,7 +440,7 @@ Many devices come with their maker's own program, and two programs on one device
 
 ## Versioning
 
-The same rules as for plugins: set `ApiVersion` to `MCDU_DEVICE_API_VERSION` (now `3`, version 0.03; numbers are `major * 100 + minor`, see [Plugin API: Versioning](Plugin-API#versioning)); the app loads device plugins between `MCDU_DEVICE_API_MIN_VERSION` and its own version; a new minor version only adds fields at the end of the records, a new major version is breaking and raises `MCDU_DEVICE_API_MIN_VERSION`; check `host->ApiVersion` before you use a host field that a later version adds. Version 0.02 added the segment displays at the end of `McduDeviceApi`; a device plugin built for 0.01 still loads unchanged. Version 0.03 added pixel displays, touch keys and RGB lamps at the ends of `McduKeyInfo`, `McduLampInfo`, `McduDisplayInfo` and `McduDeviceApi`; the app reads those fields only from plugins whose `ApiVersion` is `MCDU_DEVICE_API_PIXELS` (3) or later.
+The same rules as for plugins: set `ApiVersion` to `MCDU_DEVICE_API_VERSION` (now `3`, version 0.03; numbers are `major * 100 + minor`, see [Plugin API: Versioning](Plugin-API#versioning)); the app loads device plugins between `MCDU_DEVICE_API_MIN_VERSION` and its own version; a new minor version only adds fields at the end of the records, a new major version is breaking and raises `MCDU_DEVICE_API_MIN_VERSION`; check `host->ApiVersion` before you use a host field that a later version adds. Version 0.02 added the segment displays at the end of `McduDeviceApi`; a device plugin built for 0.01 still loads unchanged. Version 0.03 added pixel displays, touch keys, RGB lamps and displays on a monitor at the ends of `McduKeyInfo`, `McduLampInfo`, `McduDisplayInfo`, `McduDeviceApi` and `McduDeviceHostApi`; the app reads those fields only from plugins whose `ApiVersion` is `MCDU_DEVICE_API_PIXELS` (3) or later.
 
 ## Pascal declarations
 
@@ -415,6 +466,8 @@ const
   MCDU_PIXEL_BYTES = 4;
   MCDU_LAMP_PLAIN = 0;
   MCDU_LAMP_RGB = 1;
+  MCDU_WINDOW_TOPMOST = 1;  MCDU_WINDOW_CLICK_THROUGH = 2;
+  MCDU_WINDOW_MONITOR_GONE = 1;  MCDU_WINDOW_MONITOR_BACK = 2;
   MCDU_DEVICE_ENTRY_NAME = 'Mcdu360DeviceInit';
   MCDU_COLOUR_BLACK = 0;  MCDU_COLOUR_AMBER = 1;  MCDU_COLOUR_WHITE = 2;
   MCDU_COLOUR_CYAN = 3;  MCDU_COLOUR_GREEN = 4;  MCDU_COLOUR_MAGENTA = 5;
@@ -430,6 +483,19 @@ const
   MCDU_DIAL_MAX = 1000;  MCDU_DIAL_DEFAULT_STEPS = 20;
 
 type
+  // Device API 0.03: displays the app shows on a monitor
+  PMcduMonitorInfo = ^TMcduMonitorInfo;
+  TMcduMonitorInfo = record
+    Id, Name: PAnsiChar;
+    X, Y, W, H, ScalePercent, IsMain: Int32;
+  end;
+
+  PMcduWindowInfo = ^TMcduWindowInfo;
+  TMcduWindowInfo = record
+    Monitor: PAnsiChar;
+    X, Y, W, H, OpacityPercent, Flags, MaxFps: Int32;
+  end;
+
   PMcduDeviceHostApi = ^TMcduDeviceHostApi;
   TMcduDeviceHostApi = record
     ApiVersion: Int32;
@@ -439,6 +505,12 @@ type
     UnitLost: procedure(Context, Handle: Pointer); stdcall;
     WriteSetting: procedure(Context: Pointer; Key, Value: PAnsiChar); stdcall;
     DialEvent: procedure(Context, Handle: Pointer; DialIndex, Part, Value: Int32); stdcall;
+    // Device API 0.03: displays the app shows on a monitor
+    GetMonitorCount: function(Context: Pointer): Int32; stdcall;
+    GetMonitor: function(Context: Pointer; Index: Int32; Info: PMcduMonitorInfo): Int32; stdcall;
+    PickArea: function(Context: Pointer; Window: PMcduWindowInfo): Int32; stdcall;
+    ShowDisplay: function(Context, Handle: Pointer; Index: Int32; Window: PMcduWindowInfo): Int32; stdcall;
+    HideDisplay: function(Context, Handle: Pointer; Index: Int32): Int32; stdcall;
   end;
 
   PMcduScreenInfo = ^TMcduScreenInfo;
@@ -474,6 +546,7 @@ type
     HasDot, X, Y, W, H: Int32;
     // Device API 0.03: pixel displays
     PixelWidth, PixelHeight, Cols, Rows, CellGap, Margin, MaxFps, MaxBytesPerSecond: Int32;
+    Window: Int32; // 1 = the app shows it on a monitor
   end;
 
   PMcduBacklightInfo = ^TMcduBacklightInfo;
@@ -530,6 +603,7 @@ type
     WriteDisplayImage: function(Handle: Pointer; Index, X, Y, W, H: Int32; Pixels: Pointer): Int32; stdcall;
     PresentDisplay: function(Handle: Pointer; Index: Int32): Int32; stdcall;
     SetLampColour: function(Handle: Pointer; Index: Int32; Rgb: UInt32): Int32; stdcall;
+    WindowEvent: procedure(Handle: Pointer; Index, Event: Int32); stdcall;
   end;
 
   TMcduDeviceInitFunc = function(Host: PMcduDeviceHostApi): PMcduDeviceApi; stdcall;

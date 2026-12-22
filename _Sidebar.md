@@ -6,6 +6,7 @@
 - [Getting Started](Getting-Started)
 - [Profiles](Profiles)
 - [Gauge Overlays](Gauge-Overlays)
+- [Generic Monitor](Generic-Monitor)
 - [Game Plugins](Game-Plugins)
 - [Troubleshooting](Troubleshooting)
 

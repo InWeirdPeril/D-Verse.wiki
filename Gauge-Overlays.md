@@ -4,7 +4,7 @@ A gauge overlay is a drawing laid over a key's picture, or over a whole Display 
 
 The drawing is a normal **SVG file**, the standard vector picture format. Draw it in any program that saves SVG, such as Inkscape (free), Figma or Illustrator. The app needs no special format: it only needs to know which parts of the drawing should move.
 
-Overlays work on screens the app draws itself: the keys of a Gridded Display Screen (for example the 12 keys of a Loupedeck Live), a Gridded Display Screen as a whole (behind its keys) and free Display Screens.
+Overlays work on screens the app draws itself: the keys of a Gridded Display Screen (for example the 12 keys of a Loupedeck Live), a Gridded Display Screen as a whole (behind its keys) and free Display Screens, such as the screens a [Generic Monitor](Generic-Monitor) shows on your PC's monitors.
 
 ## 1. Draw the gauge
 
