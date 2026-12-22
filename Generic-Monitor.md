@@ -6,8 +6,8 @@ One Generic Monitor has eight screens, **Screen 1** to **Screen 8**. All of them
 
 ## Set up a screen
 
-1. Tick **Generic Monitor** in the device list of the main window.
-2. Click the small **...** button next to the list, then **Additional Settings**.
+1. Tick **Generic Monitor** in the tree of the main window.
+2. Right-click it and choose **Device Settings**, then **Additional Settings**.
 3. Choose a screen in the list and tick **Use this screen**.
 4. Click **Choose Area**. A frame appears: drag it to where the screen should be, on any monitor, and drag its edges to change its size. The arrow keys move it by one pixel, Shift and an arrow key change its size. **Use Area** or Enter takes it.
    Or tick **Whole monitor** and choose the monitor.
@@ -48,7 +48,7 @@ A Virtual Area is a part of a screen that works like a key: click it, or touch i
 - **Black counts as no background colour.** For a solid black screen, leave **Transparent background** off; for a dark one that is not see-through, pick a very dark grey.
 - **Where a screen is belongs to your PC, what it shows belongs to the profile.** A profile from someone else never moves your screens.
 - **When a monitor is unplugged**, its screens are hidden. They never jump to another monitor, and come back when the monitor does.
-- **To switch all screens off**, press **Stop** in the main window; **Upload** brings them back.
+- **To switch all screens off**, choose **Device > Stop**; **Device > Upload** brings them back.
 - **To get the screens out of the way for a moment**, right-click the app's icon next to the clock and tick **Hide Monitor Screens**. They show again when you untick it or start the app the next time.
-- **More than eight screens:** choose **Device > Add Another Generic Monitor**. The new one has its own screens, all off at first, and its own profile.
+- **More than eight screens:** choose **Device > Add Another**. The new one has its own screens, all off at first, and its own profile.
 - Games must run in **windowed or borderless** mode. Nothing can be shown over a game in exclusive full screen; use a second monitor then.

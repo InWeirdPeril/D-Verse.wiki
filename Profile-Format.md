@@ -30,7 +30,7 @@ Also understood: `seq:<combo>,<combo>,...` (several taps in a row), `next`, `pre
 ```json
 {
   "name": "Generic ship",
-  "description": "Shown in the profile list",
+  "description": "Shown in the profile's hint",
   "author": "you",
   "version": "1.0",
   "plugin": "elite",
@@ -54,7 +54,7 @@ Also understood: `seq:<combo>,<combo>,...` (several taps in a row), `next`, `pre
 Profile:
 - `name`, `description`, `author`, `version`: shown in the app.
 - `basedOn`: set by the editor on a modified profile: the file name of the plugin profile it was copied from. The app shows such a profile as "Modified", one without it as "Custom".
-- `plugin`: id of the plugin the profile is for (e.g. `elite`). Leave it out for profiles used without a plugin ("Use device without plugin").
+- `plugin`: id of the plugin the profile is for (e.g. `elite`). Leave it out for profiles used without a plugin ("Without plugin").
 - `device`: id of the device plugin the profile was made for (e.g. `winctrl.mcdu32`). The editor fills it in on save. Keys and lamps the active device does not have are ignored.
 - `startPage`: id of the page shown first. Default: the first page.
 - `keys`: the other panel keys, name = action (see key names below).
@@ -65,7 +65,7 @@ Profile:
 - `names` (optional): your own names for controls, shown in the editor only: `<kind>:<device name>` = name, kind `key`, `dial`, `lamp` or `display`, e.g. `{ "key:KEY 3": "Gear" }`. Controls not listed keep the device's name.
 - `areas` (optional): Virtual Areas, parts of a screen on a monitor that work like keys (see [Virtual Areas](#virtual-areas)).
 - `displays` (optional): the segment displays, display name (from the device) = display settings (see [Displays](#displays)).
-- `layouts` (optional): the profile's own layouts of the device, made with the **Layout** button on the main window, one per device type: device id (e.g. `winctrl.mcdu32`) = layout. A profile that names no `device` can run on several devices, and each keeps its own layout, so moving or resizing the screen for one device never changes it on another; units of the same type share one. Each layout says where the screen, keys and lamps are drawn and what the keys say, in the Layout Designer's JSON format (`"format": "mcdu360.layout"`), plus `picture`: the profile's own picture of that device, a PNG or JPG file as base64 (left out for the device's picture). A layout is laid over the device plugin's layout by key and lamp name, so keys it does not know stay where the device plugin puts them. An item with `"disabled": true` is switched off in this profile: it is not drawn, the profile editor lists it under **Disabled**, its key or dial presses are dropped and a lamp stays dark (a touch key also when its screen is switched off). Device types not listed use the device plugin's layout.
+- `layouts` (optional): the profile's own layouts of the device, made with **Profile > Layout** in the main window, one per device type: device id (e.g. `winctrl.mcdu32`) = layout. A profile that names no `device` can run on several devices, and each keeps its own layout, so moving or resizing the screen for one device never changes it on another; units of the same type share one. Each layout says where the screen, keys and lamps are drawn and what the keys say, in the Layout Designer's JSON format (`"format": "mcdu360.layout"`), plus `picture`: the profile's own picture of that device, a PNG or JPG file as base64 (left out for the device's picture). A layout is laid over the device plugin's layout by key and lamp name, so keys it does not know stay where the device plugin puts them. An item with `"disabled": true` is switched off in this profile: it is not drawn, the profile editor lists it under **Disabled**, its key or dial presses are dropped and a lamp stays dark (a touch key also when its screen is switched off). Device types not listed use the device plugin's layout.
 - `layout` and `layoutPicture` (older profiles): one layout and picture for the whole profile. They are still read, as the layout of the device id the layout names (else the profile's `device`), and saved as `layouts` from then on.
 - `pages`: the pages, in the order the editor shows them.
 
@@ -307,7 +307,7 @@ Several devices can be ticked at once. Devices that use the same plugin form a g
 A profile only ever uses its own plugin: the editor lists only that plugin's actions and values, and the profile's keys, values and lamp conditions go to that plugin only.
 
 - Older profiles may still contain another plugin's action or value, written `@<plugin>:<id>` (e.g. `"action": "@elite:ed.gear"` or `"label": "{@elite:ed.gear}"`). Such a key does nothing and the log says so; such a value shows `---`; such a lamp condition never matches. The editor marks them "(uses another plugin)". Written with the profile's own plugin id, `@<plugin>:<id>` works like the plain id.
-- Every set of ticked devices keeps its own plugin and profile choices (settings section `[Combo.<device>+<device>]`). Ticking or unticking a device switches the others to the choices made for the new set; a set used for the first time starts with each device's own choices.
+- Which devices run together, and with which plugins and profiles, is kept in a [cockpit](Cockpits). Loading another cockpit changes all of them at once.
 
 ## Brightness keys
 

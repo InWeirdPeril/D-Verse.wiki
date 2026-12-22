@@ -4,6 +4,7 @@
 - [Overview](Project-MCDU-360)
 - [Installation](Installation)
 - [Getting Started](Getting-Started)
+- [Cockpits](Cockpits)
 - [Profiles](Profiles)
 - [Gauge Overlays](Gauge-Overlays)
 - [Generic Monitor](Generic-Monitor)

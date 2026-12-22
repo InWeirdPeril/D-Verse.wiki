@@ -10,6 +10,7 @@ It works with any game that can be controlled by the keyboard, and with games th
 - **Profiles:** a profile holds all pages of one setup. Plugins bring their own profiles; you can change them or build your own from scratch.
 - **Live values:** a plugin can show values from the game on the screen, for example a status that changes while you play.
 - **Several devices at once:** use two units side by side, for example a captain and a first officer unit, or play different games on different devices at the same time. Each device has its own profile.
+- **Cockpits:** keep a complete setup of all your devices and profiles for each game, and load all of it with one double-click ([Cockpits](Cockpits)).
 - **Try without hardware:** *Simulate Device* shows the device on screen, so you can click its keys and try a profile without owning the device.
 - **Your own look:** move keys around, change their captions and use a photo of your own device as the picture.
 - **Safe plugins:** every plugin runs on its own with limited rights. The app asks you before a new plugin is used, and again whenever its file changes.
@@ -30,7 +31,7 @@ It works with any game that can be controlled by the keyboard, and with games th
 
 | Name | Kind | What it does |
 |---|---|---|
-| Use device without plugin | Plugin | No game plugin needed: keys send keys and key combinations to the game in front, switch pages and set the brightness. Works with any game that can be controlled by the keyboard. |
+| Without plugin | Plugin | No game plugin needed: keys send keys and key combinations to the game in front, switch pages and set the brightness. Works with any game that can be controlled by the keyboard. |
 | Elite Dangerous | Plugin | Runs your own key bindings from the game's settings, lights lamps from the ship's state (landing gear, hardpoints, mass lock, heat, low fuel and more) and shows live values such as fuel, the current system and the jumps left on your route. Comes with a ready-made profile. |
 | Arma 3 | Plugin | Lights lamps and shows live values from your soldier and vehicle (engine, lights, collision lights, auto hover, speed, altitude, fuel, damage, weapon, fire mode, rounds and more) and runs actions such as lights, engine, gear, flaps, stance and night vision from your device keys. Needs the client-side Arma 3 mod **Project MCDU 360° Link** in the game (nothing on the server). Comes with a ready-made profile. |
 
@@ -47,4 +48,4 @@ Close the maker's own software for the device (for example WinWing SimAppPro) wh
 
 ## Next steps
 
-[Installation](Installation) · [Getting Started](Getting-Started) · [Profiles](Profiles) · [Game Plugins](Game-Plugins) · [For Developers](For-Developers)
+[Installation](Installation) · [Getting Started](Getting-Started) · [Cockpits](Cockpits) · [Profiles](Profiles) · [Game Plugins](Game-Plugins) · [For Developers](For-Developers)

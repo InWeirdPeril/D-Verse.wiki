@@ -4,7 +4,10 @@
 The app can't reach the device. Check the USB cable and make sure no other program uses the device. It reconnects by itself as soon as the device comes back.
 
 **The device says "(stopped)".**
-It was stopped with **Stop** in the main window. Choose a profile and press **Upload** to start it again.
+It was stopped with **Stop** in the main window. Double-click its profile in the tree, or choose **Device > Upload**, to start it again.
+
+**A device or profile in a cockpit says "(missing)", "(cannot be read)" or "(device not loaded)".**
+The profile file was moved, deleted or damaged, or the plugin it needs is not installed or not accepted (Tools > Settings). Bring it back, or choose another profile in the tree. See [Cockpits](Cockpits#when-something-is-missing).
 
 **The app closes right after it starts and mentions another program.**
 The maker's software (for example WinWing SimAppPro) is running. Close it, then start the app again.

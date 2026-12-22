@@ -1,8 +1,8 @@
 # Game Plugins
 
-A plugin connects Project MCDU 360° to a game. The plugins below come with the app. Pick one in the plugin list below the device list. Each one brings a ready-made profile and its own settings window (the **...** button next to the plugin list).
+A plugin connects Project MCDU 360° to a game. The plugins below come with the app. You find them in the tree of the main window, below each device. Each one brings a ready-made profile and its own settings window (right-click the plugin and choose **Plugin Settings**).
 
-## Use device without plugin
+## Without plugin
 
 Works with any game that can be controlled by the keyboard. Nothing to set up: the keys press keys and key combinations in the game in front, switch pages and set the brightness.
 

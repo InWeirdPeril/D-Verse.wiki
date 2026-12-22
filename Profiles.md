@@ -6,13 +6,13 @@ A profile is one complete setup for a device: its pages, what every key does and
 
 - **Plugin profiles** come with a plugin. You can use them as they are.
 - **Modified profiles** are your own copy of a plugin profile. The app makes the copy as soon as you save a change, so the original stays untouched.
-- **Custom profiles** are profiles you start from scratch with **New**.
+- **Custom profiles** are profiles you start from scratch with **New Profile** (right-click a plugin in the tree).
 
-Every profile belongs to one plugin (or to *Use device without plugin*) and only uses that plugin's actions and values.
+Every profile belongs to one plugin (or to *Without plugin*) and only uses that plugin's actions and values.
 
 ## Editing a profile
 
-Select a profile and choose **Edit**. Next to the device picture, **Pages and controls** lists the profile and each page. Under a page you find what is set for that page alone, sorted into **Keys** and **Dials** (the keys next to the screen, and the keys and dials whose **Page** is that page) and **Opens this page**: every key that goes to that page, and where it is set. **Ungrouped** holds the keys and dials whose **Page** is **Ungrouped (every page)**, and all lamps (they are set for the whole profile). **Displays** lists the screens, each with its parts: the rows of a text screen, or the Virtual Areas of a [Generic Monitor](Generic-Monitor#virtual-areas-buttons-on-a-screen) screen. **Disabled** lists what is switched off in the layout. Choose one there, or click it on the picture. To give a page or a control a name of your own, press F2 on it (or click it again), or use its **Name** row; the device's name stays in brackets. Its settings appear under **Settings**, one row each, and only the rows that apply; point at a setting to read what it does.
+Right-click a profile in the tree and choose **Edit**. Next to the device picture, **Pages and controls** lists the profile and each page. Under a page you find what is set for that page alone, sorted into **Keys** and **Dials** (the keys next to the screen, and the keys and dials whose **Page** is that page) and **Opens this page**: every key that goes to that page, and where it is set. **Ungrouped** holds the keys and dials whose **Page** is **Ungrouped (every page)**, and all lamps (they are set for the whole profile). **Displays** lists the screens, each with its parts: the rows of a text screen, or the Virtual Areas of a [Generic Monitor](Generic-Monitor#virtual-areas-buttons-on-a-screen) screen. **Disabled** lists what is switched off in the layout. Choose one there, or click it on the picture. To give a page or a control a name of your own, press F2 on it (or click it again), or use its **Name** row; the device's name stays in brackets. Its settings appear under **Settings**, one row each, and only the rows that apply; point at a setting to read what it does.
 
 - **Profile** holds the name, author, description, the plugin it belongs to, the start page and the [calculated values](#calculated-values).
 - A **page** holds its title, its place in the list and whether it is the start page. The small buttons above the list add (+), delete (−), move (▲ ▼) pages and make the page shown the start page (★).
@@ -66,7 +66,7 @@ Calculated values are then in every list of values, under **Calculated**: for la
 
 ## Changing the look
 
-**Layout** lets you move and resize the screen, keys and knobs of a profile, change their captions and pick another picture, for example a photo of your own device. A profile keeps its own layout for each kind of device, so changing it for one device never moves anything on another. Touch keys sit on their cell of the screen: to move them, move the screen. Set **Disabled** to **Yes** to switch off a key, knob, lamp or screen you don't use: it moves to **Disabled** in the list, disappears from the picture and the profile editor (which lists it under **Disabled**, with its settings kept), and does nothing on the device. **Reset Layout** goes back to the original. **Save** stores the layout and closes the window; **Close** closes it and asks first if something changed.
+**Layout** (right-click a profile) lets you move and resize the screen, keys and knobs of a profile, change their captions and pick another picture, for example a photo of your own device. A profile keeps its own layout for each kind of device, so changing it for one device never moves anything on another. Touch keys sit on their cell of the screen: to move them, move the screen. Set **Disabled** to **Yes** to switch off a key, knob, lamp or screen you don't use: it moves to **Disabled** in the list, disappears from the picture and the profile editor (which lists it under **Disabled**, with its settings kept), and does nothing on the device. **Reset Layout** goes back to the original. **Save** stores the layout and closes the window; **Close** closes it and asks first if something changed.
 
 ## Backups
 
