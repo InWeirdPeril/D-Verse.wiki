@@ -32,7 +32,7 @@ Only what the drawing itself contains is used: embedded pictures work, linked fi
      - **Fill (a bar)**: shows the part from one side (**Grows** from the left, bottom, right or top) up to the value.
      - **Show or hide (a warning)**: shown only while the value is between **Shown from** and **Shown up to**.
      - **Text (a readout)**: shows the text in **Shows**; values in braces, like `{sc.fuel}`, are filled in live (**Add a value** puts one in).
-   - **Value**: the plugin value that moves the part, with **Value when empty** and **Value when full** (a value outside that range stops at the end).
+   - **Value**: the plugin value that moves the part, with **Value when empty** and **Value when full** (a value outside that range stops at the end). For a needle that jumps, or a dial whose marks are not evenly spaced, make a [calculated value](Profiles#calculated-values) with smoothing or a scaling curve and choose that here.
 4. Use **Try it** to move every part by hand and check the result, then click **OK**.
 
 **Moving parts** in the table opens the window again later. The label and small line of the key are still drawn on top of the overlay.
@@ -57,7 +57,7 @@ An artificial horizon is made that way:
 
 A finished drawing is in the project's repository: `samples/overlays/horizon.svg`. The game plugin must offer pitch and roll as values; not every game gives them out.
 
-Drawings follow their values about 20 times a second, if the game and the device keep up.
+Drawings follow their values about 20 times a second, if the game and the device keep up. If the game itself sends its values less often, a [calculated value](Profiles#calculated-values) with some smoothing fills the gaps.
 
 ## 3. Change the drawing
 

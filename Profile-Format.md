@@ -60,7 +60,8 @@ Profile:
 - `keys`: the other panel keys, name = action (see key names below).
 - `lamps`: the lamps, lamp name (from the device) = lamp settings (see [Lamps](#lamps)).
 - `faces` (optional): what keys on a pixel screen show (see [Key faces](#key-faces)).
-- `held` (optional): what keys do while they are held down (see [Held keys](#held-keys)).
+- `keyOptions` (optional): what keys do when they are held, let go or turned fast, and when they work (see [Key options](#key-options)).
+- `values` (optional): values the profile works out itself (see [Calculated values](#calculated-values)).
 - `names` (optional): your own names for controls, shown in the editor only: `<kind>:<device name>` = name, kind `key`, `dial`, `lamp` or `display`, e.g. `{ "key:KEY 3": "Gear" }`. Controls not listed keep the device's name.
 - `displays` (optional): the segment displays, display name (from the device) = display settings (see [Displays](#displays)).
 - `layouts` (optional): the profile's own layouts of the device, made with the **Layout** button on the main window, one per device type: device id (e.g. `winctrl.mcdu32`) = layout. A profile that names no `device` can run on several devices, and each keeps its own layout, so moving or resizing the screen for one device never changes it on another; units of the same type share one. Each layout says where the screen, keys and lamps are drawn and what the keys say, in the Layout Designer's JSON format (`"format": "mcdu360.layout"`), plus `picture`: the profile's own picture of that device, a PNG or JPG file as base64 (left out for the device's picture). A layout is laid over the device plugin's layout by key and lamp name, so keys it does not know stay where the device plugin puts them. An item with `"disabled": true` is switched off in this profile: it is not drawn, the profile editor lists it under **Disabled**, its key or dial presses are dropped and a lamp stays dark (a touch key also when its screen is switched off). Device types not listed use the device plugin's layout.
@@ -71,7 +72,7 @@ Page:
 - `id`: used by `page:<id>` links. The editor makes it from the title and keeps it when you rename the page.
 - `title`: top line of the screen (row 0, centred).
 - `faces` (optional): faces of the keys that belong to this page, the same as the profile's `faces`.
-- `held` (optional): what the keys of this page do while held, the same as the profile's `held`; the side keys as `L1`–`R6`.
+- `keyOptions` (optional): the options of the keys of this page, the same as the profile's `keyOptions`; the side keys as `L1`–`R6`.
 - `keys` (optional): the keys that belong to this page (any key except the keys next to the screen, which are set under `left`/`right`), key name = action, e.g. `{ "HDG RIGHT": "tap:PageUp" }`. An empty action means Normal. A key listed here shows and works only on this page; on the other pages it is blank and Normal. The editor keeps such a key out of the profile's `keys` and `faces`, and all parts of a dial on the same page. Keys on no page use the profile's `keys` and `faces` on every page.
 - `L1`–`L6`, `R1`–`R6`: the side keys, top to bottom. Each has:
   - `label`: big text next to the key (up to 11 characters). Keys that do something get a `<` or `>` arrow and are cyan unless `colour` says otherwise. Normal keys are white, without an arrow.
@@ -114,23 +115,38 @@ Lamp:
 
 Lamps left out are off. A lamp set to `off` keeps its conditions, so you can switch it off and on again in the editor. Deleting a page removes the conditions that look at it.
 
-## Held keys
+## Key options
 
-A key can do something more while it is held down. `held` lists such keys by name, on the profile for its `keys` and on a page for the page's own keys. Keys not listed do nothing more.
+A key can do more than its action, and it can be made to work only at certain times. `keyOptions` lists such keys by name, on the profile for its `keys` and on a page for the page's own keys. Everything in it is optional.
 
 ```json
-"held": {
-  "KEY 1": { "mode": "long", "action": "ed.gear", "after": 500 },
-  "KEY 2": { "mode": "repeat", "after": 500, "every": 200 }
+"keyOptions": {
+  "KEY 1": { "held": "long", "heldAction": "ed.gear", "after": 500 },
+  "KEY 2": { "held": "repeat", "after": 500, "every": 200 },
+  "KEY 3": { "release": "tap:F6",
+             "match": "all",
+             "when": [ { "status": "ed.fuel.pct", "op": ">", "value": "25" } ] },
+  "HDG RIGHT": { "fast": "tap:PageUp", "fastWithin": 60 }
 }
 ```
 
-- `mode`: `long` runs another action once the key was held long enough; `repeat` runs the key's own action again and again until it is let go.
-- `action` (`long` only): any action of the table above. The key's own action then runs when the key is let go before that, not when it is pressed. A `hold:` action holds its keys from the long press until the key is let go.
+While the key is held:
+- `held`: `long` runs another action once the key was held long enough; `repeat` runs the key's own action again and again until it is let go.
+- `heldAction` (`long` only): any action of the table above. The key's own action then runs when the key is let go before that, not when it is pressed. A `hold:` action holds its keys from the long press until the key is let go.
 - `after`: milliseconds from the press to the long press or the first repeat, 200 to 5000, default 500.
 - `every` (`repeat` only): milliseconds from one repeat to the next, 50 to 5000, default 200.
 
 Normal keys, page actions and `hold:` actions do not repeat, and an action that fails stops repeating. Of a dial only the push can be held.
+
+When the key is let go:
+- `release`: an action that runs when the key is let go, after everything else the key does. It does not run when the device is unplugged or another profile starts while the key is down. The turning parts of a dial have no release.
+
+When a dial is turned fast (its turning parts only):
+- `fast`: the action of a step that comes quickly after the one before it in the same direction, instead of the part's own action. The first step always runs the part's own action.
+- `fastWithin`: how quickly, in milliseconds, 10 to 500, default 60.
+
+When the key works:
+- `when` and `match`: conditions as for [lamps](#lamps). They are checked when the key is pressed, and again before each repeat; while they do not match, the key does nothing, also not when it is held or let go. A key that was already down keeps its release action.
 
 ## Key faces
 
@@ -195,7 +211,7 @@ Devices with dials (rotary knobs, double knobs and potentiometers) get keys name
 | Potentiometer `VOL` | `VOL UP`, `VOL DOWN` |
 | Any dial that can be pushed | `HDG PUSH` |
 
-Each step of a ring runs its part's action once, so turning three detents to the right taps `HDG RIGHT`'s combo three times. A potentiometer makes a step each time it passes one of the steps its device plugin gives it (20 over the whole range unless the device says otherwise). Set the parts in the profile's `keys` like any key; a page can give a part its own action in its own `keys`:
+Each step of a ring runs its part's action once, so turning three detents to the right taps `HDG RIGHT`'s combo three times. Fast steps can run another action (see [Key options](#key-options)). A potentiometer makes a step each time it passes one of the steps its device plugin gives it (20 over the whole range unless the device says otherwise). Set the parts in the profile's `keys` like any key; a page can give a part its own action in its own `keys`:
 
 ```json
 "keys": { "HDG RIGHT": "tap:PageUp", "HDG LEFT": "tap:PageDown", "HDG PUSH": "page:flight" },
@@ -220,9 +236,44 @@ The app always sends keyboard actions itself. When the profile has a plugin, the
 
 ## Placeholders
 
-`{time}` (hh:mm:ss) and `{date}` (DD.MM.YYYY) are built in. Anything else is asked from the profile's plugin, e.g. `{ed.gear}`. Pages with placeholders refresh every second.
+`{time}` (hh:mm:ss) and `{date}` (DD.MM.YYYY) are built in. `{calc.<id>}` is a [calculated value](#calculated-values) of the profile. Anything else is asked from the profile's plugin, e.g. `{ed.gear}`. Pages with placeholders refresh every second.
 
 A side key can show a live value instead of a fixed label: make its `label` just the placeholder, e.g. `"small": "FUEL (T)", "label": "{ed.fuel}"`. In the editor, tick **Show a plugin value instead of the label** and pick the value; the small line above then says what it is.
+
+## Calculated values
+
+`values` on the profile lists values it works out itself, from the plugin's values or from each other:
+
+```json
+"values": [
+  { "id": "speed", "name": "Speed in km/h", "formula": "{ship.speed} * 3.6", "decimals": 0 },
+  { "id": "needle", "name": "Fuel needle", "formula": "{ship.fuel}",
+    "curve": "0=0; 50=20; 100=100", "smooth": 300 },
+  { "id": "heading", "name": "Heading", "formula": "{ship.heading}", "smooth": 300, "circle": "0..360" }
+]
+```
+
+Each works everywhere a plugin value does, under the name `calc.<id>`: in texts as `{calc.speed}`, and as `calc.speed` in displays, gauge overlays and conditions.
+
+- `id`: its name in the profile. The editor makes it from the first name and keeps it when you rename the value.
+- `name`: the name the editor shows.
+- `formula`: how it is worked out (below).
+- `curve` (optional): turns the result into another number: points `<from>=<to>` from low to high, separated by `;`. Between two points it goes in a straight line; before the first and after the last point it stays at that point's number.
+- `smooth` (optional): milliseconds a change takes to arrive, 0 to 10000, default 0 (at once).
+- `circle` (optional): for angles, `0..360` or `-180..180`: smoothing then takes the short way round, from 359 to 1 over 0.
+- `decimals` (optional): digits after the point in texts, 0 to 6; left out: as many as needed.
+
+A formula has numbers (with a dot as decimal point), values in braces and:
+
+| | |
+| --- | --- |
+| Calculating | `+` `-` `*` `/` `%` (remainder) `^` (power) and round brackets |
+| Comparing (1 when true, 0 when not) | `=` `<>` `<` `<=` `>` `>=`, joined with `and`, `or`, `not` |
+| Choosing | `if(condition, then, else)`, `known({value})` (1 when the value is there) |
+| Rounding and limits | `round(x)`, `round(x, decimals)`, `floor`, `ceil`, `trunc`, `abs`, `sign`, `min(a, b)`, `max(a, b)`, `limit(x, lowest, highest)` |
+| Others | `sqrt`, `sin`, `cos`, `tan`, `asin`, `acos`, `atan`, `atan2(y, x)` (angles in degrees), `pi` |
+
+Values that are true or false count as 1 and 0. While a value the formula needs is missing, the result is missing too and shows as `---`; `if(known({a}), {a}, 0)` puts a number in its place.
 
 ## Device combinations
 
