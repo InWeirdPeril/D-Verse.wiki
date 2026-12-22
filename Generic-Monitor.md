@@ -32,6 +32,7 @@ Its **Shown when** row says when the screen shows: **Always**, or only while con
 - **Black counts as no background colour.** For a solid black screen, leave **Transparent background** off; for a dark one that is not see-through, pick a very dark grey.
 - **Where a screen is belongs to your PC, what it shows belongs to the profile.** A profile from someone else never moves your screens.
 - **When a monitor is unplugged**, its screens are hidden. They never jump to another monitor, and come back when the monitor does.
-- **To get the screens out of the way**, right-click the app's icon next to the clock and tick **Hide Monitor Screens**. They show again when you untick it or start the app the next time.
+- **To switch all screens off**, press **Stop** in the main window; **Upload** brings them back.
+- **To get the screens out of the way for a moment**, right-click the app's icon next to the clock and tick **Hide Monitor Screens**. They show again when you untick it or start the app the next time.
 - **More than eight screens:** choose **Device > Add Another Generic Monitor**. The new one has its own screens, all off at first, and its own profile.
 - Games must run in **windowed or borderless** mode. Nothing can be shown over a game in exclusive full screen; use a second monitor then.

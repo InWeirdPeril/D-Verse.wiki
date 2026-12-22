@@ -3,6 +3,9 @@
 **The device says "(disconnected)".**
 The app can't reach the device. Check the USB cable and make sure no other program uses the device. It reconnects by itself as soon as the device comes back.
 
+**The device says "(stopped)".**
+It was stopped with **Stop** in the main window. Choose a profile and press **Upload** to start it again.
+
 **The app closes right after it starts and mentions another program.**
 The maker's software (for example WinWing SimAppPro) is running. Close it, then start the app again.
 
