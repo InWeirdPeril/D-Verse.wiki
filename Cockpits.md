@@ -11,7 +11,7 @@ The tree on the left of the main window shows it all:
 - **Plugin:** the game plugins you have, and **Without plugin**.
 - **Profile:** the dot marks the one the device uses.
 
-Right-click a row for everything you can do with it. The same entries are in the menus **Cockpit**, **Device** and **Profile**. Entries that do not apply right now are greyed out.
+Right-click a row for everything you can do with it. Entries that do not apply right now are greyed out.
 
 ## Loading a cockpit
 

@@ -14,7 +14,7 @@ The tree on the left shows your **cockpits**. A cockpit remembers which devices 
 
 Tick the checkbox of the device you want to use. Clicking only the name shows the device without turning it on.
 
-Right-click a device for everything you can do with it, for example **Device Settings** (brightness, font and colours) or **About Device**. The same entries are in the **Device** menu.
+Right-click a device for everything you can do with it, for example **Device Settings** (brightness, font and colours) or **About Device**.
 
 No device at hand? Choose **Device > Simulate Device**. The picture on the right then acts as the device, and you can click its keys.
 
@@ -24,7 +24,7 @@ Open the device in the tree: below it are your game plugins, and below each plug
 
 Double-click a profile, or right-click it and choose **Upload**. The device now shows the profile's first page, and the dot in the tree marks the profile the device uses.
 
-**Device > Stop** ends it again: a device with a screen says NO PROFILE LOADED, lamps and displays go off, and everything shown on your monitors disappears. The device stays connected; **Device > Upload** starts it again. Only the device shown is stopped; others keep running.
+**Stop** in the device's menu ends it again: a device with a screen says NO PROFILE LOADED, lamps and displays go off, and everything shown on your monitors disappears. The device stays connected; **Upload** starts it again. Only the device shown is stopped; others keep running.
 
 ## 4. Play
 
