@@ -21,7 +21,7 @@ Devices the cockpit does not use are turned off, the others get their profile. A
 
 ## Making cockpits
 
-- **New Cockpit** starts an empty one: tick its devices and choose their profiles.
+- **New** starts an empty one: tick its devices and choose their profiles.
 - **Copy** starts with everything the selected cockpit has.
 - **Rename** (F2) and **Delete** (Del) do what they say. Deleting a cockpit leaves your profiles and devices alone. The loaded cockpit cannot be deleted; load another one first.
 

@@ -11,7 +11,7 @@ It works with any game that can be controlled by the keyboard, and with games th
 - **Live values:** a plugin can show values from the game on the screen, for example a status that changes while you play.
 - **Several devices at once:** use two units side by side, for example a captain and a first officer unit, or play different games on different devices at the same time. Each device has its own profile.
 - **Cockpits:** keep a complete setup of all your devices and profiles for each game, and load all of it with one double-click ([Cockpits](Cockpits)).
-- **Try without hardware:** *Simulate Device* shows the device on screen, so you can click its keys and try a profile without owning the device.
+- **Try without hardware:** *Simulate* shows the device on screen, so you can click its keys and try a profile without owning the device.
 - **Your own look:** move keys around, change their captions and use a photo of your own device as the picture.
 - **Safe plugins:** every plugin runs on its own with limited rights. The app asks you before a new plugin is used, and again whenever its file changes.
 - **Only what you use:** each device and each game plugin is installed and updated on its own, in Tools > Settings or with the D-Verse Installer.
@@ -42,7 +42,7 @@ More devices can be added through device plugins.
 ## System requirements
 
 - Windows 10 (version 1803 or newer) or Windows 11
-- A supported device, or none at all to try things out with *Simulate Device*
+- A supported device, or none at all to try things out with *Simulate*
 
 Close the maker's own software for the device (for example WinWing SimAppPro) while Project MCDU 360° runs. Two programs on one device get in each other's way.
 
