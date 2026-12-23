@@ -51,6 +51,7 @@ Lights lamps and shows live values from the game's own telemetry (landing gear, 
 4. In Project MCDU 360°, open the Star Citizen plugin's settings window and paste the passphrase. The status line there says *Connected* once the game runs and accepts it, and the lamp RDY of the ready-made profile lights up.
 
 **Good to know:**
+- The plugin's folder has a subfolder `drawings` with ready-made SVG drawings for [gauge overlays](Gauge-Overlays): complete gauges, single parts and a set for the Loupedeck Live. Its `README.txt` explains how to connect them to the game's values.
 - One key press runs exactly one game action. The plugin never runs an action by itself, never repeats one and never runs one because a value or lamp changed.
 - Actions that can be held (such as the radar ping) are held as long as you hold the key, up to 10 seconds.
 - Actions the game does not offer to tools can press the key you bound to them in the game instead, but only if you tick *Also press my bound keys for actions the game does not offer* in the settings (off by default). They say *(key)* in the action list, or *(key, off)* while that is off, and then do nothing. They only work while the game window has focus; the plugin reads your bindings from the game's `actionmaps.xml` and never changes any game file.
