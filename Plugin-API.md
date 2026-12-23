@@ -1,6 +1,6 @@
 # Plugin API
 
-**Interface version 0.03** · Project MCDU 360° 0.1.0 and later (`SendKeys`: 0.3.0 and later; extensions, `OpenWebsite`, `StoreSecret` and long-press actions: the next app version)
+**Interface version 0.03** · Project MCDU 360° 0.1.0 and later (`SendKeys`: 0.3.0 and later; extensions, `OpenWebsite`, `StoreSecret` and long-press actions: 0.4.0 and later)
 
 A plugin is a Windows DLL that connects Project MCDU 360° to a game or another program. It can offer:
 

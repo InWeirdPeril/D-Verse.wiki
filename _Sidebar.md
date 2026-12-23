@@ -9,6 +9,7 @@
 - [Gauge Overlays](Gauge-Overlays)
 - [Generic Monitor](Generic-Monitor)
 - [AX206 USB Display](AX206-USB-Display)
+- [Loupedeck Live](Loupedeck-Live)
 - [Game Plugins](Game-Plugins)
 - [Troubleshooting](Troubleshooting)
 
