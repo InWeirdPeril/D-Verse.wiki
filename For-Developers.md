@@ -16,7 +16,7 @@ The **Project MCDU 360° Developer Kit** has everything in one place:
 - a minimal plugin in C,
 - the [Layout Designer](Layout-Designer).
 
-**Download:** in the [D-Verse Installer](https://github.com/InWeirdPeril/D-Verse/releases/download/installer-v1.3.0/DVerseInstaller.exe) (recommended), tick *Project MCDU 360° Developer Kit*; it keeps the kit up to date. Or download `MCDU360-DevKit-Setup-<version>.exe` or, if you would rather install nothing, `MCDU360-DevKit-<version>.zip` from the [releases page](https://github.com/InWeirdPeril/D-Verse/releases). Each kit matches the app release with the same version.
+**Download:** in the [D-Verse Installer](https://github.com/InWeirdPeril/D-Verse/releases/download/installer-v1.3.1/DVerseInstaller.exe) (recommended), tick *Project MCDU 360° Developer Kit*; it keeps the kit up to date. Or download `MCDU360-DevKit-Setup-<version>.exe` or, if you would rather install nothing, `MCDU360-DevKit-<version>.zip` from the [releases page](https://github.com/InWeirdPeril/D-Verse/releases). Each kit matches the app release with the same version.
 
 The declarations and the example are under the MIT licence: copy them into your own projects and change them as you like. The declarations are also printed in full on the API pages, so the kit is a convenience, not a requirement.
 

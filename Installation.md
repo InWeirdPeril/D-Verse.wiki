@@ -2,7 +2,7 @@
 
 ## With the D-Verse Installer (recommended)
 
-1. Download the [D-Verse Installer](https://github.com/InWeirdPeril/D-Verse/releases/download/installer-v1.3.0/DVerseInstaller.exe). It is a single program; nothing to unpack.
+1. Download the [D-Verse Installer](https://github.com/InWeirdPeril/D-Verse/releases/download/installer-v1.3.1/DVerseInstaller.exe). It is a single program; nothing to unpack.
 2. Start it and tick **Project MCDU 360°**. Below it, tick the devices you have (under **Devices**) and the games you play (under **Game Plugins**), then choose **Next**.
 3. It downloads the newest versions, checks their signatures and installs them.
 4. On the last page you can start the app right away and let it start with Windows.
