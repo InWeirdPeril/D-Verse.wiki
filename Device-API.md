@@ -50,7 +50,7 @@ A device plugin runs in a helper process of its own, like a plugin.
 - **Output does not wait:** `WriteScreen`, `SetLamp` and `SetBacklight` are sent without waiting for your answer, so the app never stalls on the hardware. Their results are not read.
 - **Colours are asked once:** `GetColour` is called for all colours after loading, after `SelectPanel` and after your settings window closes, not per cell.
 - **While your settings window is open**, screen output is held back. The app draws every panel again when the window closes.
-- **Crashes and hangs:** the app treats your panels as unplugged and keeps running. A call that does not return within 10 seconds counts as a hang (your own windows are exempt).
+- **Crashes and hangs:** the app treats your panels as unplugged and keeps running. A call that does not return within 10 seconds counts as a hang (your own windows are exempt). Loading the DLL may take 30 seconds (10 before app version 0.4.1).
 - **The user allows it first**, by name, version, maker, licence and SHA-256, as for plugins. Publish the SHA-256 of your DLL with every release, so users can compare it.
 
 ## Lifecycle
