@@ -137,7 +137,7 @@ What happened to one key of one device. It only states facts about the device, n
 typedef struct McduKeyState {
     int32_t Size;          /* sizeof(McduKeyState) as filled in by the app */
     const char *Panel;     /* device id, e.g. "winctrl.mcdu32" or "winctrl.mcdu32#2" */
-    const char *PanelName; /* name the user sees, e.g. "WINCTRL MCDU-32 #2" */
+    const char *PanelName; /* the device's name, e.g. "WINCTRL MCDU-32 #2"; never the user's alias */
     const char *Key;       /* key name, e.g. "L1", "F-PLN", "HDG RIGHT" */
     int32_t Pressed;       /* 1 while down, 0 when up */
     int32_t HeldMs;        /* down: how long so far; up: how long it was held */
