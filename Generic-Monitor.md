@@ -50,5 +50,5 @@ A Virtual Area is a part of a screen that works like a key: click it, or touch i
 - **When a monitor is unplugged**, its screens are hidden. They never jump to another monitor, and come back when the monitor does.
 - **To switch all screens off**, right-click the device and choose **Stop**; **Upload** brings them back.
 - **To get the screens out of the way for a moment**, right-click the app's icon next to the clock and tick **Hide Monitor Screens**. They show again when you untick it or start the app the next time.
-- **More than eight screens:** choose **Device > Add Another**. The new one has its own screens, all off at first, and its own profile.
+- **More than eight screens:** right-click **Generic Monitor** in the tree and choose **Add Another**. The new one has its own screens, all off at first, and its own profile.
 - Games must run in **windowed or borderless** mode. Nothing can be shown over a game in exclusive full screen; use a second monitor then.

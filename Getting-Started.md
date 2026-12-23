@@ -16,7 +16,7 @@ Tick the checkbox of the device you want to use. Clicking only the name shows th
 
 Right-click a device for everything you can do with it, for example **Device Settings** (brightness, font and colours) or **About Device**.
 
-No device at hand? Choose **Device > Simulate Device**. The picture on the right then acts as the device, and you can click its keys.
+No device at hand? Right-click the device and choose **Simulate Device**. The picture on the right then acts as the device, and you can click its keys.
 
 ## 3. Choose a profile
 
