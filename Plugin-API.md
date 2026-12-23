@@ -92,6 +92,7 @@ The app never loads a plugin into its own process. Every plugin DLL runs in a he
 #define MCDU_LOG_INFO    0
 #define MCDU_LOG_WARNING 1
 #define MCDU_LOG_ERROR   2
+#define MCDU_LOG_DEBUG   3   /* app versions up to 0.3.1 show it as MCDU_LOG_INFO */
 
 /* McduSettingDef.Kind */
 #define MCDU_SETTING_BOOL   0   /* "0" or "1" */
@@ -275,7 +276,7 @@ typedef struct McduPluginApi {
 
 ## Host functions
 
-**`Log(context, level, msg)`** writes a line to the app's log. `level` is `MCDU_LOG_*`.
+**`Log(context, level, msg)`** writes an entry to the app's log. `level` is `MCDU_LOG_*`. Use `MCDU_LOG_DEBUG` for details that only help to find a problem. The log shows date, time, level and text; line breaks in `msg` become spaces.
 
 **`RequestRedraw(context)`** asks the app to draw the current page again, for example when a value shown on it changed.
 
@@ -417,6 +418,7 @@ const
   MCDU_PLUGIN_ENTRY_NAME = 'Mcdu360PluginInit';
   MCDU_OK = 0;  MCDU_ERROR = -1;  MCDU_NOT_HANDLED = 1;
   MCDU_LOG_INFO = 0;  MCDU_LOG_WARNING = 1;  MCDU_LOG_ERROR = 2;
+  MCDU_LOG_DEBUG = 3; // app versions up to 0.3.1 show it as MCDU_LOG_INFO
   MCDU_SETTING_BOOL = 0;  MCDU_SETTING_INT = 1;  MCDU_SETTING_TEXT = 2;
   MCDU_SETTING_FOLDER = 3;  MCDU_SETTING_CHOICE = 4;  MCDU_SETTING_COLOUR = 5;
   MCDU_STATUS_BOOL = 0;  MCDU_STATUS_INT = 1;  MCDU_STATUS_FLOAT = 2;  MCDU_STATUS_STRING = 3;
