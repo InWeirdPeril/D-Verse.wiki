@@ -21,7 +21,7 @@ A profile is a UTF-8 JSON file with the extension `.json`. You normally make and
 | Keyboard (hold) | `hold:<combo>` | Holds the combo as long as the panel key is held. |
 | Go to page | `page:<id>` | Shows that page. |
 | Back | `back` | Shows the page that was on the screen before. |
-| Plugin action | the action's id, e.g. `ed.gear` | Passed to the profile's plugin. The editor lists the actions the plugin offers. |
+| Plugin action | the action's id, e.g. `ed.gear` | Passed to the profile's plugin. The editor lists the actions the plugin and its extensions offer; those of an extension start with `@<extension>:`. |
 
 Also understood: `seq:<combo>,<combo>,...` (several taps in a row), `next`, `prev`, `home` (start page) and `reset` (clears remembered on/off states).
 
@@ -304,9 +304,10 @@ Values that are true or false count as 1 and 0. While a value the formula needs 
 
 Several devices can be ticked at once. Devices that use the same plugin form a group, and several groups can run at the same time, for example Elite Dangerous on an MCDU-32 and a TCAS-32 while Arma 3 runs on the ICP. Each device still picks its own plugin and profile on the main window.
 
-A profile only ever uses its own plugin: the editor lists only that plugin's actions and values, and the profile's keys, values and lamp conditions go to that plugin only.
+A profile only ever uses its own plugin and that plugin's extensions: the editor lists only their actions and values, and the profile's keys, values and lamp conditions go to them only.
 
-- Older profiles may still contain another plugin's action or value, written `@<plugin>:<id>` (e.g. `"action": "@elite:ed.gear"` or `"label": "{@elite:ed.gear}"`). Such a key does nothing and the log says so; such a value shows `---`; such a lamp condition never matches. The editor marks them "(uses another plugin)". Written with the profile's own plugin id, `@<plugin>:<id>` works like the plain id.
+- An [extension](Game-Plugins#extensions) of the plugin is used with its id in front, `@<extension>:<id>`, e.g. `"action": "@my-extension:alert"` or `"label": "{@my-extension:status}"`. While the extension is not installed or not ticked, such a key does nothing and the log says so; such a value shows `---`; such a lamp condition never matches. The editor marks them "(needs the extension ...)". The same happens to other plugins' actions and values in older profiles.
+- Written with the profile's own plugin id, `@<plugin>:<id>` works like the plain id.
 - Which devices run together, and with which plugins and profiles, is kept in a [cockpit](Cockpits). Loading another cockpit changes all of them at once.
 
 ## Brightness keys

@@ -6,6 +6,20 @@ A plugin connects Project MCDU 360° to a game. The plugins below come with the 
 
 Works with any game that can be controlled by the keyboard. Nothing to set up: the keys press keys and key combinations in the game in front, switch pages and set the brightness.
 
+## Extensions
+
+An extension adds actions and values from another source to a game plugin. It is a plugin file of its own, often from another author, and it does nothing until you turn it on:
+
+1. Install it under **Tools > Settings > Plugins** with **Install**, or put its folder into the plugin folder, and accept it.
+2. Right-click the game plugin in the tree and choose **Extensions** (or select the plugin under **Tools > Settings > Plugins** and choose **Extensions**).
+3. Tick the extensions you want and choose **Save**. The game plugins are loaded again for that.
+
+**Settings** and **About** in that window belong to the selected extension. The profile editor then lists its actions and values with the game plugin's own, with the extension's name in front.
+
+Some actions reach other people, for example an alert. The app runs those only when you hold the key for a moment, so a slip of the finger sends nothing.
+
+A profile that uses an extension you do not have still works: only the keys and values of that extension do nothing.
+
 ## Elite Dangerous
 
 Runs your own key bindings from the game's settings, lights lamps from the ship's state (landing gear, hardpoints, mass lock, heat, low fuel and more) and shows live values such as fuel, the current system and the jumps left on your route.

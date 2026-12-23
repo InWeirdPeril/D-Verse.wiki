@@ -42,17 +42,24 @@ The first time a device or game plugin is used, the app asks you to agree to its
 
 Coming from an older version that brought all of them along? After the update the app offers the ones you had, already ticked.
 
+### Extensions
+
+Some packages add to a game plugin, for example values from a community service. The D-Verse Installer and the **Install** window show them below their game plugin. Ticking one also ticks the plugin it needs. After installing, turn it on in the plugin's **Extensions** window, see [Game Plugins](Game-Plugins#extensions).
+
 ### Accepting plugins
 
 New and changed plugins are listed together in the window **Approve Devices and Plugins** before they load:
 
 - **Accept:** a tick agrees to the plugin's licence and lets it load. **License** in the same row shows the licence. **Accept all signed by D-Verse** ticks all of ours at once.
 - **Source** says whether D-Verse signed the file and whether it is new or changed. Below the table you see the selected plugin's file, its SHA-256 and what accepting it means.
+- **Rights** says what the plugin may do. *Low* (game plugins and extensions): it can read your files, but not change them or control other programs. *Normal* (devices, which need it to talk to the hardware): it can do what other programs you start can do. No plugin ever gets administrator rights.
+- **Connects to** says what the plugin contacts outside this computer, if its author names something.
+- **Raise** gives the selected plugin normal instead of low rights. Hardly any plugin needs that: only do it when its author explains why and you trust them. The app asks twice, and the first question is whether to *keep* the low rights, so read before you click. The higher rights are for exactly this file and end when it changes, for example with an update. **Lower** takes them back.
 - **Compare** opens a window where you paste the SHA-256 the plugin's author publishes; it says whether your file is the same one. For D-Verse plugins, newer releases list it in `SHA256SUMS.txt`.
 - **Save** remembers your answers, also a No. The window comes up by itself again only when a plugin is new or has changed.
 - **Close** changes nothing. If the window came up while the app was starting, the app ends and asks again the next time you start it. If it came up later, what you have not accepted stays off.
 
-Changed your mind? The **Approve** buttons under **Tools > Settings > Devices** and **Plugins** show all installed devices or plugins, also the ones you declined, and you can tick or untick them there. The lists there, and the one under **Help > About**, show every installed plugin with its status, for example Loaded, Not accepted yet or Declined.
+Changed your mind? The **Approve** buttons under **Tools > Settings > Devices** and **Plugins** show all installed devices or plugins, also the ones you declined, and you can tick or untick them there. The lists there, and the one under **Help > About**, show every installed plugin with its status, for example Loaded, Not accepted yet or Declined, and its rights.
 
 The Arma 3 mod comes with the Arma 3 plugin, but the game needs its own copy: after an update of the plugin, copy the mod again as described in [Game Plugins](Game-Plugins#arma-3).
 

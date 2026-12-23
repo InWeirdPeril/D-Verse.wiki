@@ -25,7 +25,7 @@ Choose what a key does in **What it does**:
 | Keyboard | Presses a key or key combination. Type it, or click the small button in its row and simply press it. |
 | Go to page | Switches to another page of the profile. |
 | Back | Returns to the page you came from. |
-| Plugin action | Runs one of the plugin's actions, for example lowering the landing gear. The drop-down shows the actions of the profile's plugin; type the start of a name to jump to it. |
+| Plugin action | Runs one of the plugin's actions, for example lowering the landing gear. The drop-down shows the actions of the profile's plugin and of its ticked [extensions](Game-Plugins#extensions); type the start of a name to jump to it. |
 
 **When held** adds something for holding the key down:
 

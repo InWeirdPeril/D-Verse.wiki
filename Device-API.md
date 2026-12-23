@@ -1,6 +1,6 @@
 # Device API
 
-**Interface version 0.03** · Project MCDU 360° 0.1.0 and later (segment displays: 0.3.0 and later; pixel displays, touch keys and RGB lamps: the next app version)
+**Interface version 0.04** · Project MCDU 360° 0.1.0 and later (segment displays: 0.3.0 and later; pixel displays, touch keys, RGB lamps and `OpenWebsite`: the next app version)
 
 A device plugin is a Windows DLL that drives one kind of hardware: a panel with keys, and optionally a character screen, segment displays, pixel screens, lamps (plain or RGB), backlights and dials (rotary knobs, double knobs, potentiometers). It **describes** the hardware, so the app can draw it, let profiles use its keys and lamps and show its screen, and it **talks** to the hardware.
 
@@ -45,7 +45,7 @@ The device API uses these definitions of the plugin API: `MCDU_OK`, `MCDU_ERROR`
 
 A device plugin runs in a helper process of its own, like a plugin.
 
-- **Rights:** restricted normal rights (no administrator rights, no privileges, cannot start programs). Low rights would block USB writes.
+- **Rights:** restricted normal rights (no administrator rights, no privileges, cannot start programs; open web pages with `OpenWebsite`, 0.04). Low rights would block USB writes.
 - **Threads:** you may call `KeyEvent`, `DialEvent` and `UnitLost` from **any thread**, for example your reader thread. Every call into your DLL comes from the helper's main thread, and `Log` and `WriteSetting` must be called from it too.
 - **Output does not wait:** `WriteScreen`, `SetLamp` and `SetBacklight` are sent without waiting for your answer, so the app never stalls on the hardware. Their results are not read.
 - **Colours are asked once:** `GetColour` is called for all colours after loading, after `SelectPanel` and after your settings window closes, not per cell.
@@ -67,10 +67,11 @@ A device plugin runs in a helper process of its own, like a plugin.
 ## Constants
 
 ```c
-#define MCDU_DEVICE_API_VERSION     3   /* 0.03 */
+#define MCDU_DEVICE_API_VERSION     4   /* 0.04 */
 #define MCDU_DEVICE_API_MIN_VERSION 1
 #define MCDU_DEVICE_API_DISPLAYS    2   /* first version with segment displays */
 #define MCDU_DEVICE_API_PIXELS      3   /* first version with pixel displays, touch keys, RGB lamps */
+#define MCDU_DEVICE_API_WEBSITE  4   /* 0.04: first version with OpenWebsite */
 
 /* Screen colours (McduScreenCell.Colour). Map them to what your hardware shows. */
 #define MCDU_COLOUR_BLACK    0
@@ -179,6 +180,8 @@ typedef struct McduDeviceHostApi {
     int32_t (__stdcall *ShowDisplay)(void *context, void *handle, int32_t index,
                                      const McduWindowInfo *window);
     int32_t (__stdcall *HideDisplay)(void *context, void *handle, int32_t index);
+    /* device API 0.04: check ApiVersion >= MCDU_DEVICE_API_WEBSITE first */
+    int32_t (__stdcall *OpenWebsite)(void *context, const char *url);
 } McduDeviceHostApi;
 
 typedef struct McduScreenInfo {
@@ -315,6 +318,8 @@ The app zeroes every info record before it calls `GetKey`, `GetLamp`, `GetDial` 
 
 **`WriteSetting(context, key, value)`** stores a setting. Main thread, and only while `ShowConfig` runs.
 
+**`OpenWebsite(context, url)`** (0.04 and later) asks the app to open an `https://` address in the user's browser, for a link in one of your windows. Main thread, and only while `ShowConfig` or `ShowAbout` runs. Returns `MCDU_OK` or `MCDU_ERROR`; see [Plugin API: Host functions](Plugin-API#host-functions).
+
 **`GetMonitorCount`, `GetMonitor`, `PickArea`, `ShowDisplay`, `HideDisplay`**: see [Displays on a monitor](#displays-on-a-monitor). Main thread, while the app calls you.
 
 ## Describing the hardware
@@ -444,7 +449,7 @@ Many devices come with their maker's own program, and two programs on one device
 
 ## Versioning
 
-The same rules as for plugins: set `ApiVersion` to `MCDU_DEVICE_API_VERSION` (now `3`, version 0.03; numbers are `major * 100 + minor`, see [Plugin API: Versioning](Plugin-API#versioning)); the app loads device plugins between `MCDU_DEVICE_API_MIN_VERSION` and its own version; a new minor version only adds fields at the end of the records, a new major version is breaking and raises `MCDU_DEVICE_API_MIN_VERSION`; check `host->ApiVersion` before you use a host field that a later version adds. Version 0.02 added the segment displays at the end of `McduDeviceApi`; a device plugin built for 0.01 still loads unchanged. Version 0.03 added pixel displays, touch keys, RGB lamps and displays on a monitor at the ends of `McduKeyInfo`, `McduLampInfo`, `McduDisplayInfo`, `McduDeviceApi` and `McduDeviceHostApi`; the app reads those fields only from plugins whose `ApiVersion` is `MCDU_DEVICE_API_PIXELS` (3) or later.
+The same rules as for plugins: set `ApiVersion` to `MCDU_DEVICE_API_VERSION` (now `4`, version 0.04; numbers are `major * 100 + minor`, see [Plugin API: Versioning](Plugin-API#versioning)); the app loads device plugins between `MCDU_DEVICE_API_MIN_VERSION` and its own version; a new minor version only adds fields at the end of the records, a new major version is breaking and raises `MCDU_DEVICE_API_MIN_VERSION`; check `host->ApiVersion` before you use a host field that a later version adds. Version 0.02 added the segment displays at the end of `McduDeviceApi`; a device plugin built for 0.01 still loads unchanged. Version 0.03 added pixel displays, touch keys, RGB lamps and displays on a monitor at the ends of `McduKeyInfo`, `McduLampInfo`, `McduDisplayInfo`, `McduDeviceApi` and `McduDeviceHostApi`; the app reads those fields only from plugins whose `ApiVersion` is `MCDU_DEVICE_API_PIXELS` (3) or later. Version 0.04 added `OpenWebsite` at the end of `McduDeviceHostApi`.
 
 ## Pascal declarations
 
@@ -454,10 +459,11 @@ Uses `MCDU_OK`, `MCDU_LOG_*`, `PMcduSettingDef` and the other definitions from t
 {$PACKRECORDS C}
 
 const
-  MCDU_DEVICE_API_VERSION = 3;
+  MCDU_DEVICE_API_VERSION = 4;
   MCDU_DEVICE_API_MIN_VERSION = 1;
   MCDU_DEVICE_API_DISPLAYS = 2;
   MCDU_DEVICE_API_PIXELS = 3;
+  MCDU_DEVICE_API_WEBSITE = 4;
   MCDU_DISPLAY_CHARACTER = 1;
   MCDU_DISPLAY_SEGMENT = 2;
   MCDU_DISPLAY_MAX_DIGITS = 32;
@@ -516,6 +522,7 @@ type
     PickArea: function(Context: Pointer; Window: PMcduWindowInfo): Int32; stdcall;
     ShowDisplay: function(Context, Handle: Pointer; Index: Int32; Window: PMcduWindowInfo): Int32; stdcall;
     HideDisplay: function(Context, Handle: Pointer; Index: Int32): Int32; stdcall;
+    OpenWebsite: function(Context: Pointer; Url: PAnsiChar): Int32; stdcall; // 0.04
   end;
 
   PMcduScreenInfo = ^TMcduScreenInfo;
