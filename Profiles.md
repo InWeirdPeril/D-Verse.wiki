@@ -66,7 +66,7 @@ Calculated values are then in every list of values, under **Calculated**: for la
 
 ## Changing the look
 
-**Layout** (right-click the device) lets you move and resize the screen, keys and knobs in the profile the device uses, change their captions and pick another picture, for example a photo of your own device. A profile keeps its own layout for each kind of device, so changing it for one device never moves anything on another. Touch keys sit on their cell of the screen: to move them, move the screen. Set **Disabled** to **Yes** to switch off a key, knob, lamp or screen you don't use: it moves to **Disabled** in the list, disappears from the picture and the profile editor (which lists it under **Disabled**, with its settings kept), and does nothing on the device. **Reset Layout** goes back to the original. **Save** stores the layout and closes the window; **Close** closes it and asks first if something changed.
+**Layout** (right-click a profile) lets you move and resize the screen, keys and knobs of a profile, change their captions and pick another picture, for example a photo of your own device. A profile keeps its own layout for each kind of device, so changing it for one device never moves anything on another. Touch keys sit on their cell of the screen: to move them, move the screen. Set **Disabled** to **Yes** to switch off a key, knob, lamp or screen you don't use: it moves to **Disabled** in the list, disappears from the picture and the profile editor (which lists it under **Disabled**, with its settings kept), and does nothing on the device. **Reset Layout** goes back to the original. **Save** stores the layout and closes the window; **Close** closes it and asks first if something changed.
 
 ## Backups
 
