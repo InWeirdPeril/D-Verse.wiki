@@ -9,7 +9,7 @@
 
 ## With the setup file
 
-1. Download the newest setup, [MCDU360-Setup-0.4.2.exe](https://github.com/InWeirdPeril/D-Verse/releases/download/mcdu360-v0.4.2/MCDU360-Setup-0.4.2.exe). Older versions are on the [releases page](https://github.com/InWeirdPeril/D-Verse/releases).
+1. Download the newest setup, [MCDU360-Setup-0.4.3.exe](https://github.com/InWeirdPeril/D-Verse/releases/download/mcdu360-v0.4.3/MCDU360-Setup-0.4.3.exe). Older versions are on the [releases page](https://github.com/InWeirdPeril/D-Verse/releases).
 2. Run it and follow the steps. On the last page you can start the app right away and let it start with Windows.
 3. The setup brings the app only. At its first start the app opens the window **Devices and Plugins**: tick your devices and games there and choose **Save**.
 
