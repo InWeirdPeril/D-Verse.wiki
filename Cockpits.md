@@ -31,6 +31,8 @@ You don't have to save anything: every change is kept straight away. In the load
 
 If a device, plugin or profile of a cockpit is not there, the tree says so, for example "(missing)" or "(device not loaded)". Everything else still loads, and a device whose profile is missing runs without one. The choice stays in the cockpit, so it works again as soon as the missing part is back.
 
+If you no longer want it, right-click the missing profile or device and choose **Remove**, or press Del. Only the entry in this cockpit goes, never a file, and it does not come back by itself. Choosing another profile for the device takes the missing one away too.
+
 ## Good to know
 
 - Brightness, fonts, the connection and the places of monitor screens belong to the device, not to the cockpit: they are the same in all of them.
