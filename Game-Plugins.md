@@ -46,7 +46,7 @@ Lights lamps and shows live values from your soldier and vehicle (engine, lights
 
 Steam keeps the mod up to date. Mod and plugin have their own version numbers, so they need not match.
 
-Without the Workshop: version 0.3.0 of the Arma 3 plugin also brings a copy of the mod. In Windows Explorer, type `%LOCALAPPDATA%\Programs\Project MCDU 360\plugins\Arma3\mod` into the address bar (if you chose another folder for the app, look there), copy the folder `@ProjectMCDU360Link` into your Arma 3 folder and start the game with `-mod=@ProjectMCDU360Link`.
+**If you used the copy of the mod that came with version 0.3.0 of the plugin:** newer versions of the plugin no longer bring the mod. Subscribe to it in the Steam Workshop and remove the old local mod from the Arma 3 Launcher, so that the game does not load it twice. If you copied the folder `@ProjectMCDU360Link` into your Arma 3 folder, delete it there. The Workshop version also fixes a crash when you quit Arma 3.
 
 **Good to know:**
 - The mod runs only on your PC. Servers need nothing; a server that checks mod signatures needs the mod's key (`keys\mcdu360link_1.bikey` in the mod folder), as for any other mod.
