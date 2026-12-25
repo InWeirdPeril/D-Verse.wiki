@@ -38,14 +38,15 @@ Runs your own key bindings from the game's settings, lights lamps from the ship'
 
 Lights lamps and shows live values from your soldier and vehicle (engine, lights, speed, altitude, fuel, damage, weapon, fire mode, rounds and more) and runs actions such as lights, engine, gear, flaps, stance and night vision from your device keys.
 
-**Setup:** the plugin needs the client-side Arma 3 mod **Project MCDU 360° Link** in the game:
+**Setup:** the plugin needs the client-side Arma 3 mod [Project MCDU 360° Link](https://steamcommunity.com/sharedfiles/filedetails/?id=3862968005) in the game:
 
-1. The mod comes with the Arma 3 plugin. Open the plugin's folder: in Windows Explorer, type `%LOCALAPPDATA%\Programs\Project MCDU 360\plugins\Arma3\mod` into the address bar (if you chose another folder for the app, look there).
-2. Copy the folder `@ProjectMCDU360Link` into your Arma 3 folder.
-3. Turn the mod on in the Arma 3 Launcher (Mods), or start the game with `-mod=@ProjectMCDU360Link`.
-4. Start a mission. The lamp RDY of the ready-made profile lights up once the game is connected; the plugin's settings window shows the connection too.
+1. Subscribe to the mod in the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3862968005).
+2. Turn the mod on in the Arma 3 Launcher (Mods).
+3. Start a mission. The lamp RDY of the ready-made profile lights up once the game is connected; the plugin's settings window shows the connection too.
 
-When the Arma 3 plugin is updated (**Install** under Edit > Settings > Plugins), copy the mod again the same way: plugin and mod always have the same version.
+Steam keeps the mod up to date. Mod and plugin have their own version numbers, so they need not match.
+
+Without the Workshop: version 0.3.0 of the Arma 3 plugin also brings a copy of the mod. In Windows Explorer, type `%LOCALAPPDATA%\Programs\Project MCDU 360\plugins\Arma3\mod` into the address bar (if you chose another folder for the app, look there), copy the folder `@ProjectMCDU360Link` into your Arma 3 folder and start the game with `-mod=@ProjectMCDU360Link`.
 
 **Good to know:**
 - The mod runs only on your PC. Servers need nothing; a server that checks mod signatures needs the mod's key (`keys\mcdu360link_1.bikey` in the mod folder), as for any other mod.

@@ -61,7 +61,7 @@ New and changed plugins are listed together in the window **Approve Devices and 
 
 Changed your mind? The **Approve** buttons under **Edit > Settings > Devices** and **Plugins** show all installed devices or plugins, also the ones you declined, and you can tick or untick them there. The lists there, and the one under **Help > About**, show every installed plugin with its status, for example Loaded, Not accepted yet or Declined, and its rights.
 
-The Arma 3 mod comes with the Arma 3 plugin, but the game needs its own copy: after an update of the plugin, copy the mod again as described in [Game Plugins](Game-Plugins#arma-3).
+The Arma 3 plugin needs a mod in the game. Get it in the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3862968005), which also keeps it up to date; see [Game Plugins](Game-Plugins#arma-3).
 
 ## Uninstalling
 
