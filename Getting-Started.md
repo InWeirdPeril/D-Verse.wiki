@@ -18,7 +18,7 @@ Right-click a device for everything you can do with it, for example **Settings**
 
 Is the device's name long, or do you have two of the same kind? Type a name of your own under **Alias** in the device's **Settings**, for example `Left MCDU`. The app then shows it instead of the device's name, in the tree, on the tabs, in the status bar and in the log. Point at the device in the tree to see what it is. Empty the field to get the device's name back.
 
-No device at hand? Right-click the device and choose **Simulate**. The picture on the right then acts as the device, and you can click its keys.
+No device at hand? Right-click the device and choose **Simulate**. The picture on the right then acts as the device, and you can click its keys. Keyboard keys are not sent then, because the app itself is in front; the log shows which ones it would have sent.
 
 ## 3. Choose a profile
 

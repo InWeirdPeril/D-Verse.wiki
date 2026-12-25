@@ -31,7 +31,7 @@ Runs your own key bindings from the game's settings, lights lamps from the ship'
 **Settings window:**
 - *Game folder:* leave it empty; the plugin finds the usual folder by itself.
 - *Key bindings file:* leave it empty to use the bindings the game uses, or pick a `.binds` file.
-- *Only send keys while the game window has focus* (on by default): keeps device keys from typing into other programs. It is not used while *Simulate* is on.
+- *Only send keys while the game window has focus* (on by default): keeps device keys from typing into other programs. It does not apply to a simulated device: its keys are not sent while the app is in front, the log shows them instead.
 - *Test Connection:* connects once with the passphrase and port you entered (also before you press Save), asks the game for its list of actions and shows the result in the status line: *Connected, 12 actions available*, *Wrong passphrase*, *No passphrase set in the game yet* or *Game not running or telemetry off*. It never runs an action.
 
 ## Arma 3
@@ -78,7 +78,7 @@ Lights lamps and shows live values from the game's own telemetry (landing gear, 
 - *Port:* leave it at `2942` unless you changed it in the game. The plugin always connects to the game on this PC.
 - *Also press my bound keys for actions the game does not offer* (off by default): turns the key presses described above on.
 - *Game folder* and *Channel:* only used for actions the game does not offer, and greyed out while the setting above is off. Leave the folder empty to find it by itself; *Played Last* takes LIVE, PTU, EPTU or HOTFIX, whichever ran last.
-- *Only send keys while the game window has focus* (on by default): keeps device keys from typing into other programs. It is not used while *Simulate* is on.
+- *Only send keys while the game window has focus* (on by default): keeps device keys from typing into other programs. It does not apply to a simulated device: its keys are not sent while the app is in front, the log shows them instead.
 
 The plugin is free to use and to pass on, but not for commercial use (its own licence and the game maker's terms for tools).
 
