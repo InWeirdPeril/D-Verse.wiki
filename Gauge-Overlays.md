@@ -66,7 +66,7 @@ In the **Moving parts** window, **Edit Drawing** opens the drawing in your SVG e
 - If you chose the drawing from a file in this session, that file is opened (and never overwritten). Otherwise the drawing is written to a file in the temp folder first.
 - A part whose ID is no longer in the drawing stays in the list, marked **(not in the drawing)**. Pick its new ID under **Element**, or remove it.
 
-Set the editor under **Tools > Settings > External Tools**:
+Set the editor under **Edit > Settings > External Tools**:
 
 - **Program**: the editor, e.g. `C:\Program Files\Inkscape\bin\inkscape.exe` (filled in for you when Inkscape is installed in its usual place). Leave it empty to use the program Windows opens `.svg` files with.
 - **Arguments**: what the program gets; `%1` stands for the file. The default `"%1"` (the file in quotes) works for nearly every editor.

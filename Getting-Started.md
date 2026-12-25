@@ -4,7 +4,7 @@
 
 Close the maker's software for your device first (for example WinWing SimAppPro), then plug in the device and start **Project MCDU 360°**.
 
-No devices or games yet? Choose **Tools > Settings** and click **Install** on the **Devices** tab for your device and on the **Plugins** tab for your games: tick what you want and choose **Save** (see [Installation](Installation#devices-and-game-plugins)).
+No devices or games yet? Choose **Edit > Settings** and click **Install** on the **Devices** tab for your device and on the **Plugins** tab for your games: tick what you want and choose **Save** (see [Installation](Installation#devices-and-game-plugins)).
 
 Before a plugin or device plugin is used for the first time, the app lists it in the window **Approve Devices and Plugins**. Tick **Accept** to agree to its licence and let it load, or **Accept all signed by D-Verse** for all of ours at once, and choose **Save**; **Close** ends the app without loading anything. Plugins from anyone else have to be ticked one by one: only accept those whose author you trust. See [Accepting plugins](Installation#accepting-plugins).
 

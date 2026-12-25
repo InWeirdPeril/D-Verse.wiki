@@ -13,6 +13,8 @@ The tree on the left of the main window shows it all:
 
 Right-click a row for everything you can do with it. Entries that do not apply right now are greyed out.
 
+The **Edit** menu has the same entries under **Device**, **Plugin** and **Profile**. They are about the row you selected and the rows above it: with a profile selected, **Device** is the device it belongs to. **Plugin** and **Profile** stay grey until you select a row of that kind or one below it.
+
 ## Loading a cockpit
 
 Double-click it, press Enter, or choose **Load** in its menu. In the menu of the app's icon next to the clock, **Load Cockpit** lists them all, so you don't have to open the window.
