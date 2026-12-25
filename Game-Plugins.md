@@ -50,7 +50,7 @@ Steam keeps the mod up to date. Mod and plugin have their own version numbers, s
 
 **Good to know:**
 - The mod runs only on your PC. Servers need nothing; a server that checks mod signatures needs the mod's key (`keys\mcdu360link_1.bikey` in the mod folder), as for any other mod.
-- Servers with BattlEye block the mod's helper file until BattlEye knows it. There the lamps stay off and the actions do nothing. Singleplayer, the editor and servers without BattlEye work.
+- BattlEye blocks the mod's helper file until BattlEye knows it, also in singleplayer and in the editor. The lamps then stay off and the actions do nothing. To use the mod until then, open the BattlEye page in the Arma 3 Launcher and untick "Enable BattlEye anti-cheat software", and play in singleplayer, in the editor or on servers without BattlEye. Turn the mod off and BattlEye back on before you join a server with BattlEye.
 - The mod only runs actions you could do yourself, for example vehicle actions only as driver or pilot.
 - *Send actions to the game* in the settings window: turn it off to only show values and light lamps.
 
