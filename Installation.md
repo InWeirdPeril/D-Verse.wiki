@@ -32,11 +32,11 @@ This is only about that Windows message. If your antivirus program reports somet
 
 ## Updates
 
-Once a day the app looks for a newer version and asks you before it downloads and installs it. **Help > Check for Updates** looks right away. You can turn the daily check off in **Tools > Settings > General**.
+Once a day the app looks for a newer version and asks you before it downloads and installs it. **Help > Check for Updates** looks right away. You can turn the daily check off in **Edit > Settings > General**.
 
 ## Devices and game plugins
 
-Each device plugin (such as the WINCTRL MCDU-32) and each game plugin (such as Elite Dangerous) is installed and updated on its own, so you only get the ones you use. In the app: the **Install** buttons under **Tools > Settings > Devices** and **Plugins**. A tick means installed: tick what you want, untick what you no longer need, and choose **Save**. **Close** closes the window without a change. The app looks for new versions once a day and shows their number in the menu, for example **Tools > Settings (2 Updates)**, and on the tab they belong to. The D-Verse Installer lists them below Project MCDU 360° too.
+Each device plugin (such as the WINCTRL MCDU-32) and each game plugin (such as Elite Dangerous) is installed and updated on its own, so you only get the ones you use. In the app: the **Install** buttons under **Edit > Settings > Devices** and **Plugins**. A tick means installed: tick what you want, untick what you no longer need, and choose **Save**. **Close** closes the window without a change. The app looks for new versions once a day and shows their number in the menu, for example **Edit > Settings (2 Updates)**, and on the tab they belong to. The D-Verse Installer lists them below Project MCDU 360° too.
 
 The first time a device or game plugin is used, the app asks you to agree to its licence (see below); its later versions start without asking unless the licence changes. Everything is checked against D-Verse's digital signature before it is used.
 
@@ -59,7 +59,7 @@ New and changed plugins are listed together in the window **Approve Devices and 
 - **Save** remembers your answers, also a No. The window comes up by itself again only when a plugin is new or has changed.
 - **Close** changes nothing. If the window came up while the app was starting, the app ends and asks again the next time you start it. If it came up later, what you have not accepted stays off.
 
-Changed your mind? The **Approve** buttons under **Tools > Settings > Devices** and **Plugins** show all installed devices or plugins, also the ones you declined, and you can tick or untick them there. The lists there, and the one under **Help > About**, show every installed plugin with its status, for example Loaded, Not accepted yet or Declined, and its rights.
+Changed your mind? The **Approve** buttons under **Edit > Settings > Devices** and **Plugins** show all installed devices or plugins, also the ones you declined, and you can tick or untick them there. The lists there, and the one under **Help > About**, show every installed plugin with its status, for example Loaded, Not accepted yet or Declined, and its rights.
 
 The Arma 3 mod comes with the Arma 3 plugin, but the game needs its own copy: after an update of the plugin, copy the mod again as described in [Game Plugins](Game-Plugins#arma-3).
 

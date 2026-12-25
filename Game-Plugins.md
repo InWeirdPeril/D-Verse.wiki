@@ -10,8 +10,8 @@ Works with any game that can be controlled by the keyboard. Nothing to set up: t
 
 An extension adds actions and values from another source to a game plugin. It is a plugin file of its own, often from another author, and it does nothing until you turn it on:
 
-1. Install it under **Tools > Settings > Plugins** with **Install**, or put its folder into the plugin folder, and accept it.
-2. Right-click the game plugin in the tree and choose **Extensions** (or select the plugin under **Tools > Settings > Plugins** and choose **Extensions**).
+1. Install it under **Edit > Settings > Plugins** with **Install**, or put its folder into the plugin folder, and accept it.
+2. Right-click the game plugin in the tree and choose **Extensions** (or select the plugin under **Edit > Settings > Plugins** and choose **Extensions**).
 3. Tick the extensions you want and choose **Save**. The game plugins are loaded again for that.
 
 **Settings** and **About** in that window belong to the selected extension. The profile editor then lists its actions and values with the game plugin's own, with the extension's name in front.
@@ -45,7 +45,7 @@ Lights lamps and shows live values from your soldier and vehicle (engine, lights
 3. Turn the mod on in the Arma 3 Launcher (Mods), or start the game with `-mod=@ProjectMCDU360Link`.
 4. Start a mission. The lamp RDY of the ready-made profile lights up once the game is connected; the plugin's settings window shows the connection too.
 
-When the Arma 3 plugin is updated (**Install** under Tools > Settings > Plugins), copy the mod again the same way: plugin and mod always have the same version.
+When the Arma 3 plugin is updated (**Install** under Edit > Settings > Plugins), copy the mod again the same way: plugin and mod always have the same version.
 
 **Good to know:**
 - The mod runs only on your PC. Servers need nothing; a server that checks mod signatures needs the mod's key (`keys\mcdu360link_1.bikey` in the mod folder), as for any other mod.

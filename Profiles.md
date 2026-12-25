@@ -70,8 +70,8 @@ Calculated values are then in every list of values, under **Calculated**: for la
 
 ## Backups
 
-When you save, the previous version of the profile is kept in the `backups` folder next to your profiles, with the date and time in its name. You can turn this off in **Tools > Settings > Profiles**.
+When you save, the previous version of the profile is kept in the `backups` folder next to your profiles, with the date and time in its name. You can turn this off in **Edit > Settings > Profiles**.
 
 ## Sharing profiles
 
-Profiles are small files. Copy them into the profile folder shown in **Tools > Settings > Profiles** and choose **Tools > Reload Profiles**.
+Profiles are small files. Copy them into the profile folder shown in **Edit > Settings > Profiles** and choose **Edit > Reload Profiles**.

@@ -3,7 +3,7 @@
 A profile is a UTF-8 JSON file with the extension `.json`. You normally make and change profiles in the app's **profile editor** (main window > New profile / Edit profile), so you rarely need to edit the JSON by hand.
 
 - Profiles that come with a plugin live in the plugin's folder; the plugin lists them with `GetProfile` (see [Plugin API](Plugin-API)). They are replaced when the plugin is rebuilt or updated, so the editor never overwrites them: saving one creates a modified copy.
-- Modified profiles (edited copies of plugin profiles) and custom profiles (made with New) live in the **profile folder** (Tools > Settings > Profiles). They are listed under the plugin named in their `plugin` field, or under "Use device without plugin" when they have none.
+- Modified profiles (edited copies of plugin profiles) and custom profiles (made with New) live in the **profile folder** (Edit > Settings > Profiles). They are listed under the plugin named in their `plugin` field, or under "Use device without plugin" when they have none.
 
 ## How a profile works
 
