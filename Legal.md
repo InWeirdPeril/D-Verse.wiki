@@ -19,4 +19,4 @@ All product names, company names and trademarks mentioned are the property of th
 
 ## Contact
 
-D-Verse · inweirdperil@gmail.com
+D-Verse · support@d-verse.net

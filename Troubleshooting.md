@@ -37,4 +37,4 @@ The game runs in exclusive full screen. Set it to borderless or windowed, or put
 Right-click the app's icon next to the clock and tick **Hide Monitor Screens**, then move the screen in the device's **Additional Settings**.
 
 **Something else?**
-Write to inweirdperil@gmail.com and describe what you did and what happened.
+Write to support@d-verse.net and describe what you did and what happened.

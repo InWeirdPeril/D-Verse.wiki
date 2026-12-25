@@ -72,7 +72,7 @@ Lights lamps and shows live values from the game's own telemetry (landing gear, 
 - Actions the game does not offer to tools can press the key you bound to them in the game instead, but only if you tick *Also press my bound keys for actions the game does not offer* in the settings (off by default). They say *(key)* in the action list, or *(key, off)* while that is off, and then do nothing. They only work while the game window has focus; the plugin reads your bindings from the game's `actionmaps.xml` and never changes any game file.
 - The list of game actions comes from the game. It is saved when you close the plugin's settings window, so you can make profiles while the game is not running.
 - **Your data:** telemetry is only used for the lamps and values on your device. It is not stored and not sent anywhere: the plugin only connects to the game on this PC. Stored in the app's settings (`%APPDATA%\ProjectMCDU360\settings.ini`, section `Plugin.starcitizen`): your passphrase, encrypted for your Windows user and never written to the log, and the list of game actions. To delete the passphrase, clear it in the settings window and press Save; to delete everything, remove that section (uninstalling the plugin leaves it in place).
-- **Support and privacy contact:** inweirdperil@gmail.com
+- **Support and privacy contact:** support@d-verse.net
 
 **Settings window:**
 - *Game Telemetry Passphrase:* the passphrase from the game's options.
